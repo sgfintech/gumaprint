@@ -141,11 +141,51 @@ window patch option?*
 
 ## Rules extracted so far
 
-(none — populated only from founder answers)
+### From "pakul diecut final.pdf" (Kensotakara foot-pads box — live job, measured 2026-08-27)
+
+Vector geometry measured directly from the founder's production die file
+(1116×1548 pt page). ALL numbers below await founder confirmation.
+
+**R1 — Running size = quarter of the 43×31 sheet.** The die page is
+exactly **15.5 × 21.5 in = (31/2) × (43/2)**. Evidence that the large
+sheet is quartered before ganging (at least for this job).
+
+**R2 — Style A blank structure (top tuck end, bottom locked):**
+
+- Body row of four panels + glue flap, in order **W | L | W | L | glue**:
+  measured 2.948 / 3.945 / 2.958 / 3.931 in wide × 4.931 in tall,
+  glue flap ≈ **0.78 in** wide (angled corners), on the far L panel.
+- **Client spec almost certainly L=10 cm, W=7.5 cm, H=12.5 cm**
+  (= 3.937 / 2.953 / 4.921 in — matches measured panels within ~0.01).
+  Confirms the calculator must be bilingual in units (spec in cm, sheet
+  in inches, same quote).
+- **Panel widths are deliberately unequal** (candidate tacit rule):
+  panel 1 W = 2.948 but panel 3 W = 2.958 (+0.010); panel 2 L = 3.945
+  but panel 4 L = 3.931 (−0.014); body height 4.931 vs H=4.921 (+0.010).
+  Looks like wrap/board-thickness allowances applied per panel.
+  FOUNDER TO CONFIRM the rule.
+- **Tuck lid** sits on panel 2 (an L panel — the front): lid depth =
+  **2.942 ≈ W**, then tuck flap ≈ **0.71 in** deep, rounded corners.
+- **Dust flaps** on panels 1 & 3 (the W panels), ≈ **1.79 in** deep.
+- Panel 4 (back) top edge: plain cut, no flap.
+- **Locked bottom**: flaps below all four panels — ≈ 2.07 in deep on
+  the L panels (the interlocking pair), ≈ 1.97 in on the W panels.
+
+**R3 — 2-up head-to-toe interleaved gang.** Two blanks per quarter
+sheet, the second rotated 180° and shifted, so the bottom-lock flaps of
+blank A and blank B occupy ONE shared 4.15 in band (2.07 + 2.07). This
+interleave is why 2 blanks fit where naive row-stacking would need ~2 in
+more. Sheet margins ≈ 0.1–0.75 in. **Outs: 2 per quarter sheet → 8 per
+43×31 sheet** (founder to confirm).
 
 ## Test corpus
 
-(none — first entry will be Round 1 / Q2's worked example)
+1. **Kensotakara / NaturesMedPh foot-pads box** ("pakul diecut final") —
+   die file in `docs/corpus/`. Style A, spec ~L10×W7.5×H12.5 cm, 2-up
+   interleaved on 15.5×21.5 quarter sheet. PENDING from founder: order
+   qty, sheets bought, spoilage allowance, quoted price.
+2. **Reina Cosmetics facial-set window box** — mockup + dieline images
+   received; window-lid variant, to be decoded in a later round.
 
 ## Open risks
 
