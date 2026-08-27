@@ -180,10 +180,15 @@ more. Sheet margins ≈ 0.1–0.75 in. **Outs: 2 per quarter sheet → 8 per
 
 ## Test corpus
 
-1. **Kensotakara / NaturesMedPh foot-pads box** ("pakul diecut final") —
-   die file in `docs/corpus/`. Style A, spec ~L10×W7.5×H12.5 cm, 2-up
-   interleaved on 15.5×21.5 quarter sheet. PENDING from founder: order
-   qty, sheets bought, spoilage allowance, quoted price.
+1. **Dalya Skin premium rejuvenating set box** ("pakul diecut final") —
+   die file in `docs/corpus/`. *(Identity corrected 2026-08-27: the die
+   was first logged as the Kensotakara box because its photos arrived
+   alongside; rendering the PDF shows the Dalya Skin artwork. All
+   measured geometry unchanged.)* Style A, spec ~L10×W7.5×H12.5 cm, 2-up
+   opposed on 15.5×21.5 quarter sheet, bottom-lock flaps of the two
+   blanks interleaving in one shared band (visually confirmed from the
+   rendered die). PENDING from founder: order qty, sheets bought, quoted
+   price. Client: Neil Padilla - Dalya (folder exists in archive).
 2. **Reina Cosmetics facial-set window box** — mockup + dieline images
    received; window-lid variant, to be decoded in a later round.
 
@@ -246,6 +251,27 @@ his own workbook rows (16/16 tests green: Ysquivel blocks used +100 and
 stated band (100–200) on the smaller/simpler blocks. Does the count scale
 with the NUMBER of processes on the job (each process eats its own setup
 sheets)? If yes, R4 becomes a per-process table instead of one band.
+
+### R5 — Layout chooser: most economical outs (founder-stated 2026-08-27)
+
+The running size / layout decision "largely depends on how many outs, in
+the most economical way": either **duplicating each layout as-is**
+(translation) or **fitting layouts in OPPOSITE directions** (180°
+rotation) "just to save the wastage... because it matters in the end,
+cost-wise." Known patterns so far:
+
+- **2-up opposed** — both blanks rotated 180° to each other, lock-bottom
+  flap bands interleaved (Dalya die, visually confirmed on the rendered
+  PDF; encoded qualitatively in R3).
+- **3-up "2 symmetric + 1 opposite"** — two blanks same orientation, the
+  third opposed. Founder will supply an actual layout to illustrate;
+  NOT encoded until that artifact is measured.
+
+Implementation consequence: the gang calculator's v0.2 must try, per
+candidate running size: (a) straight grid, (b) rotated grid, (c) opposed
+pairing with flap interleave, (d) mixed 2+1 pattern — and pick max outs
+(tie-break: fewer large sheets). Currently only (a)+(b) exist; (c) passes
+corpus test #1 via bounding boxes, (d) awaits the founder's sample.
 
 ### Archive finds (E:\D2C Newest Jobs, mined 2026-08-27)
 

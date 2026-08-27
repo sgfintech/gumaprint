@@ -2,7 +2,9 @@ import { describe, it, expect } from 'vitest';
 import { styleABlank } from '../src/styleA.js';
 import { gangOnSheet, QUARTER_43x31, outsPerLargeSheet } from '../src/gang.js';
 
-// CORPUS TEST #1 - Kensotakara foot-pads box ("pakul diecut final.pdf").
+// CORPUS TEST #1 - Dalya Skin premium rejuvenating set box
+// ("pakul diecut final.pdf"; identity corrected 2026-08-27 - the die's
+// rendered artwork is Dalya Skin, not Kensotakara; geometry unchanged).
 // Ground truth measured from the founder's production die file on
 // 2026-08-27 (docs/OUTS-CALCULATOR-SPEC.md, rules R1-R3). The die page is
 // 15.5x21.5 in (quarter of the 43x31 supplier sheet) and carries TWO
@@ -25,7 +27,7 @@ const MEASURED = {
 const SPEC = { L: 10, W: 7.5, H: 12.5, unit: 'cm' as const };
 const TOL = 0.02; // in — decode/rounding tolerance; tighten as rules firm up
 
-describe('corpus #1: Kensotakara blank from client spec', () => {
+describe('corpus #1: Dalya Skin blank from client spec', () => {
   const blank = styleABlank(SPEC);
 
   it('reproduces all four body panel widths', () => {
