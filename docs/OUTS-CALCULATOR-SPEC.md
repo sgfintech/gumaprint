@@ -291,14 +291,23 @@ corpus test #1 via bounding boxes, (d) awaits the founder's sample.
   3.27 × 1.33 × 2.07 in.
 
 **Running sizes observed so far:** 15.5×21.5, 15.5×24, 15.5×25,
-15.5×10.5, 12×18. Pattern hypothesis (FOUNDER TO CONFIRM): the 31-inch
-dimension is halved to 15.5 almost always, while the 43-inch dimension
-is **cut to whatever length the layout needs** (43 = 25+18, 21.5×2,
-24+19, 10.5×4…) — running size is an OUTPUT of the layout, not a fixed
-menu, and the off-cut strip presumably serves another job or the same
-job's next pass. If confirmed, the v0.2 chooser optimizes blank packing
-along a free-length 15.5-wide strip and then divides 43 by the strip
-length — a much better model than fixed quarter/half candidates.
+15.5×10.5, 12×18.
+
+### R6 — Running size is an OUTPUT of the gang-up (founder-CONFIRMED 2026-08-27)
+
+Founder: *"This is absolutely correct. Because to determine the price per
+piece, I need to know how many large pcs to buy, based on the number of
+running size, and this in turn is determined by the gangup."* The chain:
+**gang-up → running size → runnings per large sheet → large sheets to
+buy → price per piece.** Encoded in `src/strip.ts` (`stripPlan`,
+`largeSheetsForOrder`): pack blanks on a 15.5-wide strip, strip length is
+whatever the layout needs, runnings per 43×31 = 2 strips × floor(43 ÷
+strip length). Replayed against all four measured dies (21/21 tests
+green): Dalya 21.5 → 8/large, zero off-cut; Beauty Bliss 25 → 6/large +
+18-in off-cut; Gentle Skin 10.5 → 16/large; maebelle 24 → +19-in off-cut.
+
+**Still open:** off-cut disposition (the 18/19-inch strips) — another
+job, same job's labels/stickers, or waste in the quote?
 
 ### Archive finds (E:\D2C Newest Jobs, mined 2026-08-27)
 
