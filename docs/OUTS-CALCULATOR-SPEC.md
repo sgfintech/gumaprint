@@ -91,7 +91,39 @@ confirmed**; whether the large sheet is cut to a running size before
 ganging, press model(s), typical running sizes — for boxes specifically
 too, since board may run different sizes than paper.
 
-*Answers: (pending)*
+*Answers:*
+
+- **Q5, 2026-08-27:** "mostly it's packaging boxes for either beauty
+  products with stickers, cake boxes, all types or kinds of boxes, top
+  tuck end, bottom locked." → Canonical style names (founder's words):
+  **top tuck end** and **bottom locked**; product families: beauty-product
+  packaging (with stickers) and cake boxes. Founder is sending physical
+  box samples to illustrate. First target style pair: top-tuck-end +
+  bottom-locked carton.
+- **Q5 samples received (photos, 2026-08-27):** Hershey's-style promo
+  box, Elegance soap box, Shines Smooth Skin box, Diyosa box, Yanzhi
+  rejuvenating-kit box, Lucky Cat box, Philips bulb box, Nourcare facial
+  set box, red cake box with window lid, orange cookie box (donut-box
+  style sample).
+
+**Style taxonomy DRAFT from samples (Claude's read — founder must
+correct):**
+
+1. **Style A — "Top tuck end, bottom locked" carton** (soap/cosmetic
+   boxes: Elegance, Shines, Yanzhi, Lucky Cat, Philips, Nourcare,
+   Hershey's promo). One glue seam; lid = tuck flap w/ dust flaps on
+   top; bottom = interlocking locked panels (no glue). Blank ≈ 4 body
+   panels in a row + glue flap; height adds tuck/dust/lock flaps above
+   and below. THE volume style.
+2. **Style B — window cake/pastry box** (red box): tray + hinged window
+   lid, corners lock by folding (no glue seam?), plastic window patch
+   on lid. Often shipped/stored flat, assembled by customer.
+3. **Style C — cookie/donut box** (orange sample): one-piece tray with
+   hinged full lid, front tuck + side dust flaps, self-locking corners.
+
+*Open corrections for founder: are B and C actually one family in your
+vocabulary? Do B/C corners lock without glue? Which styles get the
+window patch option?*
 
 ### Round 3 — fliers/rectangles (Round 1 Q1–Q4 above, now second in line)
 
