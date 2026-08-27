@@ -221,6 +221,17 @@ the *gluing* column (R) sits OUTSIDE the TOTAL sum range (=SUM(C:Q)) —
 gluing cost (e.g. ₱480 on the 31×23 perfume block) never entered TOTAL
 or NET. If unintentional, some historical quotes understated cost.
 
+**Founder ruling (2026-08-27):** cannot confirm bug-vs-intent (out of
+business ~2–3 years, memory of the rate uncertain). Historical gluing was
+**₱0.50–0.80 per box**; his safe estimate today is **₱0.75–1.00 per box**.
+Rules adopted: (1) gluing is ALWAYS a per-piece cost inside TOTAL going
+forward — the exclusion is not carried over; (2) rate entered in the rate
+book as a RANGE with confidence=estimate and a stale-since marker — the
+first live glued job replaces it with an actual. General principle
+confirmed: every 2022–2023 unit cost in the decoded workbooks is
+stale-by-definition; the freshness system (PP-002) applies to ALL of
+them, not just paper.
+
 ### Archive finds (E:\D2C Newest Jobs, mined 2026-08-27)
 
 - **The founder already designed the job record** — `D2C Printing Job
