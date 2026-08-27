@@ -338,11 +338,25 @@ New rule shapes encoded in `src/pricing.ts`: qty-driven per-1k tiers
 (offset per color, diecut flat), per-sq-inch lamination on needed
 runnings, per-finished-piece gluing, 50% margin with round-up step.
 
-Open confirmations from the golden case: (1) the ₱1,000 = delivery? (2)
-lamination deliberately excludes waste runnings? (3) offset/diecut tiers
-driven by piece qty even though impressions = running sheets (~1,792
-here)? (4) finish count 5,100 = order + 100 delivered overrun — is +100
-the habit?
+**Founder corrections (2026-08-27, same day):**
+
+- **Lamination = running-cut area × ALL runnings physically processed**
+  (~1,792 incl. waste — "actual count depends on the quality of the
+  process; less waste, higher output"). Rejuv corrected: 318.5 sq in ×
+  0.007 × 1,792 = **3,995**.
+- **Offset & diecut tiers count RUNNING SHEETS, not pieces**: 1,792 =
+  "1k premium plus another 1k for the remainder 792" → offset
+  (400+200)×4 = **2,400**; diecut 500+200 = **700**.
+- **Finish count = yield less damages**: 1,792 × 3 = 5,376, less
+  damages → **5,100 best estimate** (~5% damage rate; encoded in
+  `estimateFinishCount`).
+- Corrected job total: **₱23,570 → unit 4.714 → quote ₱7.10** at 50%.
+  The as-narrated v1 math (26,290 / ₱7.90) is kept in the test as a
+  regression marker — the corrected rules price this job **₱0.80/pc
+  lower**, i.e. the same margin with a more competitive quote, or ~67%
+  effective margin at the old price.
+- Still open: ₱1,000 delivery confirmation (the unnamed gap in his
+  26,290 total).
 
 ### Archive finds (E:\D2C Newest Jobs, mined 2026-08-27)
 

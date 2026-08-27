@@ -2,55 +2,67 @@
 // 2026-08-27) - his current-day method, spoken end to end. Rates live in
 // the caller's rate book; these functions encode the SHAPES of the rules.
 
-/** Tiered per-1k charge, driven by ORDER QUANTITY (founder counts "the
- *  first 1k + N succeeding 1ks" off the piece count: a 5,000-pc job =
- *  first 1k + 4 additional). Used for offset running (per color) and
- *  diecutting (flat). */
+/** Tiered per-1k charge, driven by RUNNING SHEETS (founder correction,
+ *  2026-08-27: "It's 1k premium plus another 1k for the remainder 792
+ *  running sheets" - the press and diecutter see sheets, not pieces).
+ *  Used for offset running (per color) and diecutting (flat). */
 export function tieredPer1k(
-  quantity: number,
+  runningSheets: number,
   firstPer1k: number,
   succeedingPer1k: number,
 ): number {
-  if (quantity <= 0) return 0;
-  const blocks = Math.ceil(quantity / 1000);
+  if (runningSheets <= 0) return 0;
+  const blocks = Math.ceil(runningSheets / 1000);
   return firstPer1k + Math.max(0, blocks - 1) * succeedingPer1k;
 }
 
-/** Offset running cost: per-color tiers x number of colors.
- *  Golden case: 400/color first 1k + 200/color per succeeding 1k,
- *  4 colors, 5,000 pcs -> 1,600 + 3,200 = 4,800. */
+/** Offset running cost: per-color tiers x number of colors, on RUNNING
+ *  SHEETS. Golden case corrected: 1,792 runnings = first 1k + 1 more ->
+ *  (400 + 200) x 4 colors = 2,400. */
 export function offsetRunCost(
-  quantity: number,
+  runningSheets: number,
   colors: number,
   firstPerColorPer1k = 400,
   succeedingPerColorPer1k = 200,
 ): number {
   return (
-    tieredPer1k(quantity, firstPerColorPer1k, succeedingPerColorPer1k) * colors
+    tieredPer1k(runningSheets, firstPerColorPer1k, succeedingPerColorPer1k) *
+    colors
   );
 }
 
-/** Plastic lamination: priced per SQUARE INCH of the running-size spread,
- *  applied to the runnings that carry product (founder used the NEEDED
- *  runnings, 1,666.66, not the wastage sheets).
- *  Golden case: 13 x 24.5 = 318.5 sq in x 0.0070 x 1,666.66 = 3,716. */
+/** Plastic lamination: per SQUARE INCH of the running-size spread,
+ *  applied to ALL runnings physically processed (founder correction:
+ *  waste sheets get laminated too - "1,792 more or less, actual count
+ *  depends on the quality of the process; less waste, higher output").
+ *  Rejuv: 13 x 24.5 = 318.5 sq in x 0.0070 x 1,792 = 3,995. */
 export function laminationPlasticCost(
   stripLength: number,
   stripWidth: number,
-  runningsNeeded: number,
+  runningsProcessed: number,
   ratePerSqIn = 0.007,
 ): number {
-  return stripLength * stripWidth * ratePerSqIn * runningsNeeded;
+  return stripLength * stripWidth * ratePerSqIn * runningsProcessed;
 }
 
-/** Diecut: flat tiers on order quantity.
- *  Golden case: 500 first 1k + 200 x 4 = 1,300 for 5,000 pcs. */
+/** Diecut: flat tiers on RUNNING SHEETS (founder correction).
+ *  Golden case corrected: 1,792 runnings -> 500 + 200 = 700. */
 export function diecutCost(
-  quantity: number,
+  runningSheets: number,
   firstPer1k = 500,
   succeedingPer1k = 200,
 ): number {
-  return tieredPer1k(quantity, firstPer1k, succeedingPer1k);
+  return tieredPer1k(runningSheets, firstPer1k, succeedingPer1k);
+}
+
+/** Finish count: yield less damages. Founder: 1,792 runnings x 3 outs =
+ *  5,376, "less damages... 5,100 is the best estimate" (~5% damage). */
+export function estimateFinishCount(
+  runningsProcessed: number,
+  outsPerRunning: number,
+  damageRate = 0.05,
+): number {
+  return Math.round(runningsProcessed * outsPerRunning * (1 - damageRate));
 }
 
 /** Gluing: per FINISHED piece (finish count = order + overrun actually

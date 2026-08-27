@@ -1,26 +1,30 @@
 import { describe, it, expect } from 'vitest';
 import { bestStripPlan } from '../src/strip.js';
 import {
-  offsetRunCost, laminationPlasticCost, diecutCost, gluingCost, quotePrice,
+  offsetRunCost, laminationPlasticCost, diecutCost, gluingCost,
+  estimateFinishCount, quotePrice,
 } from '../src/pricing.js';
 
-// THE GOLDEN CASE - narrated end-to-end by the founder, 2026-08-27.
-// Rejuv set box: L=3.5 W=2.36 H=4.14 in, 5,000 pcs, laminated, no window.
-// Running size 13 x 24.5 (3-up), 3 runnings per 43x31 (strips along 43),
-// +125 running wastage, paper P18/large, CTP 225x4, offset 400/200 per
-// color per 1k, plastic lamination 0.0070/sq in, diecut 500/200 per 1k,
-// gluing 0.75 x 5,100 finish count, delivery P1,000 (LALAMOVE - included
-// in his 26,290 total though unnamed in the narration), margin 50%,
-// quote rounded to P7.90.
+// THE GOLDEN CASE - Rejuv set box, narrated end-to-end by the founder
+// (2026-08-27) and then CORRECTED by him in review:
+//   - offset & diecut tiers count RUNNING SHEETS (1,792 = 1k + remainder),
+//     not piece quantity;
+//   - lamination applies to ALL processed runnings (1,792), waste included;
+//   - finish count = 1,792 x 3 = 5,376 less damages -> ~5,100.
+// Spec: L=3.5 W=2.36 H=4.14 in, 5,000 pcs, laminated, no window.
+// Running 13x24.5 (3-up), 3 runnings per 43x31 (strips along the 43 side),
+// +125 running wastage, paper P18/large, CTP 225x4, delivery P1,000
+// (LALAMOVE - present in his 26,290 narration total though unnamed).
 
 const QTY = 5000;
-const OUTS = 3;               // per running size
+const OUTS = 3;
 const RUNNING = { L: 24.5, W: 13 };
-const WASTE = 125;            // R4 allowance, running sheets
+const WASTE = 125;
 
-describe('golden case: Rejuv set box, his math to the peso', () => {
-  const runningsNeeded = QTY / OUTS;                    // 1,666.66
-  const runningsToBuy = runningsNeeded + WASTE;         // 1,791.66
+describe('golden case (corrected): Rejuv set box', () => {
+  const runningsNeeded = QTY / OUTS;                 // 1,666.66
+  const runningsToBuy = runningsNeeded + WASTE;      // 1,791.66
+  const runningsPhysical = Math.ceil(runningsToBuy); // 1,792
   const plan = bestStripPlan({ upsPerRunning: OUTS, stripLength: RUNNING.L, stripWidth: RUNNING.W });
 
   it('3 runnings per 43x31 only via the along-43 orientation (R6b)', () => {
@@ -28,40 +32,49 @@ describe('golden case: Rejuv set box, his math to the peso', () => {
   });
 
   const largeExact = runningsToBuy / plan.runningsPerLarge; // 597.222
-  const largeSheets = Math.ceil(largeExact);                // 598
-
-  it('597.222 -> 598 large sheets', () => {
+  it('597.222 -> 598 large sheets; paper on the unrounded count', () => {
     expect(largeExact).toBeCloseTo(597.222, 3);
-    expect(largeSheets).toBe(598);
+    expect(Math.ceil(largeExact)).toBe(598);
+    expect(largeExact * 18).toBeCloseTo(10750, 0);
   });
 
-  // He prices paper on the UNROUNDED large count: 597.222 x 18 = 10,750
   const paper = largeExact * 18;
   const ctp = 225 * 4;
-  const offset = offsetRunCost(QTY, 4);
-  const lam = laminationPlasticCost(RUNNING.L, RUNNING.W, runningsNeeded);
-  const die = diecutCost(QTY);
-  const glue = gluingCost(5100);
-  const delivery = 1000; // the unnamed P1,000 completing his 26,290
+  const offset = offsetRunCost(runningsPhysical, 4);     // sheets-driven
+  const lam = laminationPlasticCost(RUNNING.L, RUNNING.W, runningsPhysical);
+  const die = diecutCost(runningsPhysical);              // sheets-driven
+  const finish = estimateFinishCount(runningsPhysical, OUTS); // ~5,107
+  const glue = gluingCost(5100);                         // his best estimate
+  const delivery = 1000;
 
-  it('each component matches his narration', () => {
-    expect(paper).toBeCloseTo(10750, 0);
-    expect(ctp).toBe(900);
-    expect(offset).toBe(4800);
-    expect(lam).toBeCloseTo(3716, 0);
-    expect(die).toBe(1300);
+  it('corrected components: offset 2,400 / lamination ~3,995 / diecut 700', () => {
+    expect(offset).toBe(2400);   // (400 + 200) x 4 colors
+    expect(lam).toBeCloseTo(3995.26, 1);
+    expect(die).toBe(700);       // 500 + 200
+  });
+
+  it('finish count: 5,376 yield less ~5% damages ~ 5,100', () => {
+    expect(runningsPhysical * OUTS).toBe(5376);
+    expect(finish).toBeGreaterThanOrEqual(5090);
+    expect(finish).toBeLessThanOrEqual(5120);
     expect(glue).toBe(3825);
   });
 
-  it('total prod cost 26,290 (named items 25,290 + P1,000 delivery)', () => {
-    const total = Math.round(paper) + ctp + offset + Math.round(lam) + die + glue + delivery;
-    expect(total).toBeGreaterThanOrEqual(26289);
-    expect(total).toBeLessThanOrEqual(26291);
+  it('corrected total 23,570 -> unit 4.714 -> quote P7.10 at 50% margin', () => {
+    const total =
+      Math.round(paper) + ctp + offset + Math.round(lam) + die + glue + delivery;
+    expect(total).toBe(23570);
+    const unit = total / QTY;
+    expect(unit).toBeCloseTo(4.714, 3);
+    expect(quotePrice(unit)).toBeCloseTo(7.1, 10);
   });
 
-  it('unit cost 5.258, 50% margin, quote P7.90', () => {
-    const unit = 26290 / QTY;
-    expect(unit).toBeCloseTo(5.258, 3);
-    expect(quotePrice(unit)).toBeCloseTo(7.9, 10);
+  it('documents the delta vs the as-narrated v1 math (26,290 / P7.90)', () => {
+    // v1 counted offset/diecut tiers by piece qty and lamination on needed
+    // runnings only -> P0.80/pc higher quote. Kept as a regression marker:
+    // if this ever "fixes itself", the rules drifted.
+    const v1Total = 26290;
+    const delta = quotePrice(v1Total / QTY) - 7.1;
+    expect(delta).toBeCloseTo(0.8, 10);
   });
 });
