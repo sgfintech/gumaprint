@@ -104,4 +104,111 @@ Evidence from the page inbox (reference screenshots, 2025–2026):
 
 ---
 
-*Next entry: PP-002 (awaiting founder).*
+## PP-002 — Quotation is owner-only and takes 45 minutes to 2 days
+
+**Status:** captured 2026-08-27 · **Priority: P0 — the core bottleneck; the reason PMOS exists**
+
+### The pain as lived
+
+Once the client's spec was collected — boxes as H×L×W, fliers as H×L,
+stickers by diameter — the price quotation could be produced by **only one
+person: the owner**. Best case it took **45 minutes**; when he was not
+physically in front of his computer, **up to 2 days**.
+
+The manual pipeline, every single time:
+
+1. Open **Adobe Illustrator** and *gang up* the job from the specs — lay
+   the piece out on the running size to see how it fits.
+2. Open the **Excel files** and hunt for the closest past project as a
+   reference (e.g. a beauty-product box).
+3. Feed the gang-up results back into the sheet: **number of outs** per
+   running size, **number of large paper sheets** needed (43×31 — the
+   supplier's large paper size).
+4. **Re-confirm supplier pricing** — call/message the supplier to check
+   whether the last quoted paper price still stands or they've repriced.
+5. Calculate actual running pieces, re-run the Excel formulas, add the
+   mark-up.
+6. Excel yields the **price per piece / per box order**.
+7. Send the quote back via Messenger, or email if the client prefers.
+
+### What it cost
+
+- 45 min – 2 days per quote × every inquiry that survived PP-001. The
+  2-day tail is where customers walked (compounds directly with PP-001's
+  lost-lead count).
+- Zero delegation possible: the gang-up skill, the Excel formulas, the
+  supplier rates, and the mark-up policy all lived in the owner's head and
+  personal files. Quoting stopped whenever the owner was away — the
+  business had a single point of failure and it was him.
+- Supplier repricing risk: quote first, discover the paper price moved
+  later → margin silently eaten.
+
+### Root cause
+
+1. **Outs/imposition computed by hand in Illustrator** — the geometric
+   step (how many pieces fit a 43×31 sheet, with rotation) was manual CAD
+   work for what is essentially arithmetic.
+2. **Rate knowledge fragmented across personal Excel files** — priced by
+   analogy to the "closest past project", not from a normalized rate book.
+3. **Supplier prices had no freshness tracking** — every quote required a
+   live re-confirmation because the sheet never knew when a price was last
+   verified.
+4. **No delegation boundary** — showing anyone the Excel meant showing
+   them costs, supplier rates, and margins.
+
+### PMOS feature mapping
+
+- **Instant quote from the private rate book** — the PMOS pricing engine
+  (11 rate bases, sheet planning, minimums, mark-up) is this Excel + its
+  formulas, productized. Target: the 45-minute floor becomes < 1 minute
+  for standard work.
+- **Imposition / gang-up calculator** — compute outs automatically from
+  piece dimensions + stock sheet size (43×31 and any other supplier
+  sizes), with rotation, bleed, gripper and margins. *Engine gap
+  identified: the current PMOS engine takes `outs` as an INPUT — this
+  pain point says computing outs was ~half the manual work, so an outs
+  calculator is a required engine extension, not a nice-to-have.*
+- **Supplier price book with freshness** — per-material supplier prices
+  carry a last-confirmed date; quotes flag when they rest on stale prices
+  ("paper price last confirmed 34 days ago — reconfirm before committing").
+- **Delegate without disclosure** — staff (or the PP-001 AI Front Desk)
+  produce quotes against the rate book without ever seeing supplier
+  costs or mark-up; the owner-only bottleneck dissolves without leaking
+  the trade knowledge that took 12 years to build.
+- **Quote history as the new "closest project"** — every quote is stored
+  structured, so pricing-by-analogy becomes a searchable, priced catalog
+  instead of an Excel archaeology dig.
+
+### AI upgrade (beyond the engine)
+
+1. **Spec → dieline inference for boxes** — H×L×W plus box style implies
+   the unfolded blank size the gang-up actually needs; AI proposes the
+   blank + layout, owner approves. (Fliers/stickers are trivial geometry;
+   boxes are where Illustrator time went.)
+2. **Anomaly guard** — the quote is sanity-checked against the history of
+   similar jobs ("this came out 3× cheaper than every previous
+   beauty-box quote — check the outs"). Catches the fat-finger that a
+   tired owner at 11pm cannot.
+3. **Supplier reprice assistant** — drafts the reconfirmation message to
+   the supplier and updates the price book from the reply, keeping
+   freshness dates current with near-zero owner effort.
+4. **Away-from-desk quoting** — the whole pipeline runs from a phone chat
+   with the AI Front Desk; "not physically in front of my computer" stops
+   being a 2-day delay.
+
+### Guardrails / notes
+
+- Chains directly with PP-001: Front Desk collects spec → engine prices →
+  quote goes back out via Messenger/email in the client's preferred
+  channel. One pipeline, two pain points closed.
+- The 43×31 sheet, outs-per-running-size, and closest-project workflow
+  are exactly the vocabulary of the existing PMOS engine and its Amyzing
+  regression suite — the founder's process independently validates the
+  engine design, and the engine's `outs`-as-input shortcut is now a named
+  gap with a real-world justification.
+- Mark-up stays a private, owner-controlled knob — visible to no one,
+  including staff and the AI's chat surface.
+
+---
+
+*Next entry: PP-003 (awaiting founder).*
