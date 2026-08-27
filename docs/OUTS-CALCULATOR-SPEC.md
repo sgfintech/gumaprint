@@ -187,6 +187,37 @@ more. Sheet margins ≈ 0.1–0.75 in. **Outs: 2 per quarter sheet → 8 per
 2. **Reina Cosmetics facial-set window box** — mockup + dieline images
    received; window-lid variant, to be decoded in a later round.
 
+### Archive finds (E:\D2C Newest Jobs, mined 2026-08-27)
+
+- **The founder already designed the job record** — `D2C Printing Job
+  Details.xlsx/.ods` (Feb 2023) is a header row, never filled: *Project
+  Name | Box size | Materials | Specs | Price/Pc | Quantity | Printing
+  Press | Paper | Running Size | Running Qty | Total Outs | Date
+  Processed | Del Date | Status*. Manual entry never happened (PP-003's
+  smoking gun). **These 14 columns, in his words, are the PMOS job
+  record's field list.** Confirms canonical vocabulary: "Running Size",
+  "Running Qty", "Total Outs".
+- **Corpus item 3 — Amyzing soap box** (`Soap Box Price Quotation_new.pdf`,
+  Jan 2023): Size **6.2×6.2×3 cm**; Materials **Foldcoat Caliper 15**;
+  Full colors; Glossy lamination; gold stamping + emboss; **10,000 pcs @
+  ₱8.00 = ₱80,000**; DP terms: 60% first-time clients / 50% repeat,
+  balance before delivery; lead time 2–3 weeks after artwork+mockup
+  approval. (Same client as the pmos Amyzing regression suite —
+  cross-check opportunity.)
+- **Quote document format** captured (his letterhead → attn → FINAL
+  PRICE QUOTATION block → specs list → DP terms → lead time) — becomes
+  the PMOS quote-PDF template.
+- **`D2C PRICING.pdf` is a SUPPLIER quotation** (Liberty Corrugated
+  Boxes → D2C, Dec 2022): corrugated clamshell 13½×11×6½ #175 B-flute,
+  qty breaks 1,000 @ ₱78 / 5,000 @ ₱57, VAT-inc, 7-day price validity.
+  Findings: corrugated work was SUBCONTRACTED (rate book needs
+  buy-vs-make jobs), supplier prices carry quantity breaks and expire in
+  days (validates PP-002 freshness tracking).
+- Also staged for decode: `Midbox gang up.ai`, `maebelle gang up.ai`,
+  `Rejuv 1 box diecut pattern.pdf`, `Railen Paper Pricelist.jpg`
+  (supplier paper prices), `Corrugated Shelf Box.ods`, three more client
+  quotation PDFs (Clamshell/Mac Boncodin, Eye Lash/Nien Mendoza, Deo).
+
 ## Open risks
 
 - Terminology mapping: founder's terms ("outs", "running size") are the
