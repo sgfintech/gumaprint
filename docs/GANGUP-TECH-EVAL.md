@@ -100,6 +100,42 @@ For GumaPrint's actual product mix the math is friendlier still:
    category. Studying their *feature lists* for the subscription pitch is
    fair game; depending on their platforms is strategic self-harm.
 
+## 4b. Pacdora (added 2026-08-27, founder asked)
+
+**What it is:** freemium SaaS with 3,000+ **parametric** dieline
+templates — pick a style (FEFCO boxes, tuck end, tray, display, pouches,
+paper bags…), type L/W/H + material + thickness, get the dieline
+instantly; export AI/PDF/DXF + 3D mockup PNG. Since July 2025 they also
+sell a **3D API + dieline-generator API** for integration (commercial).
+
+**What Pacdora is NOT:** a quoting/costing system. It generates geometry
+and mockups; it knows nothing about outs on a 43×31 sheet, supplier
+prices, press costs, or NET-per-scenario. It does not compete with the
+PMOS core — it lives at the presentation/prepress layer.
+
+**Decode → decisions:**
+
+1. **It validates our architecture.** `styleABlank()` IS a Pacdora-style
+   parametric template — except powered by the founder's own measured
+   construction rules, which no template store has.
+2. **Adopt the FEFCO/ECMA taxonomy** (public industry standards) as the
+   style library backbone: founder dialect ↔ standard code (e.g. "top
+   tuck end, bottom locked" ≈ reverse/straight tuck with 1-2-3 snap-lock
+   bottom; "clamshell"; "sleeve and drawer" = the Match Box job). PMOS
+   speaks both languages; implementing FEFCO styles from the public spec
+   is legitimate — copying Pacdora's template files is not.
+3. **Candidate BUY at the presentation layer only:** their 3D API could
+   render customer-facing mockups (the Reina-style mockup the founder
+   makes by hand today) — optional, behind an adapter, never in the
+   quoting path. Same seam rule as Phoenix.
+4. **Immediate practical use for GumaPrint:** the free tier can generate
+   dielines for new jobs TODAY, replacing some manual Illustrator
+   drawing while our own generator matures. Interim tool, not a
+   dependency.
+5. **Dieline export goes on our roadmap:** our blank generator already
+   knows the geometry; emitting SVG/PDF dielines is a small step and
+   removes the last reason to redraw blanks by hand.
+
 ## 5. Consequence for the roadmap
 
 The PP-002 imposition-calculator engine extension stays **in-house** and
