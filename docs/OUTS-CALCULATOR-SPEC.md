@@ -125,6 +125,14 @@ correct):**
 vocabulary? Do B/C corners lock without glue? Which styles get the
 window patch option?*
 
+- **Dimension intake, 2026-08-27:** founder asks the client to specify
+  "W=? H=? L=?"; client replies e.g. "L=4, W=4.2, H=5" — **in inches or
+  cm** (calculator must accept both units per quote). The client
+  self-reports the three numbers; mapping of L/W/H onto specific box
+  panels still to be confirmed with the founder (hypothesis pending:
+  L = front-panel width, W = side-panel depth, H = standing height along
+  the tuck-lid axis).
+
 ### Round 3 — fliers/rectangles (Round 1 Q1–Q4 above, now second in line)
 
 ### Round 4 — stickers/circles (not yet asked)
