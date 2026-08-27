@@ -216,4 +216,56 @@ The manual pipeline, every single time:
 
 ---
 
-*Next entry: PP-003 (awaiting founder).*
+## PP-003 — No system of record: job knowledge scatters and dies
+
+**Status:** captured 2026-08-27 · **Priority: P0 — surfaced live, mid-interview**
+
+### The pain as lived
+
+While assembling the validation corpus, the founder went to supply the
+exact specs (L×H×W) of a job he is STILL processing today — and could
+not: *"since i don't have the system, that one imp thing is lost."*
+Twelve years of jobs live fragmented across Messenger threads, Adobe
+Illustrator/PDF files, Excel sheets, and memory. There is no single
+place where a job's spec, quote, layout, sheet count, and price exist
+together. When a thread scrolls away or a file's context is forgotten,
+the job's knowledge is gone — even for active projects.
+
+### What it cost
+
+- Re-asking clients for details they already gave (looks unprofessional)
+- Repeat orders cannot be repriced or rerun quickly — the "closest past
+  project" hunt of PP-002 exists BECAUSE there is no record system
+- The business's most valuable asset — 12 years of priced, produced,
+  delivered jobs — is unqueryable
+- Live demonstration: a current job's spec was unretrievable mid-task
+
+### Root cause
+
+Tools were channels and canvases (Messenger, Illustrator, Excel), never
+a database. Nothing ever wrote a job record.
+
+### PMOS feature mapping
+
+- **Job record as the spine**: every job = one structured record (client,
+  spec with units, style, blank, layout/outs, sheets, supplier prices
+  used, quote, status, files attached). Created automatically by the
+  AI Front Desk intake (PP-001) and the quote pipeline (PP-002) — the
+  record is a BY-PRODUCT of quoting, zero extra data entry.
+- **Files attach to the record**: die files, artwork, proofs live on the
+  job, not in a folder graveyard.
+- **Repeat order = one click**: recall record → refresh supplier prices
+  (freshness dates, PP-002) → requote.
+
+### AI upgrade
+
+- **Artifact archaeology**: old .ai/PDF die files can be reverse-decoded
+  (geometry → spec, blank, outs) to reconstruct records for past jobs —
+  proven live on 2026-08-27, when the Kensotakara die file yielded the
+  full spec (~L10×W7.5×H12.5 cm) that no record system held. The
+  corpus for ENGINE-VALIDATION-PLAN can be built this way from files
+  alone, without relying on memory.
+
+---
+
+*Next entry: PP-004 (awaiting founder).*
