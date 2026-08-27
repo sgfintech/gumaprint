@@ -128,10 +128,24 @@ PMOS core — it lives at the presentation/prepress layer.
    render customer-facing mockups (the Reina-style mockup the founder
    makes by hand today) — optional, behind an adapter, never in the
    quoting path. Same seam rule as Phoenix.
-4. **Immediate practical use for GumaPrint:** the free tier can generate
-   dielines for new jobs TODAY, replacing some manual Illustrator
-   drawing while our own generator matures. Interim tool, not a
-   dependency.
+4. **Immediate practical use for GumaPrint — capability extender, not
+   just convenience (founder, 2026-08-27):** most free-tier styles the
+   founder has built himself; but some he NEVER built — and over the
+   years he turned clients away for exactly those, for lack of actual
+   construction knowledge. Lost sales. Using Pacdora's free tier as the
+   working reference for unfamiliar styles turns those refusals into
+   accepted jobs: "not only relying on experience, but also on
+   technology."
+   The legitimate-use line: driving Pacdora's app as a TOOL inside
+   GumaPrint's workflow (generating a dieline for a real job, per their
+   tier terms) is what the product is for. Bulk-copying their template
+   library into PMOS-the-product remains off-limits.
+   **The conversion loop:** each unfamiliar style goes Pacdora reference
+   → real GumaPrint job → measured production die → encoded into OUR
+   style DB with tests (exactly the Style A path). Technology bootstraps
+   the style; the delivered job makes it experience; the test makes it
+   permanent. Over time PMOS's own style DB outgrows the need for the
+   reference.
 5. **Dieline export goes on our roadmap:** our blank generator already
    knows the geometry; emitting SVG/PDF dielines is a small step and
    removes the last reason to redraw blanks by hand.
