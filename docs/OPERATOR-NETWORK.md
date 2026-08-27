@@ -36,13 +36,34 @@ vetting function to live IN the product.
    operator profiles; PrintAir scales the same pattern to many tenants.
    The founder has already operated the model the platform encodes.
 
-## Founder inputs needed
+## ANSWERED (founder, 2026-08-27): D2C owned NOTHING
+
+*"D2C own none. Just knowledge, guts, and marketing decision."*
+
+Consequences, all structural:
+
+1. **Every cost tier in the workbooks is an OPERATOR rate card** — CTP
+   225–280, 1st-1k 400/succ 200, diecut 500/200, gluing 0.50–1.00: these
+   are the vetted network's standing prices as D2C knew them. The cost
+   model we encoded IS the operator-network rate book. Freshness markers
+   apply to every line.
+2. **"Own equipment" is not a special case** — it's just another
+   operator profile (one the tenant happens to control). The
+   orchestrator model is PRIMARY, not an extension.
+3. **GumaPrint can reboot asset-light**: the original business ran 12
+   years on zero iron. The reboot needs the AI Front Desk + the engine +
+   re-vetted operators — no capital equipment. The scarce asset was
+   always the knowledge, and that is what is being encoded into PMOS
+   right now.
+4. **PMOS market widens**: subscribers don't need to own presses. Print
+   brokers, resellers, designers-turned-sellers — anyone with clients
+   and guts can run the D2C model with PMOS as the knowledge. "A print
+   business in a box."
+
+## Founder inputs still open
 
 - Roughly how many vetted operators, and in which classes?
-- Rate cards: do operators quote per job, or hold standing rates D2C
-  kept in its head/sheets?
-- Did D2C own any press at all, or was all printing routed? (Decides
-  whether "own equipment" is a first-class case or just another
-  operator profile.)
+- Operator rate cards: standing rates (as the workbooks suggest) or
+  re-quoted per job? How often did they reprice?
 - The 2M-pcs job: worth a corpus entry of its own if records survive —
   largest-scale data point available.
