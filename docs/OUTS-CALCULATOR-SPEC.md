@@ -11,9 +11,11 @@ enter the code. Worked examples from real jobs are the ground truth
 library, zero runtime dependencies, deterministic, works offline. Portable
 into PMOS later through a single interface (per GANGUP-TECH-EVAL decision).
 
-**Build order:** fliers/rectangles → stickers/circles → box blanks.
-Simplest geometry first so the interview rhythm and test harness are
-proven before the hard case.
+**Build order (founder-set, 2026-08-27):** **boxes first** — "this is
+where most profits come from, not flyers, based on my 12 years of
+experience." Then fliers/rectangles, then stickers/circles. The revenue
+case leads even though it is the hardest geometry; rectangles and circles
+fall out almost for free once the box path works.
 
 ---
 
@@ -48,11 +50,52 @@ must line up in rows/columns — every cut goes edge to edge)? Or do you
 also do die-cut/plotter layouts that allow staggered or interlocked
 placement?
 
+*Answers:*
+
+- **Q1 (partial), 2026-08-27:** units are **inches** — "by suppliers'
+  vocabularies too." Supplier large sheet **CONFIRMED 43×31 in** ("43x21"
+  was a typo — founder: "43x31 my mistake"). 43×31 becomes the default
+  stock size; stock sizes remain configurable.
+- Still open from Q1: running-size flow (cut large sheet first, then gang
+  on running size?), press model(s), typical running sizes.
+
+### Round 2 — BOXES (ASKED 2026-08-27, awaiting answers) — moved to front per founder
+
+**Q5. Box styles.** Which box constructions did D2C actually make and
+which earned most? (E.g. tuck-end folding cartons for cosmetics, boxes
+with window patches, snap-lock/auto bottoms, tray+lid/rigid, mailers,
+sleeves — use your own names for them; your names become the code's
+names.)
+
+**Q6. From H×L×W to the flat blank — your formula.** For your most common
+box style, teach the layout: starting from the finished box dimensions,
+how do you construct the unfolded dieline in Illustrator? Panel by panel —
+which dimension drives each panel, glue-flap width, tuck-flap depth, dust
+flaps, any allowances you add (board thickness, folding tolerance). This
+is the crown-jewel knowledge; take it slow, one style at a time.
+
+**Q7. One real box job, end to end, with numbers.** A real order (e.g. a
+beauty-product box): H×L×W, style, board/material used, the blank size it
+produced, how many blanks you ganged per sheet (and the sheet/running size
+used), total sheets bought for the order quantity incl. spoilage/makeready
+allowance, and — if you remember — the price quoted. Becomes test #1.
+
+**Q8. Die & nesting rules.** Boxes are die-cut: minimum spacing between
+blanks on the layout (or do blanks share knife lines?), can blanks be
+rotated 90° or nested head-to-toe/interlocked to fit more, and does board
+grain direction constrain orientation? Any rule about how many ups the
+die itself allows (die cost vs outs trade-off)?
+
+**Carried over (still open):** ~~sheet size~~ **resolved: 43×31 in
+confirmed**; whether the large sheet is cut to a running size before
+ganging, press model(s), typical running sizes — for boxes specifically
+too, since board may run different sizes than paper.
+
 *Answers: (pending)*
 
-### Round 2 — stickers/circles (not yet asked)
+### Round 3 — fliers/rectangles (Round 1 Q1–Q4 above, now second in line)
 
-### Round 3 — box blanks from H×L×W (not yet asked)
+### Round 4 — stickers/circles (not yet asked)
 
 ---
 
