@@ -187,6 +187,40 @@ more. Sheet margins ≈ 0.1–0.75 in. **Outs: 2 per quarter sheet → 8 per
 2. **Reina Cosmetics facial-set window box** — mockup + dieline images
    received; window-lid variant, to be decoded in a later round.
 
+### Gang-up files decoded (2026-08-27)
+
+- **Midbox gang up.ai, page 2**: quarter sheet 15.5×21.5, **4-up**;
+  box ≈ L 4.17 × W 2.80 × H 3.03 in; lid = L×W ✓ (lid-depth-equals-W rule
+  holds); tuck ≈ **0.59** (vs 0.71 on Kensotakara → tuck depth is per-job,
+  not constant).
+- **Midbox gang up.ai, page 1**: running size **12×18 in**, **20-up** of a
+  mini box ≈ L 1.30 × W 0.79 × H 2.87 in.
+- **maebelle gang up.ai**: running size **15.5×24 in**, 2-up;
+  box ≈ L 4.72 × W 2.68 × H 4.23 in.
+- Conclusion: running sizes are per-job choices (15.5×21.5, 12×18,
+  15.5×24 so far), and tuck/flap depths vary by box size. Both become
+  job-level inputs with defaults, not constants.
+
+### Cost model decoded and encoded (2026-08-27)
+
+From `All Computations_New.xlsx` + `Ysquivel Perfume Box.xlsx` (his own
+formulas): scenario-pricing, NOT fixed markup. Per scenario block:
+qty row (A=order qty, C=PAPER large sheets, E=RUNNING sheets =C×2, outs
+hidden as literal multiplier in D formula =E×outs), unit-price row
+(candidate price/pc, paper ₱/sheet, CTP ₱280×plates, press "1 1K" ₱400 +
+"PER/1K" ₱800, BLADE ₱1800–2500, CLICHÉ ₱300, DIECUT ₱300/₱150,
+LALAMOVE ₱1000, PLASTIC ₱1.77–2.35/running sheet, UV ₱0.89–0.90/sheet,
+gluing ₱0.40/pc), then TOTAL / GROSS / NET = compare NET across
+(qty, price) scenarios and choose. Implemented in
+`packages/outs-calculator/src/costModel.ts`; replay tests pin his exact
+TOTALs and NETs (Ysquivel block 1: 12,012 / 11,988; All-Computations
+perfume block 1: 7,913 / 5,087). **12/12 tests green.**
+
+⚠️ **Founder question (bug or intent?):** in `All Computations_New.xlsx`
+the *gluing* column (R) sits OUTSIDE the TOTAL sum range (=SUM(C:Q)) —
+gluing cost (e.g. ₱480 on the 31×23 perfume block) never entered TOTAL
+or NET. If unintentional, some historical quotes understated cost.
+
 ### Archive finds (E:\D2C Newest Jobs, mined 2026-08-27)
 
 - **The founder already designed the job record** — `D2C Printing Job
