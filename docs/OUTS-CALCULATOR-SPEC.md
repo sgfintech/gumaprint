@@ -309,6 +309,41 @@ green): Dalya 21.5 → 8/large, zero off-cut; Beauty Bliss 25 → 6/large +
 **Still open:** off-cut disposition (the 18/19-inch strips) — another
 job, same job's labels/stickers, or waste in the quote?
 
+### R7 — THE GOLDEN CASE (founder-narrated end to end, 2026-08-27)
+
+Rejuv set box: **L=3.5 W=2.36 H=4.14 in, 5,000 pcs, laminated, no
+window**. His complete math, now `test/golden-rejuv.test.ts` (26/26
+green):
+
+- Running size **13×24.5**, 3-up; **3 runnings per 43×31** — only
+  possible cutting strips along the 43 side (3×13=39) → **R6b: strip
+  orientation must be tried BOTH ways** (`bestStripPlan`).
+- 5,000 ÷ 3 outs = 1,666.66 runnings **+125 waste (R4, in-band)** ÷ 3
+  runnings/large = 597.222 → **598 large**; paper priced on the
+  UNROUNDED count: 597.222 × ₱18 = **₱10,750**.
+- **CTP ₱225/plate × 4 = 900** (2026 rate; 2022 workbook had 280).
+- **Offset run: 400/color first 1k + 200/color per succeeding 1k,
+  driven by ORDER QTY** (5,000 = first 1k + 4 more) = **4,800**.
+- **Plastic lamination: ₱0.0070 per sq inch of running spread** ×
+  runnings NEEDED (1,666.66, not the waste sheets) = **3,716**.
+- **Diecut: 500 first 1k + 200 succeeding**, qty-driven = **1,300**.
+- **Gluing 0.75 × 5,100 FINISH COUNT** (order + overrun) = **3,825**.
+- Named items sum to 25,290; his stated total is **26,290** — the
+  ₱1,000 gap is exactly the LALAMOVE delivery constant from his old
+  workbooks, included but unnamed. FOUNDER TO CONFIRM.
+- Unit cost 26,290 ÷ 5,000 = **5.258**; **margin 50%** → 7.887 →
+  **quoted ₱7.90** (rounded up to ₱0.05 step).
+
+New rule shapes encoded in `src/pricing.ts`: qty-driven per-1k tiers
+(offset per color, diecut flat), per-sq-inch lamination on needed
+runnings, per-finished-piece gluing, 50% margin with round-up step.
+
+Open confirmations from the golden case: (1) the ₱1,000 = delivery? (2)
+lamination deliberately excludes waste runnings? (3) offset/diecut tiers
+driven by piece qty even though impressions = running sheets (~1,792
+here)? (4) finish count 5,100 = order + 100 delivered overrun — is +100
+the habit?
+
 ### Archive finds (E:\D2C Newest Jobs, mined 2026-08-27)
 
 - **The founder already designed the job record** — `D2C Printing Job
