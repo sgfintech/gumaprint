@@ -273,6 +273,33 @@ pairing with flap interleave, (d) mixed 2+1 pattern — and pick max outs
 (tie-break: fewer large sheets). Currently only (a)+(b) exist; (c) passes
 corpus test #1 via bounding boxes, (d) awaits the founder's sample.
 
+**R5 measured examples (three more dies decoded 2026-08-27):**
+
+- **Beauty Bliss box set** (`BOX SET FINAL May 31 2023.pdf`,
+  **15.5×25** running): **3-up pure translation** — all three blanks
+  same orientation ("3 outs symmetrical", founder's example). Blank band
+  1.36 | body 4.81 | 1.99 (≈8.16 tall) ×3 = 24.5 of 25. Body panels
+  across: 5.48 | 1.38 | 5.47 → flat set box ≈ 5.5 × 4.8 × 1.4 in
+  (Reina/Dalya family).
+- **Reina Cosmetics Rejuv** (`Reina Cosmetics Rejuv Diecut 01_19_23.pdf`,
+  **15.5×21.5** quarter): **3-up pure translation** as well; blank ≈
+  front 6.1 | side 1.3 | back 6.1 wide, body 4.18 tall → box ≈
+  6.1 × 4.18 × 1.3 in.
+- **Gentle Skin** (`Gentle Skin Diecut Final.pdf`, **15.5×10.5**
+  running): **2-up with vertical OFFSET** (second blank shifted ~0.4 in
+  down, not rotated) — a third nesting strategy. Mini carton ≈
+  3.27 × 1.33 × 2.07 in.
+
+**Running sizes observed so far:** 15.5×21.5, 15.5×24, 15.5×25,
+15.5×10.5, 12×18. Pattern hypothesis (FOUNDER TO CONFIRM): the 31-inch
+dimension is halved to 15.5 almost always, while the 43-inch dimension
+is **cut to whatever length the layout needs** (43 = 25+18, 21.5×2,
+24+19, 10.5×4…) — running size is an OUTPUT of the layout, not a fixed
+menu, and the off-cut strip presumably serves another job or the same
+job's next pass. If confirmed, the v0.2 chooser optimizes blank packing
+along a free-length 15.5-wide strip and then divides 43 by the strip
+length — a much better model than fixed quarter/half candidates.
+
 ### Archive finds (E:\D2C Newest Jobs, mined 2026-08-27)
 
 - **The founder already designed the job record** — `D2C Printing Job
