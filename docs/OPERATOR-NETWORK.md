@@ -60,9 +60,34 @@ Consequences, all structural:
    and guts can run the D2C model with PMOS as the knowledge. "A print
    business in a box."
 
+## ANSWERED (founder, 2026-08-27): network sizing & redundancy
+
+**3–10 vetted operators per category**, deliberately redundant because
+the most-vetted operator is often fully loaded: standing bench of
+**2–3 small machines + 3 big machines, the rest backups — "the more the
+better."** The SAME 3–10 redundancy pattern applies to **finishing
+process operators** and **paper suppliers**.
+
+Model consequence: routing is **capacity-aware failover**, not just
+class matching. Operator profiles carry an availability/load status;
+the engine routes to the preferred operator and falls through the bench
+when loaded — exactly a primary-plus-replicas pattern. Supplier and
+finishing benches work identically. Network health metric: bench depth
+per category (alert when a category drops below the founder's floor).
+
+## QUEUED — PP-006 candidate: auto call-center for network coordination
+
+Founder: once the current two pain points are done (quote library +
+Messenger automation), the next is an **auto call-center mini system
+inside PMOS** that sends calls and messages — **WhatsApp, Telegram,
+Viber, mobile numbers** — to coordinate the operator/supplier network:
+availability checks, job dispatches, price reconfirmations (feeds the
+freshness system), delivery coordination. Logged for later; not
+designed yet. (Ecosystem note: this is GUMA AI Messenger / GumaDial
+territory — the outbound twin of the inbound Front Desk.)
+
 ## Founder inputs still open
 
-- Roughly how many vetted operators, and in which classes?
 - Operator rate cards: standing rates (as the workbooks suggest) or
   re-quoted per job? How often did they reprice?
 - The 2M-pcs job: worth a corpus entry of its own if records survive —
