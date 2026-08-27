@@ -150,6 +150,40 @@ PMOS core — it lives at the presentation/prepress layer.
    knows the geometry; emitting SVG/PDF dielines is a small step and
    removes the last reason to redraw blanks by hand.
 
+## 4c. Pacdora subscription decision (founder proposal, 2026-08-27)
+
+Founder tested the actual Rejuv box (3.5 × 2.3598 × 4.1402 in) in
+Pacdora's generator — it produced the tuck-end blank with manufacture /
+inner / outer dimensions (board-thickness compensation, 0.0197 in
+caliper). Proposal: subscribe ($199/yr Pro or $708/seat/yr Business) as a
+3–5 year bridge while PMOS learns, then graduate.
+
+**Decision (agreed rationale):**
+
+1. **YES — $199/yr Pro as a DESIGN TOOL, now.** Cheapest hour-saver in
+   the whole stack: production dielines in minutes instead of Illustrator
+   hours, unfamiliar styles unlocked (4b), 3D mockups for clients.
+2. **NO — Pacdora inside the per-quote loop.** Two hard reasons:
+   (a) the app tiers ($199/$708) are the web app — the **API is
+   Pacdora's separate enterprise product** (2025 launch, contact-sales
+   pricing); automating the web app with a bot would violate its terms.
+   (b) A per-quote external dependency contradicts the downloadable/
+   offline PMOS vision and adds latency/availability risk to the
+   2-minute promise.
+3. **The bridge, done right — "measure once per style, not call per
+   quote":** quoting needs only blank-spread-size = f(L, W, H, style,
+   caliper) — a FORMULA, not a service. For each style: generate 3–5
+   sizes in the Pacdora app (legit manual use), measure the exported
+   dielines (same pipeline that decoded the Dalya die), fit our
+   parametric blank function, pin with tests. After that the style is
+   OURS forever, offline, free. Pacdora remains at the design/production
+   layer for artwork dielines and brand-new styles. This is 4b's
+   conversion loop made systematic — the "3–5 years" of learning
+   compresses to roughly one afternoon per style.
+4. If live API integration is ever genuinely wanted (3D mockups in the
+   marketplace UI), request an actual API quote from Pacdora sales
+   first — budget is unknown and separate from the app tiers.
+
 ## 5. Consequence for the roadmap
 
 The PP-002 imposition-calculator engine extension stays **in-house** and
