@@ -160,9 +160,15 @@ caliper). Proposal: subscribe ($199/yr Pro or $708/seat/yr Business) as a
 
 **Decision (agreed rationale):**
 
-1. **YES — $199/yr Pro as a DESIGN TOOL, now.** Cheapest hour-saver in
-   the whole stack: production dielines in minutes instead of Illustrator
-   hours, unfamiliar styles unlocked (4b), 3D mockups for clients.
+1. **YES — $199/yr Pro as a DESIGN TOOL — but timed, not immediate**
+   (revised 2026-08-27: free tier does not allow downloads, so the paid
+   tier is required for any dieline export). Since the founder's OWN
+   archive (515 AI/PDF dies) covers every style he actually earned from —
+   and his dies encode his margins/nesting, which Pacdora's don't — the
+   core style DB is built from the archive at ₱0. Subscribe the day the
+   first paying inquiry arrives for a never-built style, so a customer
+   funds the bridge. Until then the free tier's on-screen dimension
+   readouts serve as a no-cost cross-check reference.
 2. **NO — Pacdora inside the per-quote loop.** Two hard reasons:
    (a) the app tiers ($199/$708) are the web app — the **API is
    Pacdora's separate enterprise product** (2025 launch, contact-sales
