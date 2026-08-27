@@ -208,6 +208,11 @@ The manual pipeline, every single time:
   gap with a real-world justification.
 - Mark-up stays a private, owner-controlled knob — visible to no one,
   including staff and the AI's chat surface.
+- **Founder addendum (2026-08-27):** not confident the current PMOS
+  gang-up-to-calculation measures and architecture are accurate; they must
+  be revisited and evaluated against actual records and tests before being
+  relied on. → Formalized as `ENGINE-VALIDATION-PLAN.md` (engine treated as
+  UNVERIFIED for GumaPrint until the validation gate passes).
 
 ---
 
