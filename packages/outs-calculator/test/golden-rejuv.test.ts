@@ -5,12 +5,16 @@ import {
   estimateFinishCount, quotePrice,
 } from '../src/pricing.js';
 
-// THE GOLDEN CASE - Rejuv set box, narrated end-to-end by the founder
-// (2026-08-27) and then CORRECTED by him in review:
-//   - offset & diecut tiers count RUNNING SHEETS (1,792 = 1k + remainder),
-//     not piece quantity;
-//   - lamination applies to ALL processed runnings (1,792), waste included;
-//   - finish count = 1,792 x 3 = 5,376 less damages -> ~5,100.
+// THE GOLDEN CASE - Rejuv set box. Three passes, each founder-reviewed:
+// v1 narration -> v2 corrections -> v3 FINAL NOTEPAD TALLY (2026-08-27):
+//   Paper 10,750 / CTP 900 / running 2,400 / Plastic lam 3,715 /
+//   Diecut 800 / Glueing 3,825 / Lalamove 1,000  = 23,390.
+// Settled: offset tier counts RUNNING SHEETS (2,400 = (400+200)x4);
+// LALAMOVE P1,000 delivery CONFIRMED as a line item; lamination basis =
+// runnings NEEDED (1,666.66 -> 3,715; his v2 message mentioned the
+// processed count, the final tally uses needed - tally wins).
+// OPEN: diecut 800 (500+200 tier gives 700 - breakdown of the extra 100
+// awaited); finish count = 1,792 x 3 = 5,376 less damages -> ~5,100.
 // Spec: L=3.5 W=2.36 H=4.14 in, 5,000 pcs, laminated, no window.
 // Running 13x24.5 (3-up), 3 runnings per 43x31 (strips along the 43 side),
 // +125 running wastage, paper P18/large, CTP 225x4, delivery P1,000
@@ -41,16 +45,16 @@ describe('golden case (corrected): Rejuv set box', () => {
   const paper = largeExact * 18;
   const ctp = 225 * 4;
   const offset = offsetRunCost(runningsPhysical, 4);     // sheets-driven
-  const lam = laminationPlasticCost(RUNNING.L, RUNNING.W, runningsPhysical);
-  const die = diecutCost(runningsPhysical);              // sheets-driven
+  const lam = laminationPlasticCost(RUNNING.L, RUNNING.W, runningsNeeded);
+  const die = 800; // founder's tally; tier formula gives 700 - rule TBD
   const finish = estimateFinishCount(runningsPhysical, OUTS); // ~5,107
   const glue = gluingCost(5100);                         // his best estimate
-  const delivery = 1000;
+  const delivery = 1000;                                 // LALAMOVE, confirmed
 
-  it('corrected components: offset 2,400 / lamination ~3,995 / diecut 700', () => {
+  it('notepad components: offset 2,400 / lamination 3,715 / diecut 800', () => {
     expect(offset).toBe(2400);   // (400 + 200) x 4 colors
-    expect(lam).toBeCloseTo(3995.26, 1);
-    expect(die).toBe(700);       // 500 + 200
+    expect(lam).toBeCloseTo(3715.8, 0);
+    expect(diecutCost(runningsPhysical)).toBe(700); // tier baseline, vs his 800
   });
 
   it('finish count: 5,376 yield less ~5% damages ~ 5,100', () => {
@@ -60,21 +64,22 @@ describe('golden case (corrected): Rejuv set box', () => {
     expect(glue).toBe(3825);
   });
 
-  it('corrected total 23,570 -> unit 4.714 -> quote P7.10 at 50% margin', () => {
+  it('FINAL tally 23,390 -> unit 4.678 -> quote P7.05 at 50% margin', () => {
     const total =
       Math.round(paper) + ctp + offset + Math.round(lam) + die + glue + delivery;
-    expect(total).toBe(23570);
+    // his tally 23,390 (lamination written as 3,715, truncated from 3,715.8)
+    expect(Math.abs(total - 23390)).toBeLessThanOrEqual(1);
     const unit = total / QTY;
-    expect(unit).toBeCloseTo(4.714, 3);
-    expect(quotePrice(unit)).toBeCloseTo(7.1, 10);
+    expect(unit).toBeCloseTo(4.678, 2);
+    expect(quotePrice(unit)).toBeCloseTo(7.05, 10);
   });
 
-  it('documents the delta vs the as-narrated v1 math (26,290 / P7.90)', () => {
-    // v1 counted offset/diecut tiers by piece qty and lamination on needed
-    // runnings only -> P0.80/pc higher quote. Kept as a regression marker:
-    // if this ever "fixes itself", the rules drifted.
-    const v1Total = 26290;
-    const delta = quotePrice(v1Total / QTY) - 7.1;
-    expect(delta).toBeCloseTo(0.8, 10);
+  it('documents the drift of the three passes (P7.90 -> 7.10 -> 7.05)', () => {
+    // v1 narration 26,290 (piece-qty tiers, no explicit delivery label),
+    // v2 corrections 23,570, v3 final notepad 23,390. Kept as regression
+    // markers: the manual method wobbled P2,900 on ONE job in ONE day -
+    // which is the argument for the engine.
+    expect(quotePrice(26290 / QTY)).toBeCloseTo(7.9, 10);
+    expect(quotePrice(23570 / QTY)).toBeCloseTo(7.1, 10);
   });
 });

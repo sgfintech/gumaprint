@@ -355,8 +355,15 @@ runnings, per-finished-piece gluing, 50% margin with round-up step.
   regression marker — the corrected rules price this job **₱0.80/pc
   lower**, i.e. the same margin with a more competitive quote, or ~67%
   effective margin at the old price.
-- Still open: ₱1,000 delivery confirmation (the unnamed gap in his
-  26,290 total).
+- ~~Still open: ₱1,000 delivery confirmation~~ **CONFIRMED via the
+  founder's final notepad tally (v3, 2026-08-27):** Paper 10,750 / CTP
+  900 / running 2,400 / Plastic lam 3,715 / Diecut 800 / Glueing 3,825 /
+  **Lalamove 1,000** = **23,390** → unit 4.678 → quote ₱7.05 at 50%.
+  Lamination basis settled by the tally: runnings NEEDED (3,715).
+  **Open: diecut 800** — the 500+200 tier gives 700; breakdown of the
+  extra ₱100 awaited. Note for the record: the three passes of the same
+  job in one day priced ₱7.90 → ₱7.10 → ₱7.05 — a ₱2,900 wobble that IS
+  the argument for the engine.
 
 ### Archive finds (E:\D2C Newest Jobs, mined 2026-08-27)
 
