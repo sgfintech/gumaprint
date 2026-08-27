@@ -232,6 +232,21 @@ confirmed: every 2022–2023 unit cost in the decoded workbooks is
 stale-by-definition; the freshness system (PP-002) applies to ALL of
 them, not just paper.
 
+### R4 — Wastage allowance (founder-stated 2026-08-27)
+
+"From running sheet counts, it's always **100–200 running pcs extra** to
+cover wastage in ALL processes — offset printing, lamination (plastic or
+UV), diecut (incl. stamping, emboss, others), and gluing." A FLAT count,
+not a percentage — consistent with offset makeready reality. Encoded in
+`src/plan.ts` (`planSheets`, default band 100–200) and replayed against
+his own workbook rows (16/16 tests green: Ysquivel blocks used +100 and
++50; the 31×23 perfume blocks +33 and +66).
+
+**Open refinement question:** measured allowances (33–100) sit below the
+stated band (100–200) on the smaller/simpler blocks. Does the count scale
+with the NUMBER of processes on the job (each process eats its own setup
+sheets)? If yes, R4 becomes a per-process table instead of one band.
+
 ### Archive finds (E:\D2C Newest Jobs, mined 2026-08-27)
 
 - **The founder already designed the job record** — `D2C Printing Job
