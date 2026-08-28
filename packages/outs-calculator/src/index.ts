@@ -23,4 +23,5 @@ export * from './dieline/geom.js';
 export * from './dieline/dxf.js';
 export * from './dieline/pdf.js';
 export * from './dieline/analyze.js';
+export * from './mockup/foldModel.js';
 export * from './frontDesk/index.js';

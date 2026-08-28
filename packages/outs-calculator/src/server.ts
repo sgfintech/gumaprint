@@ -14,6 +14,8 @@ import { hasNeon, loadStoreDb, setRateDb, removeRateDb, reviewDueDb, ensureSchem
 import { quoteJob, type QuoteRequest } from './quote.js';
 import { loadLibrary, findSimilar, anomalyCheck } from './library.js';
 import { handleMessage, newSession, policyGaps, loadPolicy, patchPolicy, type FrontDeskSession } from './frontDesk/index.js';
+import { foldModelFromSpec, foldModelFromDieline } from './mockup/foldModel.js';
+import { analyzeDxf, analyzePdf } from './dieline/analyze.js';
 
 const PORT = Number(process.env.PORT ?? 4311);
 const STORE = process.env.GUMAPRINT_RATES ?? 'data/rates.json';
@@ -130,6 +132,24 @@ const server = createServer(async (req, res) => {
       const patch = JSON.parse(await readBody(req));
       const policy = patchPolicy(patch);
       return json(res, 200, { ok: true, policy, gaps: policyGaps(policy) });
+    }
+
+    // ---------- Mockup (pillar 3) ----------
+    if (path === '/api/mockup' && req.method === 'GET') {
+      const L = Number(url.searchParams.get('L') ?? 3.5);
+      const W = Number(url.searchParams.get('W') ?? 2.36);
+      const H = Number(url.searchParams.get('H') ?? 4.14);
+      const unit = (url.searchParams.get('unit') ?? 'in') as 'in' | 'cm';
+      return json(res, 200, foldModelFromSpec({ L, W, H, unit }));
+    }
+    if (path === '/api/mockup/from-die' && req.method === 'POST') {
+      // { file: "<path to a .dxf or .pdf on this machine>" }
+      const { file } = JSON.parse(await readBody(req));
+      const f = String(file);
+      const a = f.toLowerCase().endsWith('.dxf')
+        ? analyzeDxf(readFileSync(f, 'utf8'), f)
+        : analyzePdf(readFileSync(f), f);
+      return json(res, 200, { analysis: a, model: foldModelFromDieline(a) });
     }
 
     if (path === '/api/materials' && req.method === 'GET') {

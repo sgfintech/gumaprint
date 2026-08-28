@@ -75,9 +75,11 @@ it is the only pillar a competitor cannot copy by buying a subscription.
   rotation and 180° meshing, over every (parent × bed × press) route,
   ranked by money. See `docs/NESTING.md`. Not done: mixed items on one
   sheet (two SKUs ganged together), non-rectangular nesting.
-- **Mockup** — not started. The fold graph it needs already comes out of
-  the dieline reader; decided: one honest folding engine, client-facing
-  skin first, internal proofing skin on the same geometry.
+- **Mockup** — done for rectangular cartons. One fold model, two skins
+  (client / proof), CSS 3D, zero dependencies, folding either a generated
+  Style A blank or a die we measured. See `docs/MOCKUP.md`. Not done:
+  artwork on the panels, tray and crash-lock constructions, board
+  thickness.
 - **Cost / Quote** — running, Neon-backed rate book, live at
   `localhost:4311`. Auto mode now calls the nester instead of guessing.
 - **Front Desk** — answering, holding every price for approval.

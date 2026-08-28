@@ -1,4 +1,4 @@
-# HANDOFF — GumaPrint / PMOS Print SaaS — 2026-08-27 (rev 6, nesting engine)
+# HANDOFF — GumaPrint / PMOS Print SaaS — 2026-08-27 (rev 7, 3D mockup)
 
 > **rev 3 (2026-08-28):** the admin console is wired end-to-end — API
 > server, rate book UI, quote wizard, Neon backend. **Run book:**
@@ -22,6 +22,10 @@
 > his Beaumich bed from the blank alone. See
 > [`docs/NESTING.md`](NESTING.md) and
 > [`docs/ARCHITECTURE-PILLARS.md`](ARCHITECTURE-PILLARS.md).
+>
+> **rev 7 (2026-08-28):** 3D mockup — the dieline folded, client skin and
+> die-proof skin on one geometry, zero dependencies. See
+> [`docs/MOCKUP.md`](MOCKUP.md) and http://localhost:4311/mockup.html
 
 **For:** the founder (Sam / JL) and any future session or agent resuming
 this work. Everything below is committed to `D:\All Apps\GumaPrint`
@@ -59,6 +63,7 @@ docs/
   DIELINE-READER.md           read any DXF/PDF die back into a blank (rev 5)
   ARCHITECTURE-PILLARS.md     the four pillars as one pipeline (rev 6)
   NESTING.md                  guillotine nesting + route chooser (rev 6)
+  MOCKUP.md                   3D fold model + client / proof skins (rev 7)
   corpus/
     pakul-diecut-final.pdf    Dalya Skin production die (corpus #1)
     QUOTATION-CORPUS.md       17 structured historical quotes
