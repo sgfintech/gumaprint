@@ -1,4 +1,4 @@
-# HANDOFF — GumaPrint / PMOS Print SaaS — 2026-08-27 (rev 4, front desk live)
+# HANDOFF — GumaPrint / PMOS Print SaaS — 2026-08-27 (rev 5, dieline reader)
 
 > **rev 3 (2026-08-28):** the admin console is wired end-to-end — API
 > server, rate book UI, quote wizard, Neon backend. **Run book:**
@@ -11,6 +11,11 @@
 > (PP-001) — instant intake, held quotes, tightened anomaly guard.
 > See [`docs/FRONT-DESK.md`](FRONT-DESK.md) and try it at
 > http://localhost:4311/frontdesk.html
+>
+> **rev 5 (2026-08-28):** dieline reader — `npm run die -- <file>` turns
+> any DXF or vector PDF die into a measured blank + gang-up. See
+> [`docs/DIELINE-READER.md`](DIELINE-READER.md), which also carries the
+> build-vs-subscribe answer on diecuttemplates.com.
 
 **For:** the founder (Sam / JL) and any future session or agent resuming
 this work. Everything below is committed to `D:\All Apps\GumaPrint`
@@ -45,6 +50,7 @@ docs/
   KNOWLEDGE-LIBRARY.md        library v1 map (this session's harvest)
   ADMIN-CONSOLE.md            run book: admin server, rate book, Neon (rev 3)
   FRONT-DESK.md               Messenger auto-answer: send tiers, Meta checklist (rev 4)
+  DIELINE-READER.md           read any DXF/PDF die back into a blank (rev 5)
   corpus/
     pakul-diecut-final.pdf    Dalya Skin production die (corpus #1)
     QUOTATION-CORPUS.md       17 structured historical quotes

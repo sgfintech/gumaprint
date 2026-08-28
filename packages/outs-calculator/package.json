@@ -8,7 +8,8 @@
     "demo": "tsx src/cli.ts --ups 3 --bedL 24.5 --bedW 13 --like \"perfume box\"",
     "rates": "tsx src/adminCli.ts",
     "admin": "tsx src/server.ts",
-    "db:push": "tsx src/dbPush.ts"
+    "db:push": "tsx src/dbPush.ts",
+    "die": "tsx src/dieline/cli.ts"
   },
   "devDependencies": {
     "@types/node": "^26.4.0",
