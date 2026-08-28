@@ -1,4 +1,4 @@
-# HANDOFF — GumaPrint / PMOS Print SaaS — 2026-08-27
+# HANDOFF — GumaPrint / PMOS Print SaaS — 2026-08-27 (rev 2, post-engine-assembly)
 
 **For:** the founder (Sam / JL) and any future session or agent resuming
 this work. Everything below is committed to `D:\All Apps\GumaPrint`
@@ -38,7 +38,7 @@ docs/
     SHELFBOX-WORKBOOK.md      master workbook decode (7 sheets)
     corpus_shelfbox_raw.json  full cell dump (~500 rows)
   library.json                121 priced jobs + beds + layouts + rates (v1)
-packages/outs-calculator/     TypeScript engine, 27/27 vitest green
+packages/outs-calculator/     TypeScript engine v0.2, 35/35 vitest green
   src/types.ts     BoxSpec (W/H/L, in|cm), StyleAParams (die-fitted)
   src/styleA.ts    top-tuck-end/bottom-locked blank from client spec
   src/gang.ts      grid gang, both rotations; margin default 0.08in
@@ -46,10 +46,29 @@ packages/outs-calculator/     TypeScript engine, 27/27 vitest green
   src/strip.ts     R6 strip model: bed is an OUTPUT; bestStripPlan (R6b both orientations)
   src/pricing.ts   R7 rules: per-1k tiers on runnings, lamination/sq-in,
                    finish-count estimator, margin x1.5 round-up
+  src/rateBook.ts  every rate w/ provenance + STALE flags (2023 archive
+                   rates stale-marked; golden-case rates current);
+                   staleRatesUsed() feeds quote warnings
+  src/quote.ts     quoteJob() — the WHOLE pipeline in one call; two
+                   modes: 'faithful' (founder-given ups+bed, reproduces
+                   his numbers) and 'auto-estimate' (bounding-box strip
+                   packing, labeled ESTIMATE until R5 interleave lands)
+  src/library.ts   loadLibrary()/findSimilar()/anomalyCheck() — quotes
+                   are checked against the historical price band of
+                   similar jobs (verdict in/below/above-band)
+  src/cli.ts       terminal quoting; src/index.ts barrel export
   test/            corpus1-dalya, costmodel (his Excel replayed to the
-                   peso), plan, strip, golden-rejuv (3-pass golden case)
+                   peso), plan, strip, golden-rejuv (3-pass golden
+                   case), quote (end-to-end + library + anomaly guard)
 ```
 Run tests: `cd packages/outs-calculator && npm install && npx vitest run`.
+Run a quote: `npm run demo` (faithful golden case: bed 13×24.5, 3 outs,
+598 large, quote ≈₱7.00–7.05, anomaly IN-BAND vs 12 comparables); any
+box: `npx tsx src/cli.ts --L 10 --W 7.5 --H 12.5 --unit cm --qty 3000
+--material "Foldcoate 18 sand" [--ups N --bedL x --bedW y] [--like
+"perfume box"]` — stale materials print reconfirm warnings.
+Known engine-vs-notepad gap: ₱94 on the golden case (diecut ₱100
+unexplained + finish 5,107 vs his 5,100 estimate) — parked in tests.
 
 ## 3. Pain points captured
 
@@ -120,15 +139,25 @@ Run tests: `cd packages/outs-calculator && npm install && npx vitest run`.
 
 ## 7. Next actions (in founder's chosen order)
 
+0. **DONE this session — engine assembled (v0.2)**: rate book with
+   freshness, quoteJob() end-to-end (faithful + auto-estimate modes),
+   library lookup + anomaly guard, CLI. Founder should run `npm run
+   demo` on his machine and judge the output — his eyes are the last
+   test.
 1. **Library growth**: OCR the 4 image quotes; parse remaining workbook
-   blocks; mine remaining client folders; encode clamshell (style #2).
+   blocks; mine remaining client folders (Neil Padilla–Dalya numbers,
+   Boncodin clamshell die); encode clamshell (style #2).
 2. **Messenger automation (PP-001 build)**: Meta app + page webhook →
    inquiries land in PMOS instantly; Front Desk answers from
-   library.json + engine; requires FB App review (pages_messaging),
+   library.json + quoteJob(); requires FB App review (pages_messaging),
    page token; test on the D2C page before GumaPrint page exists.
 3. **Auto call-center** (queued third): outbound WhatsApp/Viber/
    Telegram to operators & suppliers; feeds availability + freshness.
-4. SafeGuard side (unrelated repo): user still to deploy hosting +
+4. Engine debts: R5 interleave/2+1 packing for auto mode (founder's
+   sample layout awaited); auto-estimate blank heights vs real dies
+   (Style A defaults overestimate small-box flaps — refit per style);
+   diecut ₱100; off-cut credit policy.
+5. SafeGuard side (unrelated repo): user still to deploy hosting +
    push (commits through 47377d8).
 
 ## 8. Session continuity notes
