@@ -45,14 +45,21 @@ export function laminationPlasticCost(
   return stripLength * stripWidth * ratePerSqIn * runningsProcessed;
 }
 
-/** Diecut: flat tiers on RUNNING SHEETS (founder correction).
- *  Golden case corrected: 1,792 runnings -> 500 + 200 = 700. */
+/** Diecut: flat tiers on RUNNING SHEETS, subject to a MINIMUM CHARGE
+ *  (founder, 2026-08-27: "if the total cost is 700 php... the minimum
+ *  charge is applied, which is 800"). This resolves the P100 gap that
+ *  stood between the engine and his notepad tally: 1,792 runnings ->
+ *  tier 500 + 200 = 700 -> below the floor -> billed 800. */
+export const DIECUT_MINIMUM = 800;
+
 export function diecutCost(
   runningSheets: number,
   firstPer1k = 500,
   succeedingPer1k = 200,
+  minimumCharge = DIECUT_MINIMUM,
 ): number {
-  return tieredPer1k(runningSheets, firstPer1k, succeedingPer1k);
+  if (runningSheets <= 0) return 0;
+  return Math.max(tieredPer1k(runningSheets, firstPer1k, succeedingPer1k), minimumCharge);
 }
 
 /** Finish count: yield less damages. Founder: 1,792 runnings x 3 outs =

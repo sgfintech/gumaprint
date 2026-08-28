@@ -113,8 +113,12 @@ export function quoteJob(req: QuoteRequest): QuoteResult {
     const lam = laminationPlasticCost(bedL, bedW, runningsNeeded, rates.lamPlasticPerSqIn.value);
     lines.push({ name: 'Plastic lamination', detail: `${bedW}x${bedL} bed x ${rates.lamPlasticPerSqIn.value}/sq in x ${runningsNeeded.toFixed(2)} runnings`, amount: Math.round(lam) });
   }
-  const die = diecutCost(runningsToBuy, rates.diecutFirstPer1k.value, rates.diecutSucceedingPer1k.value);
-  lines.push({ name: 'Diecut', detail: `${runningsToBuy} runnings, tiers ${rates.diecutFirstPer1k.value}/${rates.diecutSucceedingPer1k.value}`, amount: die });
+  const dieTier = tieredPer1k(runningsToBuy, rates.diecutFirstPer1k.value, rates.diecutSucceedingPer1k.value);
+  const die = diecutCost(runningsToBuy, rates.diecutFirstPer1k.value, rates.diecutSucceedingPer1k.value, rates.diecutMinimum.value);
+  const dieDetail = die > dieTier
+    ? `${runningsToBuy} runnings, tiers ${rates.diecutFirstPer1k.value}/${rates.diecutSucceedingPer1k.value} = ${dieTier} -> MINIMUM ${rates.diecutMinimum.value} applied`
+    : `${runningsToBuy} runnings, tiers ${rates.diecutFirstPer1k.value}/${rates.diecutSucceedingPer1k.value}`;
+  lines.push({ name: 'Diecut', detail: dieDetail, amount: die });
   const finish = estimateFinishCount(runningsToBuy, ups, rates.damageRate.value);
   if (req.gluing ?? true) {
     const glue = gluingCost(finish, rates.gluingPerPc.value);

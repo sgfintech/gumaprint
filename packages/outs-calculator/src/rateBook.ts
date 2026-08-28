@@ -20,6 +20,7 @@ export interface RateBook {
   offsetSucceedingPer1kPerColor: Rate;
   diecutFirstPer1k: Rate;
   diecutSucceedingPer1k: Rate;
+  diecutMinimum: Rate;
   lamPlasticPerSqIn: Rate;
   gluingPerPc: Rate;
   deliveryLalamove: Rate;
@@ -43,7 +44,8 @@ export const DEFAULT_RATE_BOOK: RateBook = {
   offsetFirstPer1kPerColor:     r(400, '2026-08-27', false, 'golden case'),
   offsetSucceedingPer1kPerColor:r(200, '2026-08-27', false, 'golden case'),
   diecutFirstPer1k:             r(500, '2026-08-27', false, 'golden case'),
-  diecutSucceedingPer1k:        r(200, '2026-08-27', false, 'golden case; founder tally showed +100 unexplained'),
+  diecutSucceedingPer1k:        r(200, '2026-08-27', false, 'golden case'),
+  diecutMinimum:                r(800, '2026-08-27', false, 'founder: minimum diecut charge, applied when tiers fall below it'),
   lamPlasticPerSqIn:            r(0.007, '2026-08-27', false, 'golden case'),
   gluingPerPc:                  r(0.75, '2026-08-27', false, 'founder estimate band 0.75-1.00'),
   deliveryLalamove:             r(1000, '2026-08-27', false, 'golden case / workbook constant'),

@@ -20,13 +20,18 @@ describe('quoteJob end-to-end: golden case through the assembled engine', () => 
     expect(q.piecesYield).toBe(5376);
   });
 
-  it('reproduces the final tally within P2 and quotes P7.05', () => {
-    // v3 notepad: 23,390 (diecut written 800 vs tier 700 -> engine 23,290
-    // until the P100 is explained; assert the band that brackets both)
-    expect(q.totalCost).toBeGreaterThanOrEqual(23290 - 2);
-    expect(q.totalCost).toBeLessThanOrEqual(23391 + 2);
-    expect(q.quotePerPc).toBeGreaterThanOrEqual(7.0);
-    expect(q.quotePerPc).toBeLessThanOrEqual(7.1);
+  it('matches his 23,390 tally within P10 and quotes P7.05', () => {
+    // With the diecut MINIMUM (P800) rule the engine lands at 23,396;
+    // the residual P6 is the finish-count estimate (5,107 vs his round
+    // 5,100). Both round to the same quote.
+    expect(Math.abs(q.totalCost - 23390)).toBeLessThanOrEqual(10);
+    expect(q.quotePerPc).toBeCloseTo(7.05, 10);
+  });
+
+  it('applies the diecut minimum and says so on the line', () => {
+    const dieLine = q.lines.find((l) => l.name === 'Diecut')!;
+    expect(dieLine.amount).toBe(800);
+    expect(dieLine.detail).toContain('MINIMUM');
   });
 
   it('carries no stale-rate warnings for golden-case rates', () => {
