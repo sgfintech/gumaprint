@@ -61,7 +61,12 @@ packages/outs-calculator/     TypeScript engine v0.2, 35/35 vitest green
                    peso), plan, strip, golden-rejuv (3-pass golden
                    case), quote (end-to-end + library + anomaly guard)
 ```
-Run tests: `cd packages/outs-calculator && npm install && npx vitest run`.
+Run tests (PowerShell 5.1 has NO `&&` — use separate lines or `;`):
+```powershell
+cd "D:\All Apps\GumaPrint\packages\outs-calculator"
+npm install
+npx vitest run
+```
 Run a quote: `npm run demo` (faithful golden case: bed 13×24.5, 3 outs,
 598 large, quote ≈₱7.00–7.05, anomaly IN-BAND vs 12 comparables); any
 box: `npx tsx src/cli.ts --L 10 --W 7.5 --H 12.5 --unit cm --qty 3000
@@ -169,6 +174,10 @@ unexplained + finish 5,107 vs his 5,100 estimate) — parked in tests.
   `E:\D2C Newest Jobs` (archive mining; staging can be slow — use
   device_list_dir/device_stage_files, not the mount).
 - The GumaPrint repo has NO GitHub remote yet — founder to create one
-  when ready (`git remote add origin … && git push -u origin main`).
+  when ready (PowerShell, separate lines):
+  `git remote add origin <url>` then `git push -u origin main`.
+- **PowerShell 5.1 does not support `&&`** — chain with `;` or run
+  commands on separate lines. (Bit us on the first `npm install && npm
+  run demo`.)
 - Excel is NOT needed to read any of the archive: xlsx/ods are parsed
   directly; founder advised to install LibreOffice (free) locally.
