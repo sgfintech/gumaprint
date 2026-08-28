@@ -21,6 +21,7 @@ import {
 } from './pricing.js';
 import { DEFAULT_RATE_BOOK, type RateBook, staleRatesUsed } from './rateBook.js';
 import { adminRateBook } from './activeRates.js';
+import { chooseRoute, type Route } from './nest/choose.js';
 
 export interface QuoteRequest {
   spec: BoxSpec;
@@ -39,6 +40,9 @@ export interface QuoteRequest {
   delivery?: boolean;           // default true (LALAMOVE)
   /** Founder-given layout (faithful mode). Omit for auto-estimate. */
   layout?: { upsPerRunning: number; bedLength: number; bedWidth: number };
+  /** Let the nester consider parent sheets and presses he has not yet
+   *  confirmed. Off by default. */
+  includeCandidateRoutes?: boolean;
   wasteExtraRunning?: number;   // R4; default 125 (golden case, in-band)
   styleParams?: StyleAParams;
   rates?: RateBook;
@@ -55,6 +59,10 @@ export interface QuoteResult {
   runningsToBuy: number;        // physical (ceil), incl. R4 waste
   runningsPerLarge: number;
   bedPattern: string;           // how the beds are cut from the parent
+  /** The route the nester picked, in auto mode: parent, bed and press. */
+  route?: Route;
+  /** What the founder would have to confirm for a cheaper route to open. */
+  routeUnlocks?: string[];
   largeSheetsExact: number;     // founder prices paper on the unrounded count
   largeSheetsToBuy: number;
   piecesYield: number;
@@ -85,29 +93,52 @@ export function quoteJob(req: QuoteRequest): QuoteResult {
   // ---- layout & bed (R6: bed is an output) ----
   let mode: QuoteResult['mode'];
   let ups: number, bedL: number, bedW: number;
+  let chosenRoute: Route | undefined;
+  let routeUnlocks: string[] = [];
   if (req.layout) {
     mode = 'faithful';
     ({ upsPerRunning: ups, bedLength: bedL, bedWidth: bedW } = req.layout);
   } else {
-    // AUTO-ESTIMATE: stack blanks along a strip whose width is the
-    // large sheet's half-width (the founder's dominant 15.5) or the
-    // blank's own width if it needs more; length = what the count needs.
+    // AUTO: hand the blank to the nester, which enumerates every
+    // (parent sheet x bed x press) that is physically possible, nests
+    // guillotine-cuttably with rotation and 180deg meshing, and ranks by
+    // money. The bed that comes back is an OUTPUT (R6).
     mode = 'auto-estimate';
-    const stripW = Math.max(LARGE_43x31.width / 2, Math.ceil(blank.totalWidth * 10) / 10);
-    const perRow = Math.max(1, Math.floor(stripW / blank.totalWidth));
-    // try 1..4 rows, keep the bed that maximizes outs per large sheet
-    let best = { ups: perRow, bedL: Math.ceil(blank.totalHeight * 10) / 10, score: -1 };
-    for (let rows = 1; rows <= 4; rows++) {
-      const cand = {
-        upsPerRunning: perRow * rows,
-        stripLength: Math.ceil(blank.totalHeight * rows * 10) / 10,
-        stripWidth: stripW,
-      } satisfies StripLayout;
-      const plan = bestStripPlan(cand);
-      const score = plan.outsPerLarge;
-      if (score > best.score) best = { ups: cand.upsPerRunning, bedL: cand.stripLength, score };
+    const choice = chooseRoute({
+      blankWidth: blank.totalWidth,
+      blankHeight: blank.totalHeight,
+      quantity: req.quantity,
+      material: req.material,
+      colors,
+      lamination: (req.lamination ?? 'plastic') === 'plastic',
+      wasteExtraRunning: waste,
+      rates,
+      includeCandidates: req.includeCandidateRoutes,
+    });
+    chosenRoute = choice.best ?? undefined;
+    routeUnlocks = choice.unlocks;
+    if (chosenRoute) {
+      ups = chosenRoute.upsPerRunning;
+      bedW = chosenRoute.bed.width;
+      bedL = chosenRoute.bed.height;
+    } else {
+      // Nothing he has confirmed can run this blank. Fall back to the old
+      // bounding-box strip so a number still comes out, and let the
+      // caller see there was no real route.
+      const stripW = Math.max(LARGE_43x31.width / 2, Math.ceil(blank.totalWidth * 10) / 10);
+      const perRow = Math.max(1, Math.floor(stripW / blank.totalWidth));
+      let best = { ups: perRow, bedL: Math.ceil(blank.totalHeight * 10) / 10, score: -1 };
+      for (let rows = 1; rows <= 4; rows++) {
+        const cand = {
+          upsPerRunning: perRow * rows,
+          stripLength: Math.ceil(blank.totalHeight * rows * 10) / 10,
+          stripWidth: stripW,
+        } satisfies StripLayout;
+        const plan = bestStripPlan(cand);
+        if (plan.outsPerLarge > best.score) best = { ups: cand.upsPerRunning, bedL: cand.stripLength, score: plan.outsPerLarge };
+      }
+      ups = best.ups; bedL = best.bedL; bedW = stripW;
     }
-    ups = best.ups; bedL = best.bedL; bedW = stripW;
   }
 
   // R5/R6: beds per large sheet via GUILLOTINE packing WITH ROTATION -
@@ -116,7 +147,9 @@ export function quoteJob(req: QuoteRequest): QuoteResult {
   // paper cost by 50%.
   const packing = bedsPerLarge(bedW, bedL);
   const plan = bestStripPlan({ upsPerRunning: ups, stripLength: bedL, stripWidth: bedW });
-  const runningsPerLarge = Math.max(packing.count, plan.runningsPerLarge);
+  const runningsPerLarge = chosenRoute
+    ? chosenRoute.bedsPerParent
+    : Math.max(packing.count, plan.runningsPerLarge);
   if (runningsPerLarge <= 0) throw new Error('layout does not fit the large sheet');
 
   // ---- sheets (R4 + founder's unrounded-paper habit) ----
@@ -177,7 +210,9 @@ export function quoteJob(req: QuoteRequest): QuoteResult {
     runningsNeeded,
     runningsToBuy,
     runningsPerLarge,
-    bedPattern: packing.pattern,
+    bedPattern: chosenRoute?.nestPattern ?? packing.pattern,
+    route: chosenRoute,
+    routeUnlocks: routeUnlocks.length ? routeUnlocks : undefined,
     largeSheetsExact,
     largeSheetsToBuy,
     piecesYield: runningsToBuy * ups,

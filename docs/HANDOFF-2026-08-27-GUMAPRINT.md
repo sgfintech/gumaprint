@@ -1,4 +1,4 @@
-# HANDOFF — GumaPrint / PMOS Print SaaS — 2026-08-27 (rev 5, dieline reader)
+# HANDOFF — GumaPrint / PMOS Print SaaS — 2026-08-27 (rev 6, nesting engine)
 
 > **rev 3 (2026-08-28):** the admin console is wired end-to-end — API
 > server, rate book UI, quote wizard, Neon backend. **Run book:**
@@ -16,6 +16,12 @@
 > any DXF or vector PDF die into a measured blank + gang-up. See
 > [`docs/DIELINE-READER.md`](DIELINE-READER.md), which also carries the
 > build-vs-subscribe answer on diecuttemplates.com.
+>
+> **rev 6 (2026-08-28):** nesting & imposition — exact guillotine nesting
+> over every (parent x bed x press) route, ranked by cost. It reproduces
+> his Beaumich bed from the blank alone. See
+> [`docs/NESTING.md`](NESTING.md) and
+> [`docs/ARCHITECTURE-PILLARS.md`](ARCHITECTURE-PILLARS.md).
 
 **For:** the founder (Sam / JL) and any future session or agent resuming
 this work. Everything below is committed to `D:\All Apps\GumaPrint`
@@ -51,6 +57,8 @@ docs/
   ADMIN-CONSOLE.md            run book: admin server, rate book, Neon (rev 3)
   FRONT-DESK.md               Messenger auto-answer: send tiers, Meta checklist (rev 4)
   DIELINE-READER.md           read any DXF/PDF die back into a blank (rev 5)
+  ARCHITECTURE-PILLARS.md     the four pillars as one pipeline (rev 6)
+  NESTING.md                  guillotine nesting + route chooser (rev 6)
   corpus/
     pakul-diecut-final.pdf    Dalya Skin production die (corpus #1)
     QUOTATION-CORPUS.md       17 structured historical quotes
