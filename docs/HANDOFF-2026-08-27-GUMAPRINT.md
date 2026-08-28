@@ -1,4 +1,11 @@
-# HANDOFF — GumaPrint / PMOS Print SaaS — 2026-08-27 (rev 2, post-engine-assembly)
+# HANDOFF — GumaPrint / PMOS Print SaaS — 2026-08-27 (rev 3, admin console live)
+
+> **rev 3 (2026-08-28):** the admin console is wired end-to-end — API
+> server, rate book UI, quote wizard, Neon backend. **Run book:**
+> [`docs/ADMIN-CONSOLE.md`](ADMIN-CONSOLE.md). Short version:
+> `cd packages\outs-calculator` then `npm install`, `npm run admin`,
+> open http://localhost:4311. For Neon: `npm run db:push` once, from
+> your own PowerShell.
 
 **For:** the founder (Sam / JL) and any future session or agent resuming
 this work. Everything below is committed to `D:\All Apps\GumaPrint`
@@ -31,6 +38,7 @@ docs/
   QUOTE-FLOW-SPEC.md          the 5-minute quote flow (5 stages)
   OPERATOR-NETWORK.md         orchestrator model; bench redundancy; call-center queued
   KNOWLEDGE-LIBRARY.md        library v1 map (this session's harvest)
+  ADMIN-CONSOLE.md            run book: admin server, rate book, Neon (rev 3)
   corpus/
     pakul-diecut-final.pdf    Dalya Skin production die (corpus #1)
     QUOTATION-CORPUS.md       17 structured historical quotes
