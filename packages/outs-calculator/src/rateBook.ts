@@ -1,0 +1,73 @@
+// The rate book: every price the engine uses, each carrying its
+// provenance and a staleness flag (PP-002: supplier prices expire;
+// ALL 2022-23 archive rates are stale-by-definition until a live job
+// or supplier reconfirmation refreshes them).
+
+export interface Rate {
+  value: number;
+  asOf: string;      // when the founder last confirmed it
+  stale: boolean;    // true = quote must surface a reconfirm warning
+  source: string;    // where it came from (workbook, golden case, ...)
+}
+
+const r = (value: number, asOf: string, stale: boolean, source: string): Rate =>
+  ({ value, asOf, stale, source });
+
+export interface RateBook {
+  paperPerLarge: Record<string, Rate>; // by material name
+  ctpPerPlate: Rate;
+  offsetFirstPer1kPerColor: Rate;
+  offsetSucceedingPer1kPerColor: Rate;
+  diecutFirstPer1k: Rate;
+  diecutSucceedingPer1k: Rate;
+  lamPlasticPerSqIn: Rate;
+  gluingPerPc: Rate;
+  deliveryLalamove: Rate;
+  damageRate: Rate;   // fraction of yield lost to damages
+  marginPct: Rate;    // 0.5 = founder's 50%
+  quoteRoundStep: Rate;
+}
+
+/** Seeded from the archive + the golden case. Replace entries as the
+ *  founder reconfirms with suppliers/operators — never edit history,
+ *  just update value/asOf/stale. */
+export const DEFAULT_RATE_BOOK: RateBook = {
+  paperPerLarge: {
+    'Foldcoate 18 sand': r(20.3, '~2023', true, 'workbook Paper_&_Running'),
+    'Foldcoate 20 sand': r(23.6, '~2023', true, 'workbook Paper_&_Running'),
+    'Carrier 18':        r(24.2, '~2023', true, 'workbook Paper_&_Running'),
+    'Carrier 20':        r(26.0, '~2023', true, 'workbook Paper_&_Running'),
+    'golden-case paper': r(18.0, '2026-08-27', false, 'founder golden case'),
+  },
+  ctpPerPlate:                  r(225, '2026-08-27', false, 'golden case'),
+  offsetFirstPer1kPerColor:     r(400, '2026-08-27', false, 'golden case'),
+  offsetSucceedingPer1kPerColor:r(200, '2026-08-27', false, 'golden case'),
+  diecutFirstPer1k:             r(500, '2026-08-27', false, 'golden case'),
+  diecutSucceedingPer1k:        r(200, '2026-08-27', false, 'golden case; founder tally showed +100 unexplained'),
+  lamPlasticPerSqIn:            r(0.007, '2026-08-27', false, 'golden case'),
+  gluingPerPc:                  r(0.75, '2026-08-27', false, 'founder estimate band 0.75-1.00'),
+  deliveryLalamove:             r(1000, '2026-08-27', false, 'golden case / workbook constant'),
+  damageRate:                   r(0.05, '2026-08-27', false, 'golden case (5376 -> ~5100)'),
+  marginPct:                    r(0.5, '2026-08-27', false, 'founder: add the margin, 50%'),
+  quoteRoundStep:               r(0.05, '2026-08-27', false, 'golden case rounding'),
+};
+
+/** Names of every stale rate a quote depends on - surfaced on the quote
+ *  so nobody prices real money on a 2023 number without knowing. */
+export function staleRatesUsed(book: RateBook, material: string): string[] {
+  const out: string[] = [];
+  const mat = book.paperPerLarge[material];
+  if (mat?.stale) out.push(`paper: ${material} (as of ${mat.asOf})`);
+  const check: [string, Rate][] = [
+    ['CTP', book.ctpPerPlate],
+    ['offset first-1k', book.offsetFirstPer1kPerColor],
+    ['offset succeeding-1k', book.offsetSucceedingPer1kPerColor],
+    ['diecut first-1k', book.diecutFirstPer1k],
+    ['diecut succeeding-1k', book.diecutSucceedingPer1k],
+    ['plastic lamination', book.lamPlasticPerSqIn],
+    ['gluing', book.gluingPerPc],
+    ['delivery', book.deliveryLalamove],
+  ];
+  for (const [name, rate] of check) if (rate.stale) out.push(`${name} (as of ${rate.asOf})`);
+  return out;
+}

@@ -3,6 +3,14 @@
   "version": "0.1.0",
   "description": "Quote-time outs calculator - founder-elicited rules, validated against real die files",
   "type": "module",
-  "scripts": { "test": "vitest run" },
-  "devDependencies": { "typescript": "^5.5.0", "vitest": "^2.0.0" }
+  "scripts": {
+    "test": "vitest run",
+    "demo": "tsx src/cli.ts --ups 3 --bedL 24.5 --bedW 13 --like \"perfume box\""
+  },
+  "devDependencies": {
+    "@types/node": "^26.4.0",
+    "tsx": "^4.23.12",
+    "typescript": "^5.5.0",
+    "vitest": "^2.0.0"
+  }
 }

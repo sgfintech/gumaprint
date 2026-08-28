@@ -1,0 +1,13 @@
+// @gumaprint/outs-calculator - the quoting engine, assembled.
+// Every rule herein was elicited from the founder and pinned by tests
+// against his own dies, workbooks, and narrated golden case.
+
+export * from './types.js';
+export * from './styleA.js';
+export * from './gang.js';
+export * from './plan.js';
+export * from './strip.js';
+export * from './pricing.js';
+export * from './rateBook.js';
+export * from './quote.js';
+export * from './library.js';
