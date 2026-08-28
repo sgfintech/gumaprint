@@ -46,6 +46,7 @@ console.log('==================================================');
 console.log(` Spec: L${req.spec.L} x W${req.spec.W} x H${req.spec.H} ${req.spec.unit}, qty ${req.quantity.toLocaleString()}`);
 console.log(` Blank: ${q.blank.widthIn.toFixed(2)} x ${q.blank.heightIn.toFixed(2)} in`);
 console.log(` Bed (running size): ${q.bed.width} x ${q.bed.length} in, ${q.upsPerRunning} outs`);
+console.log(` Bed cutting: ${q.runningsPerLarge} beds per 43x31 (${q.bedPattern})`);
 console.log(` Runnings: need ${q.runningsNeeded.toFixed(2)} + waste -> buy ${q.runningsToBuy} (${q.runningsPerLarge}/large)`);
 console.log(` Large sheets (43x31): ${q.largeSheetsExact.toFixed(3)} -> buy ${q.largeSheetsToBuy}`);
 console.log(` Yield ${q.piecesYield.toLocaleString()} pcs; finish est ${q.finishCountEstimate.toLocaleString()}`);

@@ -14,6 +14,7 @@
 import { type BoxSpec, STYLE_A_DEFAULTS, type StyleAParams } from './types.js';
 import { styleABlank } from './styleA.js';
 import { bestStripPlan, type StripLayout, LARGE_43x31 } from './strip.js';
+import { bedsPerLarge } from './bedPack.js';
 import {
   offsetRunCost, laminationPlasticCost, diecutCost, gluingCost,
   stampingCost, embossCost, estimateFinishCount, quotePrice, tieredPer1k,
@@ -47,6 +48,7 @@ export interface QuoteResult {
   runningsNeeded: number;
   runningsToBuy: number;        // physical (ceil), incl. R4 waste
   runningsPerLarge: number;
+  bedPattern: string;           // how the beds are cut from the parent
   largeSheetsExact: number;     // founder prices paper on the unrounded count
   largeSheetsToBuy: number;
   piecesYield: number;
@@ -98,14 +100,20 @@ export function quoteJob(req: QuoteRequest): QuoteResult {
     ups = best.ups; bedL = best.bedL; bedW = stripW;
   }
 
+  // R5/R6: beds per large sheet via GUILLOTINE packing WITH ROTATION -
+  // the founder's "2 symmetrical + 1 opposite". A uniform packer
+  // understates the count (Beaumich: 3 beds, not 2) and would inflate
+  // paper cost by 50%.
+  const packing = bedsPerLarge(bedW, bedL);
   const plan = bestStripPlan({ upsPerRunning: ups, stripLength: bedL, stripWidth: bedW });
-  if (plan.runningsPerLarge <= 0) throw new Error('layout does not fit the large sheet');
+  const runningsPerLarge = Math.max(packing.count, plan.runningsPerLarge);
+  if (runningsPerLarge <= 0) throw new Error('layout does not fit the large sheet');
 
   // ---- sheets (R4 + founder's unrounded-paper habit) ----
   const runningsNeeded = req.quantity / ups;
   const runningsToBuyExact = runningsNeeded + waste;
   const runningsToBuy = Math.ceil(runningsToBuyExact);
-  const largeSheetsExact = runningsToBuyExact / plan.runningsPerLarge;
+  const largeSheetsExact = runningsToBuyExact / runningsPerLarge;
   const largeSheetsToBuy = Math.ceil(largeSheetsExact);
 
   // ---- cost lines (R7 shapes) ----
@@ -155,7 +163,8 @@ export function quoteJob(req: QuoteRequest): QuoteResult {
     upsPerRunning: ups,
     runningsNeeded,
     runningsToBuy,
-    runningsPerLarge: plan.runningsPerLarge,
+    runningsPerLarge,
+    bedPattern: packing.pattern,
     largeSheetsExact,
     largeSheetsToBuy,
     piecesYield: runningsToBuy * ups,

@@ -7,6 +7,7 @@ export * from './styleA.js';
 export * from './gang.js';
 export * from './plan.js';
 export * from './strip.js';
+export * from './bedPack.js';
 export * from './pricing.js';
 export * from './rateBook.js';
 export * from './quote.js';
