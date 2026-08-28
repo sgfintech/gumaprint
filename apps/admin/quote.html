@@ -1,0 +1,102 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GumaPrint · Quote Wizard</title>
+<style>
+:root{--bg:#0f1220;--card:#171b2e;--line:#262c46;--txt:#e8ecf7;--mut:#98a2c0;--ok:#37d39a;--warn:#ffb020;--bad:#ff5c5c;--accent:#6c8cff}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,Segoe UI,sans-serif;background:var(--bg);color:var(--txt)}
+header{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;gap:14px;align-items:center}
+h1{font-size:18px;margin:0}h1 span{color:var(--mut);font-weight:400}
+.wrap{padding:18px 22px;max-width:1180px;display:grid;grid-template-columns:380px 1fr;gap:18px}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.8px;color:var(--mut);margin:0 0 12px}
+label{font-size:12px;color:var(--mut);display:block;margin:10px 0 4px}
+input,select{background:#0d1122;border:1px solid var(--line);border-radius:8px;padding:8px 10px;color:var(--txt);width:100%;font:inherit}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button{background:var(--accent);border:0;color:#fff;border-radius:9px;padding:11px 16px;cursor:pointer;font-weight:700;width:100%;margin-top:14px;font-size:15px}
+.chk{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:14px}.chk input{width:auto}
+table{width:100%;border-collapse:collapse}td,th{padding:7px 8px;border-bottom:1px solid var(--line);font-size:14px}
+th{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.5px;text-align:left}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+.big{font-size:34px;font-weight:800;letter-spacing:-.5px}
+.pill{font-size:11px;padding:2px 9px;border-radius:99px;border:1px solid var(--line);color:var(--mut)}
+.ok{color:var(--ok);border-color:#1c4a3a}.warn{color:var(--warn);border-color:#4a3a14}.bad{color:var(--bad);border-color:#4a1c22}
+.muted{color:var(--mut);font-size:12px}.mono{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--mut)}
+.kv{display:flex;justify-content:space-between;padding:3px 0;font-size:13px}.kv span:first-child{color:var(--mut)}
+</style></head><body>
+<header><h1>GumaPrint <span>· Quote Wizard</span></h1>
+  <a href="/rate-book.html" style="color:var(--accent);text-decoration:none;font-weight:600;margin-left:auto">← Rate book</a></header>
+<div class="wrap">
+  <div class="card"><h2>Inquiry</h2>
+    <label>Client / product</label><input id="name" placeholder="Beaumich Beauty Box">
+    <label>Dimensions (inches or cm)</label>
+    <div class="g3"><input id="L" type="number" step="0.01" placeholder="L 3.5"><input id="W" type="number" step="0.01" placeholder="W 2.4"><input id="H" type="number" step="0.01" placeholder="H 4.1"></div>
+    <div class="g2" style="margin-top:8px"><select id="unit"><option value="in">inches</option><option value="cm">cm</option></select>
+      <input id="qty" type="number" placeholder="Qty 5000" value="5000"></div>
+    <label>Material</label><select id="material"></select>
+    <label>Colors</label><input id="colors" type="number" value="4">
+    <h2 style="margin-top:18px">Finishing</h2>
+    <div class="chk"><input type="checkbox" id="lam" checked><label for="lam" style="margin:0">Plastic lamination</label></div>
+    <div class="chk"><input type="checkbox" id="glue" checked><label for="glue" style="margin:0">Gluing</label></div>
+    <div class="chk"><input type="checkbox" id="stamp"><label for="stamp" style="margin:0">Gold stamping (+ cliché)</label></div>
+    <div class="chk"><input type="checkbox" id="emb"><label for="emb" style="margin:0">Emboss (+ die)</label></div>
+    <div class="chk"><input type="checkbox" id="newdie" checked><label for="newdie" style="margin:0">New cutting die needed (blade)</label></div>
+    <div class="chk"><input type="checkbox" id="deliv" checked><label for="deliv" style="margin:0">Delivery (Lalamove)</label></div>
+    <h2 style="margin-top:18px">Gang-up <span class="muted" style="text-transform:none">— blank if unknown</span></h2>
+    <div class="g3"><input id="ups" type="number" placeholder="outs"><input id="bedW" type="number" step="0.1" placeholder="bed W"><input id="bedL" type="number" step="0.1" placeholder="bed L"></div>
+    <label>Waste allowance (running sheets)</label><input id="waste" type="number" value="125">
+    <button onclick="run()">Compute quote</button>
+  </div>
+  <div>
+    <div class="card" id="out"><h2>Quote</h2><div class="muted">Fill the inquiry and press Compute.</div></div>
+  </div>
+</div>
+<script>
+const peso=n=>'₱'+Number(n).toLocaleString('en-PH',{maximumFractionDigits:2});
+async function boot(){
+  const m=await (await fetch('/api/materials')).json();
+  document.getElementById('material').innerHTML=m.map(x=>`<option value="${x.name}">${x.name} — ₱${x.price}${x.stale?' (stale)':''}</option>`).join('');
+}
+async function run(){
+  const v=id=>document.getElementById(id).value, c=id=>document.getElementById(id).checked;
+  const body={ spec:{L:+v('L'),W:+v('W'),H:+v('H'),unit:v('unit')}, quantity:+v('qty'),
+    material:v('material'), colors:+v('colors')||4, lamination:c('lam')?'plastic':'none',
+    gluing:c('glue'), goldStamping:c('stamp'), emboss:c('emb'), newDie:c('newdie'),
+    delivery:c('deliv'), wasteExtraRunning:+v('waste')||0, like:v('name')||'box' };
+  if(v('ups')&&v('bedW')&&v('bedL')) body.layout={upsPerRunning:+v('ups'),bedWidth:+v('bedW'),bedLength:+v('bedL')};
+  const r=await fetch('/api/quote',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
+  const d=await r.json();
+  if(d.error){document.getElementById('out').innerHTML='<h2>Quote</h2><div class="bad">'+d.error+'</div>';return;}
+  render(d, v('name'));
+}
+function render(d,name){
+  const q=d.quote, b=d.band;
+  const est = q.mode==='auto-estimate' ? '<span class="pill warn">layout auto-estimated</span>' : '<span class="pill ok">your layout</span>';
+  const bandPill = !b||b.verdict==='no-data' ? '' :
+    `<span class="pill ${b.verdict==='in-band'?'ok':'warn'}">${b.verdict.replace('-',' ')} vs ${b.comparables} past jobs (₱${b.minPricePerPc}–${b.maxPricePerPc})</span>`;
+  document.getElementById('out').innerHTML=`
+  <h2>Quote ${est} ${bandPill}</h2>
+  <div style="display:flex;gap:26px;align-items:baseline;flex-wrap:wrap;margin-bottom:14px">
+    <div><div class="muted">Price per piece</div><div class="big" style="color:var(--ok)">${peso(q.quotePerPc)}</div></div>
+    <div><div class="muted">Order total</div><div class="big">${peso(q.quotePerPc*Number(document.getElementById('qty').value))}</div></div>
+    <div><div class="muted">Unit cost</div><div style="font-size:20px">${q.unitCost.toFixed(3)}</div></div>
+    <div><div class="muted">Total cost</div><div style="font-size:20px">${peso(q.totalCost)}</div></div>
+  </div>
+  <div class="card" style="background:#0d1122;margin-bottom:14px">
+    <div class="kv"><span>Blank</span><span>${q.blank.widthIn.toFixed(2)} × ${q.blank.heightIn.toFixed(2)} in</span></div>
+    <div class="kv"><span>Running bed</span><span>${q.bed.width} × ${q.bed.length} in · ${q.upsPerRunning} outs</span></div>
+    <div class="kv"><span>Beds per 43×31</span><span>${q.runningsPerLarge} <span class="mono">(${q.bedPattern})</span></span></div>
+    <div class="kv"><span>Running sheets</span><span>need ${q.runningsNeeded.toFixed(1)} → buy ${q.runningsToBuy}</span></div>
+    <div class="kv"><span>Large sheets to buy</span><span><b>${q.largeSheetsToBuy}</b> <span class="muted">(${q.largeSheetsExact.toFixed(3)})</span></span></div>
+    <div class="kv"><span>Yield / finish est.</span><span>${q.piecesYield.toLocaleString()} → ${q.finishCountEstimate.toLocaleString()} pcs</span></div>
+  </div>
+  <table><thead><tr><th>Cost line</th><th class="num">Amount</th><th>Basis</th></tr></thead><tbody>
+  ${q.lines.map(l=>`<tr><td>${l.name}</td><td class="num">${peso(l.amount)}</td><td class="mono">${l.detail}</td></tr>`).join('')}
+  <tr><td><b>Total production cost</b></td><td class="num"><b>${peso(q.totalCost)}</b></td><td></td></tr>
+  </tbody></table>
+  ${q.staleRateWarnings.length?`<div style="margin-top:14px"><span class="pill bad">reconfirm before committing</span><div class="muted" style="margin-top:6px">${q.staleRateWarnings.map(w=>'• '+w).join('<br>')}</div></div>`:''}
+  ${d.comparables?.length?`<div style="margin-top:16px"><h2>Past comparables</h2><table><thead><tr><th>Job</th><th>Size</th><th>Qty</th><th class="num">₱/pc</th></tr></thead><tbody>
+    ${d.comparables.map(c=>`<tr><td>${c.product??'—'}</td><td class="muted">${c.size??'—'}</td><td class="muted">${c.qty??'—'}</td><td class="num">${c.price??'—'}</td></tr>`).join('')}
+  </tbody></table></div>`:''}`;
+}
+boot();
+</script></body></html>

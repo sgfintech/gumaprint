@@ -1,2 +1,6 @@
 _to_delete/
 node_modules/
+.neon
+.env.local
+.env
+_gp_transfer.tgz

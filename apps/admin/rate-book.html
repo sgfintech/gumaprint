@@ -26,13 +26,15 @@ label{font-size:12px;color:var(--mut);display:block;margin-bottom:4px}
 </style></head><body>
 <header>
   <h1>GumaPrint <span>· Rate Book Admin</span></h1>
-  <span class="muted" id="meta"></span>
+  <span class="muted" id="meta"></span><span class="pill" id="mode">file mode</span>
+  <a href="/quote.html" style="color:var(--accent);text-decoration:none;font-weight:600">Quote wizard →</a>
   <div style="margin-left:auto;display:flex;gap:8px">
     <input type="file" id="file" accept=".json" style="display:none">
     <button class="ghost" onclick="document.getElementById('file').click()">Load rates.json</button>
     <button onclick="save()">Save rates.json</button>
   </div>
 </header>
+<div id="toast" style="position:fixed;right:20px;bottom:20px;background:#1f2a44;border:1px solid var(--line);padding:10px 16px;border-radius:10px;opacity:0;transition:.25s;z-index:9"></div>
 <div class="wrap">
   <div class="card" id="dueCard"><h2>Review status</h2><div id="due"></div></div>
 
@@ -62,9 +64,28 @@ const today=()=>new Date().toISOString().slice(0,10);
 const ageOf=d=>Math.floor((Date.parse(today())-Date.parse(d))/86400000);
 let store=null;
 
+const API = location.protocol.startsWith('http');
 document.getElementById('file').addEventListener('change',async e=>{
   const f=e.target.files[0]; if(!f)return; store=JSON.parse(await f.text()); render();
 });
+async function boot(){
+  if(!API) return;                      // opened as a file:// page
+  const r=await fetch('/api/rates'); const d=await r.json(); store=d.store; render();
+  const m=document.getElementById('mode');
+  if(d.backend==='neon'){ m.textContent='live · Neon postgres'; m.className='pill ok'; }
+  else if(d.neonError){ m.textContent='Neon unreachable · saving to data/rates.json'; m.className='pill bad'; m.title=d.neonError; }
+  else { m.textContent='live · saves to data/rates.json'; }
+}
+async function push(key,value,cadence){
+  const body={key,value,cadence,by:document.getElementById('by').value||'admin',why:document.getElementById('why').value||undefined};
+  const r=await fetch('/api/rates',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
+  const d=await r.json(); store=d.store; render(); toast(`saved ${key} = ${value}`);
+}
+async function pushDelete(key){
+  const r=await fetch('/api/rates',{method:'DELETE',headers:{'content-type':'application/json'},body:JSON.stringify({key,by:document.getElementById('by').value||'admin'})});
+  const d=await r.json(); store=d.store; render(); toast(`removed ${key}`);
+}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.opacity=1;setTimeout(()=>t.style.opacity=0,2200);}
 
 function statusPill(r){
   if(r.cadence==='on-change') return '<span class="pill">policy</span>';
@@ -76,20 +97,30 @@ function statusPill(r){
 function edit(key,value){
   const prev=store.rates[key]; const v=Number(value);
   if(Number.isNaN(v)||prev.value===v) return;
+  if(API) return push(key,v);
   store.audit.push({at:new Date().toISOString(),by:document.getElementById('by').value||'admin',key,from:prev.value,to:v,reason:document.getElementById('why').value||undefined});
   Object.assign(prev,{value:v,asOf:today(),confirmedAt:today(),stale:false,source:'admin:'+(document.getElementById('by').value||'admin')});
   render();
 }
-function confirmSame(key){ edit(key, store.rates[key].value+0.0000001); store.rates[key].value=Number(store.rates[key].value.toFixed(4)); store.audit.at(-1).reason='reconfirmed, unchanged'; store.audit.at(-1).to=store.rates[key].value; render(); }
+async function confirmSame(key){
+  const v=store.rates[key].value;
+  if(API){ const el=document.getElementById('why'); const keep=el.value; el.value=keep||'reconfirmed, unchanged'; await push(key,v); el.value=keep; return; }
+  store.rates[key].confirmedAt=today(); store.rates[key].stale=false;
+  store.audit.push({at:new Date().toISOString(),by:document.getElementById('by').value||'admin',key,from:v,to:v,reason:'reconfirmed, unchanged'});
+  render();
+}
 function addPaper(){
   const n=document.getElementById('np').value.trim(), v=Number(document.getElementById('npv').value);
   if(!n||Number.isNaN(v))return;
+  if(API){ push('paper:'+n,v,'weekly'); document.getElementById('np').value='';document.getElementById('npv').value=''; return; }
   store.rates['paper:'+n]={value:v,asOf:today(),stale:false,source:'admin',cadence:'weekly',confirmedAt:today(),unit:'per large sheet (43x31)'};
   store.audit.push({at:new Date().toISOString(),by:document.getElementById('by').value||'admin',key:'paper:'+n,from:null,to:v,reason:'new stock'});
   document.getElementById('np').value='';document.getElementById('npv').value='';render();
 }
-function removeKey(k){ if(!confirm('Remove '+k+'?'))return; store.audit.push({at:new Date().toISOString(),by:document.getElementById('by').value||'admin',key:k,from:store.rates[k].value,to:null,reason:'removed'}); delete store.rates[k]; render(); }
-function save(){
+function removeKey(k){ if(!confirm('Remove '+k+'?'))return;
+  if(API) return pushDelete(k); store.audit.push({at:new Date().toISOString(),by:document.getElementById('by').value||'admin',key:k,from:store.rates[k].value,to:null,reason:'removed'}); delete store.rates[k]; render(); }
+async function save(){
+  if(API){ await fetch('/api/rates/replace',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(store)}); toast('saved to data/rates.json'); return; }
   store.updatedAt=new Date().toISOString();
   const b=new Blob([JSON.stringify(store,null,2)],{type:'application/json'});
   const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='rates.json';a.click();
@@ -120,5 +151,5 @@ function render(){
     ? store.audit.slice(-14).map(a=>`${a.at.slice(0,16).replace('T',' ')}  ${(a.by||'').padEnd(8)} ${a.key.padEnd(28)} ${a.from??'(new)'} -> ${a.to??'(removed)'}${a.reason?'   ['+a.reason+']':''}`).join('\n')
     : '(no changes yet)';
 }
-render();
+boot(); render();
 </script></body></html>
