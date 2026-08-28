@@ -56,6 +56,12 @@ export interface QuoteResult {
   staleRateWarnings: string[];
 }
 
+/** Peso convention on a quote line: compute in centavos, then DROP them
+ *  (founder's notepad wrote lamination 3,715.83 as 3,715). Rounding to
+ *  2dp first keeps float noise from eating a peso (paper computes to
+ *  10,749.99996 but is truly 10,750). */
+const pesoLine = (amount: number): number => Math.floor(Number(amount.toFixed(2)));
+
 export function quoteJob(req: QuoteRequest): QuoteResult {
   const rates = req.rates ?? DEFAULT_RATE_BOOK;
   const colors = req.colors ?? 4;
@@ -105,13 +111,13 @@ export function quoteJob(req: QuoteRequest): QuoteResult {
   if (!paperRate) throw new Error(`unknown material in rate book: ${req.material}`);
   const lines: QuoteLine[] = [];
   const paper = largeSheetsExact * paperRate.value;
-  lines.push({ name: 'Paper', detail: `${largeSheetsExact.toFixed(3)} large x ${paperRate.value} (${req.material})`, amount: Math.round(paper) });
+  lines.push({ name: 'Paper', detail: `${largeSheetsExact.toFixed(3)} large x ${paperRate.value} (${req.material})`, amount: pesoLine(paper) });
   lines.push({ name: 'CTP', detail: `${rates.ctpPerPlate.value} x ${colors} plates`, amount: rates.ctpPerPlate.value * colors });
   const offset = offsetRunCost(runningsToBuy, colors, rates.offsetFirstPer1kPerColor.value, rates.offsetSucceedingPer1kPerColor.value);
   lines.push({ name: 'Offset running', detail: `${runningsToBuy} runnings, ${colors} colors, tiers ${rates.offsetFirstPer1kPerColor.value}/${rates.offsetSucceedingPer1kPerColor.value}`, amount: offset });
   if ((req.lamination ?? 'plastic') === 'plastic') {
     const lam = laminationPlasticCost(bedL, bedW, runningsNeeded, rates.lamPlasticPerSqIn.value);
-    lines.push({ name: 'Plastic lamination', detail: `${bedW}x${bedL} bed x ${rates.lamPlasticPerSqIn.value}/sq in x ${runningsNeeded.toFixed(2)} runnings`, amount: Math.round(lam) });
+    lines.push({ name: 'Plastic lamination', detail: `${bedW}x${bedL} bed x ${rates.lamPlasticPerSqIn.value}/sq in x ${runningsNeeded.toFixed(2)} runnings`, amount: pesoLine(lam) });
   }
   const dieTier = tieredPer1k(runningsToBuy, rates.diecutFirstPer1k.value, rates.diecutSucceedingPer1k.value);
   const die = diecutCost(runningsToBuy, rates.diecutFirstPer1k.value, rates.diecutSucceedingPer1k.value, rates.diecutMinimum.value);
@@ -119,10 +125,10 @@ export function quoteJob(req: QuoteRequest): QuoteResult {
     ? `${runningsToBuy} runnings, tiers ${rates.diecutFirstPer1k.value}/${rates.diecutSucceedingPer1k.value} = ${dieTier} -> MINIMUM ${rates.diecutMinimum.value} applied`
     : `${runningsToBuy} runnings, tiers ${rates.diecutFirstPer1k.value}/${rates.diecutSucceedingPer1k.value}`;
   lines.push({ name: 'Diecut', detail: dieDetail, amount: die });
-  const finish = estimateFinishCount(runningsToBuy, ups, rates.damageRate.value);
+  const finish = estimateFinishCount(runningsToBuy, ups, rates.damageRate.value, rates.finishRoundTo.value);
   if (req.gluing ?? true) {
     const glue = gluingCost(finish, rates.gluingPerPc.value);
-    lines.push({ name: 'Gluing', detail: `${finish} finish count x ${rates.gluingPerPc.value}`, amount: Math.round(glue) });
+    lines.push({ name: 'Gluing', detail: `${finish} finish count x ${rates.gluingPerPc.value}`, amount: pesoLine(glue) });
   }
   if (req.delivery ?? true) {
     lines.push({ name: 'Delivery (LALAMOVE)', detail: 'flat', amount: rates.deliveryLalamove.value });

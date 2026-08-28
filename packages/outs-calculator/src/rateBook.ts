@@ -25,6 +25,7 @@ export interface RateBook {
   gluingPerPc: Rate;
   deliveryLalamove: Rate;
   damageRate: Rate;   // fraction of yield lost to damages
+  finishRoundTo: Rate; // finish count rounded to nearest N (founder: 100)
   marginPct: Rate;    // 0.5 = founder's 50%
   quoteRoundStep: Rate;
 }
@@ -50,6 +51,7 @@ export const DEFAULT_RATE_BOOK: RateBook = {
   gluingPerPc:                  r(0.75, '2026-08-27', false, 'founder estimate band 0.75-1.00'),
   deliveryLalamove:             r(1000, '2026-08-27', false, 'golden case / workbook constant'),
   damageRate:                   r(0.05, '2026-08-27', false, 'golden case (5376 -> ~5100)'),
+  finishRoundTo:                r(100, '2026-08-28', false, 'founder: always round up/down to nearest 100'),
   marginPct:                    r(0.5, '2026-08-27', false, 'founder: add the margin, 50%'),
   quoteRoundStep:               r(0.05, '2026-08-27', false, 'golden case rounding'),
 };

@@ -20,11 +20,12 @@ describe('quoteJob end-to-end: golden case through the assembled engine', () => 
     expect(q.piecesYield).toBe(5376);
   });
 
-  it('matches his 23,390 tally within P10 and quotes P7.05', () => {
-    // With the diecut MINIMUM (P800) rule the engine lands at 23,396;
-    // the residual P6 is the finish-count estimate (5,107 vs his round
-    // 5,100). Both round to the same quote.
-    expect(Math.abs(q.totalCost - 23390)).toBeLessThanOrEqual(10);
+  it('reproduces his 23,390 tally EXACTLY and quotes P7.05', () => {
+    // diecut minimum (800) + finish rounded to nearest 100 (5,100)
+    // close the last two gaps: engine == founder, to the peso.
+    expect(q.totalCost).toBe(23390);
+    expect(q.finishCountEstimate).toBe(5100);
+    expect(q.unitCost).toBeCloseTo(4.678, 3);
     expect(q.quotePerPc).toBeCloseTo(7.05, 10);
   });
 

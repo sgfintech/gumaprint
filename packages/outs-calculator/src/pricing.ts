@@ -62,14 +62,20 @@ export function diecutCost(
   return Math.max(tieredPer1k(runningSheets, firstPer1k, succeedingPer1k), minimumCharge);
 }
 
-/** Finish count: yield less damages. Founder: 1,792 runnings x 3 outs =
- *  5,376, "less damages... 5,100 is the best estimate" (~5% damage). */
+/** Finish count: yield less damages, ROUNDED TO THE NEAREST 100
+ *  (founder, 2026-08-28: "always round up/down to nearest 100").
+ *  Golden case: 1,792 runnings x 3 outs = 5,376 yield, less ~5%
+ *  damages = 5,107 -> rounds to his 5,100. Delivery counts are always
+ *  spoken in hundreds, so the estimate should be too. */
 export function estimateFinishCount(
   runningsProcessed: number,
   outsPerRunning: number,
   damageRate = 0.05,
+  roundTo = 100,
 ): number {
-  return Math.round(runningsProcessed * outsPerRunning * (1 - damageRate));
+  const raw = runningsProcessed * outsPerRunning * (1 - damageRate);
+  if (roundTo <= 0) return Math.round(raw);
+  return Math.round(raw / roundTo) * roundTo;
 }
 
 /** Gluing: per FINISHED piece (finish count = order + overrun actually

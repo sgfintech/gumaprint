@@ -13,9 +13,10 @@ import {
 // LALAMOVE P1,000 delivery CONFIRMED as a line item; lamination basis =
 // runnings NEEDED (1,666.66 -> 3,715; his v2 message mentioned the
 // processed count, the final tally uses needed - tally wins).
-// RESOLVED 2026-08-28: diecut 800 = MINIMUM CHARGE (tier 500+200=700 is
-// below the floor, so 800 bills). Remaining P6 vs his tally is the finish
-// estimate (engine 5,107 @ 5% damages vs his round 5,100).
+// RESOLVED 2026-08-28: (a) diecut 800 = MINIMUM CHARGE (tier 500+200=700
+// is below the floor, so 800 bills); (b) finish count rounds to the
+// nearest 100 (5,376 less ~5% = 5,107 -> 5,100). Engine now reproduces
+// his 23,390 tally EXACTLY.
 // Spec: L=3.5 W=2.36 H=4.14 in, 5,000 pcs, laminated, no window.
 // Running 13x24.5 (3-up), 3 runnings per 43x31 (strips along the 43 side),
 // +125 running wastage, paper P18/large, CTP 225x4, delivery P1,000
@@ -48,7 +49,7 @@ describe('golden case (corrected): Rejuv set box', () => {
   const offset = offsetRunCost(runningsPhysical, 4);     // sheets-driven
   const lam = laminationPlasticCost(RUNNING.L, RUNNING.W, runningsNeeded);
   const die = diecutCost(runningsPhysical); // 700 tier -> P800 MINIMUM (founder rule)
-  const finish = estimateFinishCount(runningsPhysical, OUTS); // ~5,107
+  const finish = estimateFinishCount(runningsPhysical, OUTS); // 5,107 -> 5,100
   const glue = gluingCost(5100);                         // his best estimate
   const delivery = 1000;                                 // LALAMOVE, confirmed
 
@@ -58,10 +59,9 @@ describe('golden case (corrected): Rejuv set box', () => {
     expect(diecutCost(runningsPhysical)).toBe(800); // tier 700 -> minimum 800 applied
   });
 
-  it('finish count: 5,376 yield less ~5% damages ~ 5,100', () => {
+  it('finish count: 5,376 yield less ~5% damages, rounded to 5,100', () => {
     expect(runningsPhysical * OUTS).toBe(5376);
-    expect(finish).toBeGreaterThanOrEqual(5090);
-    expect(finish).toBeLessThanOrEqual(5120);
+    expect(finish).toBe(5100);         // nearest-100 rule
     expect(glue).toBe(3825);
   });
 
