@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { quoteJob } from '../src/quote.js';
+import { DEFAULT_RATE_BOOK } from '../src/rateBook.js';
 import { loadLibrary, findSimilar, anomalyCheck, jobPricePerPc } from '../src/library.js';
 
 describe('quoteJob end-to-end: golden case through the assembled engine', () => {
@@ -10,6 +11,11 @@ describe('quoteJob end-to-end: golden case through the assembled engine', () => 
     colors: 4,
     wasteExtraRunning: 125,
     layout: { upsPerRunning: 3, bedLength: 24.5, bedWidth: 13 },
+    newDie: false, // Rejuv die already existed (Reina Rejuv Diecut 01_19_23)
+    // His golden narration priced gluing at 0.75 (5,100 x 0.75 = 3,825).
+    // The live rate book now carries 0.50 (his 2026-08-28 test setting),
+    // so this regression pins the rate the tally was actually built on.
+    rates: { ...DEFAULT_RATE_BOOK, gluingPerPc: { value: 0.75, asOf: '2026-08-27', stale: false, source: 'golden case narration' } },
   });
 
   it('reproduces the founder sheet math', () => {
@@ -45,6 +51,7 @@ describe('quoteJob end-to-end: golden case through the assembled engine', () => 
       quantity: 5000,
       material: 'Foldcoate 18 sand',
       layout: { upsPerRunning: 3, bedLength: 24.5, bedWidth: 13 },
+      newDie: false,
     });
     expect(q2.staleRateWarnings.length).toBeGreaterThan(0);
     expect(q2.staleRateWarnings[0]).toContain('Foldcoate 18 sand');

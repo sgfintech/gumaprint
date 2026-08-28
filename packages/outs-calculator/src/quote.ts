@@ -28,6 +28,11 @@ export interface QuoteRequest {
   colors?: number;              // default 4
   lamination?: 'plastic' | 'none';
   gluing?: boolean;             // default true for Style A cartons
+  /** A NEW cutting die must be made for this design (default true - a
+   *  fresh inquiry needs a blade). Set false for a repeat order whose
+   *  die the shop already holds: e.g. the Rejuv golden case, whose die
+   *  exists in the archive as "Reina Cosmetics Rejuv Diecut 01_19_23". */
+  newDie?: boolean;
   goldStamping?: boolean;       // foil/gold stamping (per pc + cliche)
   emboss?: boolean;             // embossing (per pc + die)
   delivery?: boolean;           // default true (LALAMOVE)
@@ -135,6 +140,9 @@ export function quoteJob(req: QuoteRequest): QuoteResult {
     ? `${runningsToBuy} runnings, tiers ${rates.diecutFirstPer1k.value}/${rates.diecutSucceedingPer1k.value} = ${dieTier} -> MINIMUM ${rates.diecutMinimum.value} applied`
     : `${runningsToBuy} runnings, tiers ${rates.diecutFirstPer1k.value}/${rates.diecutSucceedingPer1k.value}`;
   lines.push({ name: 'Diecut', detail: dieDetail, amount: die });
+  if (req.newDie ?? true) {
+    lines.push({ name: 'Blade (new die)', detail: `one-off cutting die for the ${bedW}x${bedL} layout`, amount: rates.bladeNewDie.value });
+  }
   const finish = estimateFinishCount(runningsToBuy, ups, rates.damageRate.value, rates.finishRoundTo.value);
   if (req.gluing ?? true) {
     const glue = gluingCost(finish, rates.gluingPerPc.value);
@@ -142,7 +150,7 @@ export function quoteJob(req: QuoteRequest): QuoteResult {
   }
   if (req.goldStamping) {
     lines.push({ name: 'Gold stamping', detail: `${finish} pcs x ${rates.stampingPerPc.value}`, amount: pesoLine(stampingCost(finish, rates.stampingPerPc.value)) });
-    lines.push({ name: 'Stamping cliche', detail: 'one-off die', amount: rates.stampingCliche.value });
+    lines.push({ name: 'Stamping cliche', detail: 'one-off die (band 900-1200 by stamping area)', amount: rates.stampingCliche.value });
   }
   if (req.emboss) {
     lines.push({ name: 'Emboss', detail: `${finish} pcs x ${rates.embossPerPc.value}`, amount: pesoLine(embossCost(finish, rates.embossPerPc.value)) });

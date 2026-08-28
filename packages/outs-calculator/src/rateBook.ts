@@ -23,6 +23,7 @@ export interface RateBook {
   diecutMinimum: Rate;
   lamPlasticPerSqIn: Rate;
   gluingPerPc: Rate;
+  bladeNewDie: Rate;      // cutting die (blade), one-off per NEW design
   stampingPerPc: Rate;
   stampingCliche: Rate;   // one-off stamping die
   embossPerPc: Rate;
@@ -52,9 +53,10 @@ export const DEFAULT_RATE_BOOK: RateBook = {
   diecutSucceedingPer1k:        r(200, '2026-08-27', false, 'golden case'),
   diecutMinimum:                r(800, '2026-08-27', false, 'founder: minimum diecut charge, applied when tiers fall below it'),
   lamPlasticPerSqIn:            r(0.007, '2026-08-27', false, 'golden case'),
-  gluingPerPc:                  r(0.75, '2026-08-27', false, 'founder estimate band 0.75-1.00'),
+  gluingPerPc:                  r(0.5, '2026-08-28', false, 'founder: settle at 0.50 for testing (2023 actual 0.35)'),
+  bladeNewDie:                  r(3000, '2026-08-28', false, 'founder: ~3k today for a 15.5x21.5 / 15.5x27 bed; scales with die size; RECONFIRM with blade maker'),
   stampingPerPc:                r(0.4, '~2023', true, 'workbook Beau Mich block'),
-  stampingCliche:               r(500, '~2023', true, 'workbook Beau Mich block'),
+  stampingCliche:               r(1050, '2026-08-28', false, 'founder: 900-1200 today by stamping area (midpoint); RECONFIRM'),
   embossPerPc:                  r(0.4, '~2023', true, 'workbook (rate assumed = stamping; CONFIRM)'),
   embossDie:                    r(450, '~2023', true, 'workbook Emboss column'),
   deliveryLalamove:             r(1000, '2026-08-27', false, 'golden case / workbook constant'),
@@ -90,6 +92,7 @@ export function staleRatesUsed(
     ['diecut first-1k', book.diecutFirstPer1k, true],
     ['diecut succeeding-1k', book.diecutSucceedingPer1k, true],
     ['diecut minimum', book.diecutMinimum, true],
+    ['blade (new die)', book.bladeNewDie, true],
     ['plastic lamination', book.lamPlasticPerSqIn, !!used.lamination],
     ['gluing', book.gluingPerPc, !!used.gluing],
     ['gold stamping', book.stampingPerPc, !!used.stamping],
