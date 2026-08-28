@@ -94,3 +94,47 @@ Pick the first 5 past jobs (one box, one flier, one sticker, plus two of
 your choice — ideally one you remember quoting badly) and share the Excel
 rows / files for them. That seeds Phase A's corpus and lets the replay
 harness be specced against real column structure instead of guesses.
+
+
+---
+
+## Validation case 2 — 10x10x5 pastry box (added 2026-08-28)
+
+Second independent case after the Rejuv golden case, and the first on a
+product class the engine was never fitted to. Run from geometry alone
+against the `Cake_Pastry_Boxes` workbook ladder, on the ~2023 rate book:
+
+| qty | engine | his workbook | diff |
+|---|---|---|---|
+| 1,000 | P54.90 | **P55.00** | **-0.2%** |
+| 2,000 | P47.50 | P45.00 | +5.6% |
+| 5,000 | P43.20 | P30.00 | **+44%** |
+| 10,000 | P41.75 | P28.00 | **+49%** |
+
+**PASS at 1,000.** The engine reproduced a price it had never seen, on a
+box shape it was never tuned for, to within ten centavos.
+
+**FAIL at volume, and the failure is informative.** A 10x10x5 Style A
+blank measures 40.78 x 17.79 in, which yields exactly ONE out on a 43x31
+parent (54% of the sheet used). Engine cost is therefore near-linear in
+quantity and the price barely falls: P54.90 -> P41.75. His real ladder
+halves: P55 -> P28.
+
+The missing variable is the **production route**. In his own words: *"when
+I got the 2M pcs boxes, I opted for the 4color machine, compared to small
+quantities PO jobs that normally goes to small machine operators, 19x28
+machines."* Big runs move to a different press on a different parent
+sheet, and the engine models one parent (43x31) and one route regardless
+of quantity.
+
+This is now pinned in `test/validate-pastry.test.ts` — the match AND the
+divergence. When parent-sheet selection lands, the 5,000 and 10,000 rows
+must come down, and that test is what will prove it.
+
+**Open question for the founder:** for a 10x10x5 pastry box at 5,000 pcs,
+which press and which parent sheet did that job actually run on, and what
+was the paper price per sheet at that size? That single answer probably
+unlocks the whole volume curve.
+
+**Gate status:** the engine stays UNVERIFIED for volume work. Small-run
+box quoting (<= ~2,000 pcs on 43x31) now has two independent confirmations.

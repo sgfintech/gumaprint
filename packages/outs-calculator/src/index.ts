@@ -16,3 +16,4 @@ export * from './activeRates.js';
 export * from './neonStore.js';
 export * from './quote.js';
 export * from './library.js';
+export * from './frontDesk/index.js';

@@ -13,6 +13,7 @@ import { loadStore, saveStore, seedStore, setRate, removeRate, toRateBook, revie
 import { hasNeon, loadStoreDb, setRateDb, removeRateDb, reviewDueDb, ensureSchema } from './neonStore.js';
 import { quoteJob, type QuoteRequest } from './quote.js';
 import { loadLibrary, findSimilar, anomalyCheck } from './library.js';
+import { handleMessage, newSession, policyGaps, loadPolicy, patchPolicy, type FrontDeskSession } from './frontDesk/index.js';
 
 const PORT = Number(process.env.PORT ?? 4311);
 const STORE = process.env.GUMAPRINT_RATES ?? 'data/rates.json';
@@ -45,6 +46,10 @@ const store$ = {
     saveStore(STORE, removeRate(loadStore(STORE), key, by));
   },
 };
+
+// Front Desk threads live in memory for the simulator; the Meta adapter
+// will swap this for a table keyed by the real Messenger thread id.
+const threads = new Map<string, FrontDeskSession>();
 
 const MIME: Record<string, string> = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png' };
 const json = (res: import('node:http').ServerResponse, code: number, body: unknown) => {
@@ -88,12 +93,45 @@ const server = createServer(async (req, res) => {
       let band = null;
       try {
         const lib = loadLibrary();
-        band = anomalyCheck(lib, body.like || 'box', body.quantity, q.quotePerPc);
+        const sizeStr = `${body.spec.L}x${body.spec.W}x${body.spec.H}`;
+        band = anomalyCheck(lib, body.like || 'box', body.quantity, q.quotePerPc, sizeStr);
         const sims = findSimilar(lib, body.like || 'box', body.quantity, 5)
           .map((j) => ({ product: j.product, size: j.size_as_written, qty: j.qty, price: j.price_per_pc ?? j.price }));
         return json(res, 200, { quote: q, band, comparables: sims });
       } catch { return json(res, 200, { quote: q, band, comparables: [] }); }
     }
+    // ---------- Front Desk (PP-001) ----------
+    if (path === '/api/frontdesk' && req.method === 'POST') {
+      const { threadId, clientName, text } = JSON.parse(await readBody(req));
+      const id = String(threadId || 'sim');
+      if (!threads.has(id)) threads.set(id, newSession(id, clientName));
+      const session = threads.get(id)!;
+      const rates = toRateBook(await store$.load());
+      const policy = loadPolicy();
+      const out = handleMessage(session, String(text ?? ''), { rates, policy });
+      return json(res, 200, {
+        reply: out.reply,
+        parsed: out.parsed,
+        slots: session.slots,
+        turns: session.turns,
+        policyGaps: policyGaps(policy),
+      });
+    }
+    if (path === '/api/frontdesk' && req.method === 'DELETE') {
+      const { threadId } = JSON.parse(await readBody(req));
+      threads.delete(String(threadId || 'sim'));
+      return json(res, 200, { ok: true });
+    }
+    if (path === '/api/policy' && req.method === 'GET') {
+      const policy = loadPolicy();
+      return json(res, 200, { policy, gaps: policyGaps(policy) });
+    }
+    if (path === '/api/policy' && req.method === 'POST') {
+      const patch = JSON.parse(await readBody(req));
+      const policy = patchPolicy(patch);
+      return json(res, 200, { ok: true, policy, gaps: policyGaps(policy) });
+    }
+
     if (path === '/api/materials' && req.method === 'GET') {
       const book = toRateBook(await store$.load());
       return json(res, 200, Object.entries(book.paperPerLarge).map(([name, r]) => ({ name, price: r.value, stale: r.stale })));

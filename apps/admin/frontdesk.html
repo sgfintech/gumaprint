@@ -1,0 +1,191 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GumaPrint · Front Desk</title>
+<style>
+:root{--bg:#0f1220;--card:#171b2e;--line:#262c46;--txt:#e8ecf7;--mut:#98a2c0;--ok:#37d39a;--warn:#ffb020;--bad:#ff5c5c;--accent:#6c8cff}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,Segoe UI,sans-serif;background:var(--bg);color:var(--txt)}
+header{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;gap:14px;align-items:center}
+h1{font-size:18px;margin:0}h1 span{color:var(--mut);font-weight:400}
+.wrap{padding:18px 22px;max-width:1280px;display:grid;grid-template-columns:1fr 420px;gap:18px}
+@media(max-width:980px){.wrap{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.8px;color:var(--mut);margin:0 0 12px}
+label{font-size:12px;color:var(--mut);display:block;margin:10px 0 4px}
+input,select,textarea{background:#0d1122;border:1px solid var(--line);border-radius:8px;padding:9px 11px;color:var(--txt);width:100%;font:inherit}
+button{background:var(--accent);border:0;color:#fff;border-radius:9px;padding:10px 16px;cursor:pointer;font-weight:700;font-size:14px}
+button.ghost{background:transparent;border:1px solid var(--line);color:var(--mut);font-weight:600}
+.pill{font-size:11px;padding:2px 9px;border-radius:99px;border:1px solid var(--line);color:var(--mut)}
+.ok{color:var(--ok);border-color:#1c4a3a}.warn{color:var(--warn);border-color:#4a3a14}.bad{color:var(--bad);border-color:#4a1c22}
+.muted{color:var(--mut);font-size:12px}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;white-space:pre-wrap;color:var(--mut)}
+#chat{height:52vh;min-height:320px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding-right:6px}
+.msg{max-width:78%;padding:10px 13px;border-radius:14px;white-space:pre-wrap;font-size:14px}
+.from-client{align-self:flex-start;background:#232a45;border-bottom-left-radius:4px}
+.from-shop{align-self:flex-end;background:#1d3a63;border-bottom-right-radius:4px}
+.from-shop.held{background:#2a2436;border:1px dashed #6b5a2a}
+.tag{display:block;margin-top:6px;font-size:10.5px;letter-spacing:.4px;text-transform:uppercase}
+.row{display:flex;gap:8px;align-items:center}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chk{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:13px}.chk input{width:auto}
+.kv{display:flex;justify-content:space-between;padding:3px 0;font-size:13px}.kv span:first-child{color:var(--mut)}
+.ex{font-size:12px;color:var(--accent);cursor:pointer;text-decoration:underline;display:block;margin:3px 0}
+</style></head><body>
+<header><h1>GumaPrint <span>· Front Desk simulator</span></h1>
+  <span class="pill" id="mode">local</span>
+  <a href="/" style="color:var(--accent);text-decoration:none;font-weight:600;margin-left:auto">← Console</a></header>
+
+<div class="wrap">
+  <div>
+    <div class="card">
+      <h2>Thread <span class="muted" style="text-transform:none;letter-spacing:0">— type as if you were a client on Messenger</span></h2>
+      <div id="chat"></div>
+      <div class="row" style="margin-top:12px">
+        <input id="msg" placeholder="magkano po ang cake box 10x10x5, 1000pcs?" autocomplete="off">
+        <button id="send">Send</button>
+        <button class="ghost" id="reset">Reset</button>
+      </div>
+      <div style="margin-top:10px">
+        <span class="muted">Try:</span>
+        <span class="ex" data-t="Hi hm packaging?">Hi hm packaging?</span>
+        <span class="ex" data-t="please provide MOQ details and quotation for this design">please provide MOQ details and quotation for this design</span>
+        <span class="ex" data-t="magkano po ang cake box 10x10x5, 1000pcs?">magkano po ang cake box 10x10x5, 1000pcs?</span>
+        <span class="ex" data-t="may sample po ba kayo ng box na may transparent front?">may sample po ba kayo ng box na may transparent front?</span>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:18px"><h2>What it heard</h2>
+      <div id="slots" class="mono">—</div>
+    </div>
+  </div>
+
+  <div>
+    <div class="card"><h2>Your briefing</h2>
+      <div id="brief" class="mono">Send a message to see what would land in your approval queue.</div>
+    </div>
+
+    <div class="card" style="margin-top:18px"><h2>Shop policy</h2>
+      <div class="muted" style="margin-bottom:10px">The Front Desk may only state what you set here. Anything blank, it promises to confirm instead of guessing.</div>
+      <div class="g2">
+        <div><label>MOQ · boxes</label><input id="moq_box" type="number" placeholder="not set"></div>
+        <div><label>MOQ · stickers</label><input id="moq_sticker" type="number" placeholder="not set"></div>
+      </div>
+      <div class="g2" style="margin-top:6px">
+        <div><label>Lead time min (days)</label><input id="ltmin" type="number" placeholder="not set"></div>
+        <div><label>Lead time max (days)</label><input id="ltmax" type="number" placeholder="not set"></div>
+      </div>
+      <div class="g2" style="margin-top:6px">
+        <div><label>Down payment %</label><input id="dp" type="number" step="1" placeholder="50"></div>
+        <div><label>Quote valid (days)</label><input id="valid" type="number" placeholder="7"></div>
+      </div>
+      <label>Attended hours (shown to clients)</label><input id="hours" placeholder="e.g. 9am–9pm, Mon–Sat">
+      <div class="chk" style="margin-top:12px"><input type="checkbox" id="autoband">
+        <label for="autoband" style="margin:0">Auto-send the historical price band without my approval</label></div>
+      <button id="savepol" style="width:100%;margin-top:12px">Save policy</button>
+      <div id="gaps" class="muted" style="margin-top:10px"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const TID = 'sim';
+const chat = document.getElementById('chat');
+let held = [];
+
+function bubble(from, text, tag, cls){
+  const d = document.createElement('div');
+  d.className = 'msg ' + (from==='client'?'from-client':'from-shop') + (cls||'');
+  d.textContent = text;
+  if(tag){ const t=document.createElement('span'); t.className='tag '+(tag.cls||''); t.textContent=tag.text; d.appendChild(t); }
+  chat.appendChild(d); chat.scrollTop = chat.scrollHeight;
+  return d;
+}
+
+function policyTag(p){
+  if(p==='auto')   return {text:'sent instantly · no approval needed', cls:'ok'};
+  if(p==='review') return {text:'HELD · indicative band, needs your ok', cls:'warn'};
+  return {text:'HELD · firm price, needs your ok', cls:'bad'};
+}
+
+async function send(text){
+  if(!text.trim()) return;
+  bubble('client', text);
+  document.getElementById('msg').value='';
+  const r = await fetch('/api/frontdesk',{method:'POST',headers:{'content-type':'application/json'},
+    body:JSON.stringify({threadId:TID, clientName:'Maria Santos', text})});
+  const d = await r.json();
+  const p = d.reply.sendPolicy;
+  const b = bubble('shop', d.reply.customerText, policyTag(p), p==='auto'?'':' held');
+  if(p!=='auto'){
+    const btn=document.createElement('button'); btn.className='ghost'; btn.textContent='Approve & send';
+    btn.style.marginTop='8px'; btn.style.fontSize='12px'; btn.style.padding='5px 10px';
+    btn.onclick=()=>{ b.classList.remove('held'); btn.remove();
+      b.querySelector('.tag').textContent='approved by you · sent'; b.querySelector('.tag').className='tag ok'; };
+    b.appendChild(btn);
+  }
+  if(d.reply.addendum){
+    const a = bubble('shop', d.reply.addendum.text, policyTag(d.reply.addendum.sendPolicy), ' held');
+    const btn=document.createElement('button'); btn.className='ghost'; btn.textContent='Approve & send';
+    btn.style.marginTop='8px'; btn.style.fontSize='12px'; btn.style.padding='5px 10px';
+    btn.onclick=()=>{ a.classList.remove('held'); btn.remove();
+      a.querySelector('.tag').textContent='approved by you · sent'; a.querySelector('.tag').className='tag ok'; };
+    a.appendChild(btn);
+  }
+
+  const s=d.slots;
+  document.getElementById('slots').textContent =
+    `product   ${s.product ?? '—'}\nsize      ${s.L??'—'} x ${s.W??'—'} x ${s.H??'—'} ${s.unit??''}${s.unitAssumed?'  (unit assumed)':''}\n`+
+    `quantity  ${s.quantity?.toLocaleString() ?? '—'}\nmaterial  ${s.material ?? '— (house stock assumed at quote time)'}\n`+
+    `finishes  ${Object.keys(s.finishes||{}).join(', ') || '—'}\nartwork   ${s.hasArtwork?'client has a design':'none mentioned'}\n\n`+
+    `intent    ${d.parsed.primaryIntent}   [${d.parsed.intents.join(', ')}]`;
+
+  document.getElementById('brief').textContent =
+    `WHY ${d.reply.sendPolicy.toUpperCase()}: ${d.reply.reason}\n\n` + (d.reply.ownerNote || '(nothing to review)');
+  renderGaps(d.policyGaps);
+}
+
+function renderGaps(g){
+  const el=document.getElementById('gaps');
+  el.innerHTML = (g && g.length)
+    ? '<span class="pill warn">needs you</span> ' + g.join(' · ')
+    : '<span class="pill ok">policy complete</span>';
+}
+
+async function loadPolicy(){
+  const d = await (await fetch('/api/policy')).json();
+  const p = d.policy;
+  document.getElementById('moq_box').value = p.moq.box ?? '';
+  document.getElementById('moq_sticker').value = p.moq.sticker ?? '';
+  document.getElementById('ltmin').value = p.leadTimeDaysMin ?? '';
+  document.getElementById('ltmax').value = p.leadTimeDaysMax ?? '';
+  document.getElementById('dp').value = p.downPaymentPct != null ? Math.round(p.downPaymentPct*100) : '';
+  document.getElementById('valid').value = p.quoteValidDays ?? '';
+  document.getElementById('hours').value = p.hoursText ?? '';
+  document.getElementById('autoband').checked = !!p.autoSendIndicative;
+  renderGaps(d.gaps);
+}
+
+document.getElementById('savepol').onclick = async () => {
+  const v = id => document.getElementById(id).value;
+  const body = {
+    'moq.box': v('moq_box') || null,
+    'moq.sticker': v('moq_sticker') || null,
+    leadTimeDaysMin: v('ltmin') || null,
+    leadTimeDaysMax: v('ltmax') || null,
+    downPaymentPct: v('dp') ? Number(v('dp'))/100 : null,
+    quoteValidDays: v('valid') || 7,
+    hoursText: v('hours') || null,
+    autoSendIndicative: document.getElementById('autoband').checked,
+  };
+  const d = await (await fetch('/api/policy',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)})).json();
+  renderGaps(d.gaps);
+};
+
+document.getElementById('send').onclick = () => send(document.getElementById('msg').value);
+document.getElementById('msg').addEventListener('keydown', e => { if(e.key==='Enter') send(e.target.value); });
+document.getElementById('reset').onclick = async () => {
+  await fetch('/api/frontdesk',{method:'DELETE',headers:{'content-type':'application/json'},body:JSON.stringify({threadId:TID})});
+  chat.innerHTML=''; document.getElementById('slots').textContent='—';
+  document.getElementById('brief').textContent='Send a message to see what would land in your approval queue.';
+};
+for(const e of document.querySelectorAll('.ex')) e.onclick = () => send(e.dataset.t);
+loadPolicy();
+</script></body></html>

@@ -1,4 +1,4 @@
-# HANDOFF — GumaPrint / PMOS Print SaaS — 2026-08-27 (rev 3, admin console live)
+# HANDOFF — GumaPrint / PMOS Print SaaS — 2026-08-27 (rev 4, front desk live)
 
 > **rev 3 (2026-08-28):** the admin console is wired end-to-end — API
 > server, rate book UI, quote wizard, Neon backend. **Run book:**
@@ -6,6 +6,11 @@
 > `cd packages\outs-calculator` then `npm install`, `npm run admin`,
 > open http://localhost:4311. For Neon: `npm run db:push` once, from
 > your own PowerShell.
+>
+> **rev 4 (2026-08-28):** the AI Front Desk answers Messenger inquiries
+> (PP-001) — instant intake, held quotes, tightened anomaly guard.
+> See [`docs/FRONT-DESK.md`](FRONT-DESK.md) and try it at
+> http://localhost:4311/frontdesk.html
 
 **For:** the founder (Sam / JL) and any future session or agent resuming
 this work. Everything below is committed to `D:\All Apps\GumaPrint`
@@ -39,6 +44,7 @@ docs/
   OPERATOR-NETWORK.md         orchestrator model; bench redundancy; call-center queued
   KNOWLEDGE-LIBRARY.md        library v1 map (this session's harvest)
   ADMIN-CONSOLE.md            run book: admin server, rate book, Neon (rev 3)
+  FRONT-DESK.md               Messenger auto-answer: send tiers, Meta checklist (rev 4)
   corpus/
     pakul-diecut-final.pdf    Dalya Skin production die (corpus #1)
     QUOTATION-CORPUS.md       17 structured historical quotes
