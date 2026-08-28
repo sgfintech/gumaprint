@@ -16,7 +16,7 @@ import { styleABlank } from './styleA.js';
 import { bestStripPlan, type StripLayout, LARGE_43x31 } from './strip.js';
 import {
   offsetRunCost, laminationPlasticCost, diecutCost, gluingCost,
-  estimateFinishCount, quotePrice, tieredPer1k,
+  stampingCost, embossCost, estimateFinishCount, quotePrice, tieredPer1k,
 } from './pricing.js';
 import { DEFAULT_RATE_BOOK, type RateBook, staleRatesUsed } from './rateBook.js';
 
@@ -27,6 +27,8 @@ export interface QuoteRequest {
   colors?: number;              // default 4
   lamination?: 'plastic' | 'none';
   gluing?: boolean;             // default true for Style A cartons
+  goldStamping?: boolean;       // foil/gold stamping (per pc + cliche)
+  emboss?: boolean;             // embossing (per pc + die)
   delivery?: boolean;           // default true (LALAMOVE)
   /** Founder-given layout (faithful mode). Omit for auto-estimate. */
   layout?: { upsPerRunning: number; bedLength: number; bedWidth: number };
@@ -130,6 +132,14 @@ export function quoteJob(req: QuoteRequest): QuoteResult {
     const glue = gluingCost(finish, rates.gluingPerPc.value);
     lines.push({ name: 'Gluing', detail: `${finish} finish count x ${rates.gluingPerPc.value}`, amount: pesoLine(glue) });
   }
+  if (req.goldStamping) {
+    lines.push({ name: 'Gold stamping', detail: `${finish} pcs x ${rates.stampingPerPc.value}`, amount: pesoLine(stampingCost(finish, rates.stampingPerPc.value)) });
+    lines.push({ name: 'Stamping cliche', detail: 'one-off die', amount: rates.stampingCliche.value });
+  }
+  if (req.emboss) {
+    lines.push({ name: 'Emboss', detail: `${finish} pcs x ${rates.embossPerPc.value}`, amount: pesoLine(embossCost(finish, rates.embossPerPc.value)) });
+    lines.push({ name: 'Emboss die', detail: 'one-off die', amount: rates.embossDie.value });
+  }
   if (req.delivery ?? true) {
     lines.push({ name: 'Delivery (LALAMOVE)', detail: 'flat', amount: rates.deliveryLalamove.value });
   }
@@ -154,7 +164,13 @@ export function quoteJob(req: QuoteRequest): QuoteResult {
     totalCost,
     unitCost,
     quotePerPc: quote,
-    staleRateWarnings: staleRatesUsed(rates, req.material),
+    staleRateWarnings: staleRatesUsed(rates, req.material, {
+      lamination: (req.lamination ?? 'plastic') === 'plastic',
+      gluing: req.gluing ?? true,
+      stamping: !!req.goldStamping,
+      emboss: !!req.emboss,
+      delivery: req.delivery ?? true,
+    }),
   };
 }
 

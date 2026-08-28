@@ -26,6 +26,8 @@ const req: QuoteRequest = {
   colors: Number(arg('colors') ?? 4),
   wasteExtraRunning: Number(arg('waste') ?? 125),
 };
+if (process.argv.includes('--stamping')) req.goldStamping = true;
+if (process.argv.includes('--emboss')) req.emboss = true;
 const ups = arg('ups');
 if (ups) {
   req.layout = {

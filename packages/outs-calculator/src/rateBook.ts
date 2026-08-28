@@ -23,6 +23,10 @@ export interface RateBook {
   diecutMinimum: Rate;
   lamPlasticPerSqIn: Rate;
   gluingPerPc: Rate;
+  stampingPerPc: Rate;
+  stampingCliche: Rate;   // one-off stamping die
+  embossPerPc: Rate;
+  embossDie: Rate;        // one-off emboss die
   deliveryLalamove: Rate;
   damageRate: Rate;   // fraction of yield lost to damages
   finishRoundTo: Rate; // finish count rounded to nearest N (founder: 100)
@@ -49,6 +53,10 @@ export const DEFAULT_RATE_BOOK: RateBook = {
   diecutMinimum:                r(800, '2026-08-27', false, 'founder: minimum diecut charge, applied when tiers fall below it'),
   lamPlasticPerSqIn:            r(0.007, '2026-08-27', false, 'golden case'),
   gluingPerPc:                  r(0.75, '2026-08-27', false, 'founder estimate band 0.75-1.00'),
+  stampingPerPc:                r(0.4, '~2023', true, 'workbook Beau Mich block'),
+  stampingCliche:               r(500, '~2023', true, 'workbook Beau Mich block'),
+  embossPerPc:                  r(0.4, '~2023', true, 'workbook (rate assumed = stamping; CONFIRM)'),
+  embossDie:                    r(450, '~2023', true, 'workbook Emboss column'),
   deliveryLalamove:             r(1000, '2026-08-27', false, 'golden case / workbook constant'),
   damageRate:                   r(0.05, '2026-08-27', false, 'golden case (5376 -> ~5100)'),
   finishRoundTo:                r(100, '2026-08-28', false, 'founder: always round up/down to nearest 100'),
@@ -56,22 +64,42 @@ export const DEFAULT_RATE_BOOK: RateBook = {
   quoteRoundStep:               r(0.05, '2026-08-27', false, 'golden case rounding'),
 };
 
-/** Names of every stale rate a quote depends on - surfaced on the quote
- *  so nobody prices real money on a 2023 number without knowing. */
-export function staleRatesUsed(book: RateBook, material: string): string[] {
+/** Names of every stale rate a quote ACTUALLY uses - surfaced on the
+ *  quote so nobody prices real money on a 2023 number without knowing.
+ *  Processes the job does not use are never warned about. */
+export interface RateUsage {
+  lamination?: boolean;
+  gluing?: boolean;
+  stamping?: boolean;
+  emboss?: boolean;
+  delivery?: boolean;
+}
+
+export function staleRatesUsed(
+  book: RateBook,
+  material: string,
+  used: RateUsage = { lamination: true, gluing: true, delivery: true },
+): string[] {
   const out: string[] = [];
   const mat = book.paperPerLarge[material];
   if (mat?.stale) out.push(`paper: ${material} (as of ${mat.asOf})`);
-  const check: [string, Rate][] = [
-    ['CTP', book.ctpPerPlate],
-    ['offset first-1k', book.offsetFirstPer1kPerColor],
-    ['offset succeeding-1k', book.offsetSucceedingPer1kPerColor],
-    ['diecut first-1k', book.diecutFirstPer1k],
-    ['diecut succeeding-1k', book.diecutSucceedingPer1k],
-    ['plastic lamination', book.lamPlasticPerSqIn],
-    ['gluing', book.gluingPerPc],
-    ['delivery', book.deliveryLalamove],
+  const check: [string, Rate, boolean][] = [
+    ['CTP', book.ctpPerPlate, true],
+    ['offset first-1k', book.offsetFirstPer1kPerColor, true],
+    ['offset succeeding-1k', book.offsetSucceedingPer1kPerColor, true],
+    ['diecut first-1k', book.diecutFirstPer1k, true],
+    ['diecut succeeding-1k', book.diecutSucceedingPer1k, true],
+    ['diecut minimum', book.diecutMinimum, true],
+    ['plastic lamination', book.lamPlasticPerSqIn, !!used.lamination],
+    ['gluing', book.gluingPerPc, !!used.gluing],
+    ['gold stamping', book.stampingPerPc, !!used.stamping],
+    ['stamping cliche', book.stampingCliche, !!used.stamping],
+    ['emboss', book.embossPerPc, !!used.emboss],
+    ['emboss die', book.embossDie, !!used.emboss],
+    ['delivery', book.deliveryLalamove, !!used.delivery],
   ];
-  for (const [name, rate] of check) if (rate.stale) out.push(`${name} (as of ${rate.asOf})`);
+  for (const [name, rate, isUsed] of check) {
+    if (isUsed && rate.stale) out.push(`${name} (as of ${rate.asOf})`);
+  }
   return out;
 }

@@ -78,6 +78,25 @@ export function estimateFinishCount(
   return Math.round(raw / roundTo) * roundTo;
 }
 
+/** Gold/foil stamping: per FINISHED piece, plus a one-off CLICHE (the
+ *  stamping die). From the Beau Mich workbook block (2023): stamping
+ *  0.40/pc on 5,175 pcs = 2,070, cliche 500 flat. */
+export function stampingCost(
+  finishCount: number,
+  ratePerPc = 0.4,
+): number {
+  return finishCount * ratePerPc;
+}
+
+/** Embossing: per FINISHED piece plus a one-off emboss die (workbook
+ *  shows the die at 450). */
+export function embossCost(
+  finishCount: number,
+  ratePerPc = 0.4,
+): number {
+  return finishCount * ratePerPc;
+}
+
 /** Gluing: per FINISHED piece (finish count = order + overrun actually
  *  produced; golden case glued 5,100 at 0.75 = 3,825). */
 export function gluingCost(finishCount: number, ratePerPc = 0.75): number {
