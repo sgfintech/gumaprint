@@ -52,6 +52,20 @@ export function stripPlan(
   };
 }
 
+/** R6b (golden case, 2026-08-27): strips can be cut along EITHER
+ *  dimension of the large sheet. The Rejuv set's 13x24.5 running fits
+ *  only 2 per 43x31 when the 13 is taken from the 31 side - but 3 when
+ *  taken from the 43 side (3x13=39 of 43, each strip cut to 24.5 of 31).
+ *  The founder's math used 3. Try both orientations, keep the better. */
+export function bestStripPlan(
+  layout: StripLayout,
+  large: LargeSheetGeometry = LARGE_43x31,
+): StripPlanResult {
+  const a = stripPlan(layout, large);
+  const b = stripPlan(layout, { width: large.length, length: large.width });
+  return b.runningsPerLarge > a.runningsPerLarge ? b : a;
+}
+
 /** Full chain: order qty + layout + wastage (R4) -> large sheets to buy. */
 export function largeSheetsForOrder(
   quantityOrdered: number,
