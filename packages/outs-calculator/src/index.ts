@@ -10,5 +10,7 @@ export * from './strip.js';
 export * from './bedPack.js';
 export * from './pricing.js';
 export * from './rateBook.js';
+export * from './rateStore.js';
+export * from './activeRates.js';
 export * from './quote.js';
 export * from './library.js';

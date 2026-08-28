@@ -52,6 +52,7 @@ describe('quoteJob end-to-end: golden case through the assembled engine', () => 
       material: 'Foldcoate 18 sand',
       layout: { upsPerRunning: 3, bedLength: 24.5, bedWidth: 13 },
       newDie: false,
+      rates: DEFAULT_RATE_BOOK, // hermetic: ignore whatever the admin store holds
     });
     expect(q2.staleRateWarnings.length).toBeGreaterThan(0);
     expect(q2.staleRateWarnings[0]).toContain('Foldcoate 18 sand');
@@ -62,6 +63,7 @@ describe('quoteJob end-to-end: golden case through the assembled engine', () => 
       spec: { L: 3.5, W: 2.36, H: 4.14, unit: 'in' },
       quantity: 5000,
       material: 'golden-case paper',
+      rates: DEFAULT_RATE_BOOK,
     });
     expect(qa.mode).toBe('auto-estimate');
     expect(qa.upsPerRunning).toBeGreaterThanOrEqual(1);

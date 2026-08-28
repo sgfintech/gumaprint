@@ -20,6 +20,7 @@ import {
   stampingCost, embossCost, estimateFinishCount, quotePrice, tieredPer1k,
 } from './pricing.js';
 import { DEFAULT_RATE_BOOK, type RateBook, staleRatesUsed } from './rateBook.js';
+import { adminRateBook } from './activeRates.js';
 
 export interface QuoteRequest {
   spec: BoxSpec;
@@ -72,7 +73,11 @@ export interface QuoteResult {
 const pesoLine = (amount: number): number => Math.floor(Number(amount.toFixed(2)));
 
 export function quoteJob(req: QuoteRequest): QuoteResult {
-  const rates = req.rates ?? DEFAULT_RATE_BOOK;
+  // Rate precedence: explicit override > the ADMIN rate book
+  // (data/rates.json, set weekly/monthly in the admin console) > the
+  // code defaults. This is what makes the admin settings "the basis for
+  // the auto quote wizard".
+  const rates = req.rates ?? adminRateBook() ?? DEFAULT_RATE_BOOK;
   const colors = req.colors ?? 4;
   const waste = req.wasteExtraRunning ?? 125;
   const blank = styleABlank(req.spec, req.styleParams ?? STYLE_A_DEFAULTS);
