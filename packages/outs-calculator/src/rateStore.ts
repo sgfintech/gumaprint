@@ -19,15 +19,12 @@ import { dirname } from 'node:path';
 import type { Rate, RateBook } from './rateBook.js';
 import { DEFAULT_RATE_BOOK } from './rateBook.js';
 
-export type Cadence = 'weekly' | 'monthly' | 'on-change';
-
-export interface StoredRate extends Rate {
-  cadence: Cadence;
-  /** ISO date this rate was last confirmed by the admin. */
-  confirmedAt: string;
-  unit?: string;   // "per large sheet", "per pc", "per sq in", "flat"...
-  note?: string;
-}
+// Shape and staleness live in rateShape.ts, which has no filesystem under
+// it and so can be bundled into the Front Desk Worker. Re-exported here so
+// every existing importer of rateStore keeps working unchanged.
+export type { Cadence, StoredRate } from './rateShape.js';
+import type { Cadence, StoredRate } from './rateShape.js';
+import { ratesToBook, REVIEW_DAYS, todayISO, daysBetweenISO } from './rateShape.js';
 
 export interface AuditEntry {
   at: string;        // ISO timestamp
@@ -89,11 +86,10 @@ const UNITS: Record<string, string> = {
   quoteRoundStep: 'round quote up to nearest',
 };
 
-const DAYS: Record<Cadence, number> = { weekly: 7, monthly: 30, 'on-change': 3650 };
+const DAYS = REVIEW_DAYS;
 
-const today = () => new Date().toISOString().slice(0, 10);
-const daysBetween = (a: string, b: string) =>
-  Math.floor((Date.parse(b) - Date.parse(a)) / 86400000);
+const today = todayISO;
+const daysBetween = daysBetweenISO;
 
 /** Seed a store file from the code defaults (first run). */
 export function seedStore(book: RateBook = DEFAULT_RATE_BOOK): RateStoreFile {
@@ -195,12 +191,5 @@ export function removeRate(store: RateStoreFile, key: string, by: string): RateS
 /** Build the engine's RateBook from the admin store. Anything past its
  *  review cadence comes back STALE, so quotes warn automatically. */
 export function toRateBook(store: RateStoreFile, asOfDate = today()): RateBook {
-  const book = { paperPerLarge: {} as Record<string, Rate> } as RateBook;
-  for (const [key, r] of Object.entries(store.rates)) {
-    const overdue = r.cadence !== 'on-change' && daysBetween(r.confirmedAt, asOfDate) > DAYS[r.cadence];
-    const rate: Rate = { value: r.value, asOf: r.confirmedAt, stale: r.stale || overdue, source: r.source };
-    if (key.startsWith('paper:')) book.paperPerLarge[key.slice(6)] = rate;
-    else (book as unknown as Record<string, Rate>)[key] = rate;
-  }
-  return book;
+  return ratesToBook(store.rates, asOfDate);
 }

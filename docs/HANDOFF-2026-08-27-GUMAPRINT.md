@@ -27,6 +27,13 @@
 > die-proof skin on one geometry, zero dependencies. See
 > [`docs/MOCKUP.md`](MOCKUP.md) and http://localhost:4311/mockup.html
 
+> **2026-09-23 — SUPERSEDED IN PART.** A full business-cycle review and
+> the Messenger build happened a month later. Read
+> [`HANDOFF-2026-09-23-MESSENGER.md`](HANDOFF-2026-09-23-MESSENGER.md)
+> first — it carries the current state, the next action, and the traps.
+> Also new: [`BUSINESS-CYCLE-REVIEW.md`](BUSINESS-CYCLE-REVIEW.md) and
+> [`MESSENGER-CONNECT.md`](MESSENGER-CONNECT.md).
+
 **For:** the founder (Sam / JL) and any future session or agent resuming
 this work. Everything below is committed to `D:\All Apps\GumaPrint`
 (local git repo, branch `main`, ~25 commits today; no remote yet).

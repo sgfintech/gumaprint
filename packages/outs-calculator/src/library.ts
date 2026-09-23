@@ -4,9 +4,9 @@
 // comparables, and a big deviation gets flagged before it reaches a
 // client (PP-002's fat-finger protection).
 
-import { readFileSync, existsSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+// No filesystem here on purpose: this module is bundled into the
+// Cloudflare Worker that answers Messenger. `loadLibrary()` lives in
+// libraryFs.ts, which only Node callers import.
 
 export interface LibraryJob {
   source: string;
@@ -29,20 +29,6 @@ export interface Library {
   materials: { name: string; price_per_large?: number; stale?: boolean }[];
   layouts: unknown[];
   process_rates: Record<string, unknown>;
-}
-
-const HERE = dirname(fileURLToPath(import.meta.url));
-const CANDIDATE_PATHS = [
-  join(HERE, '../../../docs/library.json'), // device: packages/outs-calculator/src -> docs/
-  join(HERE, '../../../library.json'),      // container layout
-  join(HERE, '../../docs/library.json'),
-  join(HERE, '../../library.json'),
-];
-
-export function loadLibrary(path?: string): Library {
-  const p = path ?? CANDIDATE_PATHS.find((c) => existsSync(c));
-  if (!p) throw new Error('library.json not found; pass an explicit path');
-  return JSON.parse(readFileSync(p, 'utf8')) as Library;
 }
 
 const num = (v: unknown): number | null => {

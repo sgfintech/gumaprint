@@ -1,0 +1,34 @@
+{
+  // The Front Desk at the edge. This is what Meta calls when someone
+  // messages the Direct2Consumer page.
+  //
+  // It lives on Cloudflare rather than a tunnel to the office PC for one
+  // reason: "we answer in seconds, 24/7, in Taglish" is the whole promise
+  // of PP-001, and a laptop that sleeps cannot keep it.
+  "name": "gumaprint-frontdesk",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-09-23",
+  // nodejs_compat is for @neondatabase/serverless, which wants a few Node
+  // shims. Nothing of ours needs it - the Front Desk path imports no Node
+  // built-ins at all, which is what the split in MESSENGER-CONNECT.md was for.
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  // The address Meta calls. Declared here rather than set in the dashboard
+  // so it travels with the code - same pattern as printair.guma.one.
+  "routes": [{ "pattern": "frontdesk.guma.one", "custom_domain": true }],
+  "vars": {
+    // Not a secret, and deliberately not buried in source: Meta retires
+    // Graph versions on a schedule, and this is the one line to bump.
+    "GRAPH_VERSION": "v23.0",
+    // Events from any other page are ignored. If the wrong page ever gets
+    // connected, the log says so instead of the Front Desk quietly
+    // answering strangers somewhere else.
+    "META_PAGE_ID": "110922527073646"
+  }
+  // Secrets are NOT here. Set them from your own terminal, where they are
+  // typed into a prompt rather than written to a file:
+  //   npx wrangler secret put META_APP_SECRET
+  //   npx wrangler secret put META_VERIFY_TOKEN
+  //   npx wrangler secret put META_PAGE_TOKEN
+  //   npx wrangler secret put DATABASE_URL
+}

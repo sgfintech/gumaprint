@@ -7,7 +7,8 @@
 // Omit --ups/--bedL/--bedW for auto-estimate mode (labeled as such).
 
 import { quoteJob, type QuoteRequest } from './quote.js';
-import { loadLibrary, anomalyCheck } from './library.js';
+import { anomalyCheck } from './library.js';
+import { loadLibrary } from './libraryFs.js';
 
 function arg(name: string): string | undefined {
   const i = process.argv.indexOf(`--${name}`);
@@ -65,7 +66,10 @@ if (q.staleRateWarnings.length) {
 try {
   const lib = loadLibrary();
   const kw = arg('like') ?? 'box';
-  const band = anomalyCheck(lib, kw, req.quantity, q.quotePerPc);
+  // Pass the SIZE. Without it the guard falls back to the keyword band
+  // - P4 to P75 for "perfume box" - which approves anything at all.
+  const sizeStr = `${req.spec.L}x${req.spec.W}x${req.spec.H}`;
+  const band = anomalyCheck(lib, kw, req.quantity, q.quotePerPc, sizeStr);
   if (band.verdict !== 'no-data') {
     console.log('--------------------------------------------------');
     console.log(` Anomaly guard vs ${band.comparables} similar historical jobs ("${kw}"):`);

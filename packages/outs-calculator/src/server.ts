@@ -12,8 +12,10 @@ import { extname, join, resolve } from 'node:path';
 import { loadStore, saveStore, seedStore, setRate, removeRate, toRateBook, reviewDue, type RateStoreFile, type Cadence } from './rateStore.js';
 import { hasNeon, loadStoreDb, setRateDb, removeRateDb, reviewDueDb, ensureSchema } from './neonStore.js';
 import { quoteJob, type QuoteRequest } from './quote.js';
-import { loadLibrary, findSimilar, anomalyCheck } from './library.js';
-import { handleMessage, newSession, policyGaps, loadPolicy, patchPolicy, type FrontDeskSession } from './frontDesk/index.js';
+import { findSimilar, anomalyCheck } from './library.js';
+import { loadLibrary } from './libraryFs.js';
+import { handleMessage, newSession, policyGaps, type FrontDeskSession } from './frontDesk/index.js';
+import { loadPolicy, patchPolicy } from './frontDesk/policyStore.js';
 import { foldModelFromSpec, foldModelFromDieline } from './mockup/foldModel.js';
 import { analyzeDxf, analyzePdf } from './dieline/analyze.js';
 
@@ -110,7 +112,10 @@ const server = createServer(async (req, res) => {
       const session = threads.get(id)!;
       const rates = toRateBook(await store$.load());
       const policy = loadPolicy();
-      const out = handleMessage(session, String(text ?? ''), { rates, policy });
+      // The brain no longer reaches for disk itself, so the Node host
+      // hands it the library. Optional: no library, no history band.
+      let library; try { library = loadLibrary(); } catch { /* optional */ }
+      const out = handleMessage(session, String(text ?? ''), { rates, policy, library });
       return json(res, 200, {
         reply: out.reply,
         parsed: out.parsed,

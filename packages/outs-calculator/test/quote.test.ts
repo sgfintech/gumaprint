@@ -1,7 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import { quoteJob } from '../src/quote.js';
 import { DEFAULT_RATE_BOOK } from '../src/rateBook.js';
-import { loadLibrary, findSimilar, anomalyCheck, jobPricePerPc } from '../src/library.js';
+import { findSimilar, anomalyCheck, jobPricePerPc } from '../src/library.js';
+import { loadLibrary } from '../src/libraryFs.js';
 
 describe('quoteJob end-to-end: golden case through the assembled engine', () => {
   const q = quoteJob({

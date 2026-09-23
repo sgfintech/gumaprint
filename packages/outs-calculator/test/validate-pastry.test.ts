@@ -13,7 +13,8 @@
 import { describe, it, expect } from 'vitest';
 import { quoteJob } from '../src/quote.js';
 import { DEFAULT_RATE_BOOK } from '../src/rateBook.js';
-import { loadLibrary, anomalyCheck, sizeKey } from '../src/library.js';
+import { anomalyCheck, sizeKey } from '../src/library.js';
+import { loadLibrary } from '../src/libraryFs.js';
 
 const price = (qty: number) => quoteJob({
   spec: { L: 10, W: 10, H: 5, unit: 'in' },

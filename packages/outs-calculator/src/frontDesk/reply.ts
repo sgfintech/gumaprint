@@ -13,7 +13,7 @@ import { type FrontDeskSession, missingSlots, isQuotable } from './session.js';
 import type { ParsedInquiry } from './parse.js';
 import { DEFAULT_POLICY, type ShopPolicy, type SendPolicy } from './policy.js';
 import { quoteJob, type QuoteResult } from '../quote.js';
-import { loadLibrary, findSimilar, anomalyCheck, jobPricePerPc, type Library } from '../library.js';
+import { findSimilar, anomalyCheck, jobPricePerPc, type Library } from '../library.js';
 import type { RateBook } from '../rateBook.js';
 
 export interface FrontDeskReply {
@@ -72,7 +72,10 @@ export function compose(
 ): FrontDeskReply {
   const pol = opts.policy ?? DEFAULT_POLICY;
   const tl = isTaglish(p.raw);
-  const lib = opts.library ?? (() => { try { return loadLibrary(); } catch { return null; } })();
+  // The library is passed in, not read from disk - this module runs at
+  // the edge. Without it the history band is simply unavailable and the
+  // reply falls back to engine-only, which is the safe direction.
+  const lib = opts.library ?? null;
   const gaps: string[] = [];
 
   // ---------- questions we must NOT answer from thin air ----------

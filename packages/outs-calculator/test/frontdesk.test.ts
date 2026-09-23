@@ -1,9 +1,12 @@
 import { describe, it, expect } from 'vitest';
 import { handleMessage, newSession, parseInquiry, policyGaps, DEFAULT_POLICY } from '../src/frontDesk/index.js';
+import { loadLibrary } from '../src/libraryFs.js';
 import { DEFAULT_RATE_BOOK } from '../src/rateBook.js';
 
 // Hermetic: never let the founder's live admin store move these numbers.
-const O = { rates: DEFAULT_RATE_BOOK };
+// The brain takes the library as an argument now (it runs at the edge),
+// so the test supplies it rather than leaning on a disk read.
+const O = { rates: DEFAULT_RATE_BOOK, library: loadLibrary() };
 
 describe('parser: the founder\'s real inbox openers', () => {
   it('"Hi hm packaging?" - a greeting AND a price question with nothing else', () => {

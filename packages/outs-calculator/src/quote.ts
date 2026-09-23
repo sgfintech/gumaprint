@@ -20,7 +20,6 @@ import {
   stampingCost, embossCost, estimateFinishCount, quotePrice, tieredPer1k,
 } from './pricing.js';
 import { DEFAULT_RATE_BOOK, type RateBook, staleRatesUsed } from './rateBook.js';
-import { adminRateBook } from './activeRates.js';
 import { chooseRoute, type Route } from './nest/choose.js';
 
 export interface QuoteRequest {
@@ -81,11 +80,13 @@ export interface QuoteResult {
 const pesoLine = (amount: number): number => Math.floor(Number(amount.toFixed(2)));
 
 export function quoteJob(req: QuoteRequest): QuoteResult {
-  // Rate precedence: explicit override > the ADMIN rate book
-  // (data/rates.json, set weekly/monthly in the admin console) > the
-  // code defaults. This is what makes the admin settings "the basis for
-  // the auto quote wizard".
-  const rates = req.rates ?? adminRateBook() ?? DEFAULT_RATE_BOOK;
+  // Rates are INJECTED, never read from disk here. The admin rate book
+  // (data/rates.json or Neon) is still what the console and the CLI
+  // quote with - they load it and pass it in. Keeping the disk out of
+  // this function is what lets the same code price a job inside a
+  // Cloudflare Worker, and it stops a gitignored local file from
+  // quietly changing what the tests prove.
+  const rates = req.rates ?? DEFAULT_RATE_BOOK;
   const colors = req.colors ?? 4;
   const waste = req.wasteExtraRunning ?? 125;
   const blank = styleABlank(req.spec, req.styleParams ?? STYLE_A_DEFAULTS);

@@ -18,4 +18,11 @@ const store = existsSync(path) ? loadStore(path) : seedStore();
 const force = process.argv.includes('force');
 const n = await pushToNeon(store, process.argv.find((a) => a.startsWith('by='))?.slice(3) ?? 'migration', force);
 console.log(`Neon rate book ready. ${n} rate${n === 1 ? '' : 's'} written${force ? ' (forced)' : ''}.`);
+
+// The Front Desk tables come up in the same command. The Worker that
+// answers Messenger creates them on a cold start too, but doing it here
+// means the founder can see the console's inbox before Meta is live.
+const { frontDeskStore } = await import('./frontDeskStore.js');
+await frontDeskStore(process.env.DATABASE_URL as string).ensureSchema();
+console.log('Neon Front Desk ready. Tables: fd_thread, fd_message, fd_draft, shop_policy.');
 console.log('Start the admin with:  npm run admin');

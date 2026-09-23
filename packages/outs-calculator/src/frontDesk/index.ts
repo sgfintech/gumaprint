@@ -8,7 +8,10 @@
 import { newSession, absorb, record, parseInquiry, missingSlots, isQuotable, type FrontDeskSession } from './session.js';
 import { compose, isTaglish, type FrontDeskReply, type ComposeOptions } from './reply.js';
 import { DEFAULT_POLICY, policyGaps, type ShopPolicy, type SendPolicy } from './policy.js';
-import { loadPolicy, savePolicy, patchPolicy, POLICY_PATH } from './policyStore.js';
+// policyStore.ts is NOT re-exported here: it reads and writes a file,
+// and this barrel is what the Cloudflare Worker imports. Node callers
+// (the admin server, the CLIs) import './policyStore.js' directly and
+// pass the policy in. The Worker loads its policy from Neon instead.
 
 export interface HandleResult {
   session: FrontDeskSession;
@@ -33,6 +36,5 @@ export function handleMessage(
 export {
   newSession, absorb, record, parseInquiry, missingSlots, isQuotable,
   compose, isTaglish, DEFAULT_POLICY, policyGaps,
-  loadPolicy, savePolicy, patchPolicy, POLICY_PATH,
 };
 export type { FrontDeskSession, FrontDeskReply, ComposeOptions, ShopPolicy, SendPolicy };
