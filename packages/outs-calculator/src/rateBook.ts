@@ -21,6 +21,17 @@ export interface RateBook {
   diecutFirstPer1k: Rate;
   diecutSucceedingPer1k: Rate;
   diecutMinimum: Rate;
+  /** Founder 2026-09-26: "Diecut has min if below 1000 pcs, the min payment
+   *  is 850 php. Same thing for Stamping / Emboss / Lamination." One minimum
+   *  per process, applied when the computed line falls below it. */
+  lamMinimum: Rate;
+  stampingMinimum: Rate;
+  embossMinimum: Rate;
+  /** Spoilage allowance, in LARGE SHEETS, added on top of what the job needs.
+   *  Founder 2026-09-26 (Q10): 100 large sheets holds for quantities up to
+   *  10,000 pcs; beyond that the allowance increases (figure not on file). */
+  allowanceLargeSheets: Rate;
+  allowanceMaxQty: Rate;
   lamPlasticPerSqIn: Rate;
   gluingPerPc: Rate;
   bladeNewDie: Rate;      // cutting die (blade), one-off per NEW design
@@ -51,7 +62,12 @@ export const DEFAULT_RATE_BOOK: RateBook = {
   offsetSucceedingPer1kPerColor:r(200, '2026-08-27', false, 'golden case'),
   diecutFirstPer1k:             r(500, '2026-08-27', false, 'golden case'),
   diecutSucceedingPer1k:        r(200, '2026-08-27', false, 'golden case'),
-  diecutMinimum:                r(800, '2026-08-27', false, 'founder: minimum diecut charge, applied when tiers fall below it'),
+  diecutMinimum:                r(850, '2026-09-26', false, 'founder: minimum diecut charge (was 800 on 2026-08-27; 850 on the 1,000-pc clamshell test)'),
+  lamMinimum:                   r(850, '2026-09-26', false, 'founder: "same thing for Stamping / Emboss / Lamination" - minimum per process'),
+  stampingMinimum:              r(850, '2026-09-26', false, 'founder: minimum per process'),
+  embossMinimum:                r(850, '2026-09-26', false, 'founder: minimum per process'),
+  allowanceLargeSheets:         r(100, '2026-09-26', false, 'founder: 100 large sheets allowance, quantities up to 10,000 (both Telegram test jobs: 500+100, 2,000+100)'),
+  allowanceMaxQty:              r(10000, '2026-09-26', false, 'founder: above this the allowance increases - amount not yet given'),
   lamPlasticPerSqIn:            r(0.007, '2026-08-27', false, 'golden case'),
   gluingPerPc:                  r(0.5, '2026-08-28', false, 'founder: settle at 0.50 for testing (2023 actual 0.35)'),
   bladeNewDie:                  r(3000, '2026-08-28', false, 'founder: ~3k today for a 15.5x21.5 / 15.5x27 bed; scales with die size; RECONFIRM with blade maker'),

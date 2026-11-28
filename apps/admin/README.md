@@ -15,6 +15,23 @@ bed, beds per 43×31 with the cut pattern, sheets to buy, every cost line
 with its arithmetic, the price per piece, stale-rate warnings, and the
 band of past comparable jobs.
 
+**Live** (`/live.html`) — the Messenger threads, the briefing the brain
+wrote, and the drafts it held. **Approve & send** sends the held reply to
+the client through the Page's Send API and records it in the transcript;
+Discard drops it; Edit keeps it pending so it can still be sent. A refused
+send (including Meta's closed 24-hour window) puts the draft back in the
+queue with the reason, so nothing is lost and nothing is sent twice.
+
+    # .env.local, beside DATABASE_URL - the same Page token the Worker holds
+    # as a Cloudflare secret (npx wrangler secret put META_PAGE_TOKEN)
+    META_PAGE_TOKEN=EAA...
+    GRAPH_VERSION=v23.0
+
+Without `META_PAGE_TOKEN`, Approve refuses with an explanatory error and
+the draft stays pending; the rest of the console works as before. "Client
+asked for a human" items are **tasks**, not messages: mark them done
+after taking over the thread.
+
 ## Storage
 
 - **Default:** `packages/outs-calculator/data/rates.json` (offline, git-ignored).

@@ -9,7 +9,7 @@ Parsed: 17 quotes · Unparsed (image-scan PDFs, need OCR later):
 | Client | Product/file | Size (as written) | Material | Finish | Qty | Price | Total |
 |---|---|---|---|---|---|---|---|
 | Amy Paule | Amy_Paule_Soap Box | 8.5 x 5.5 x 3 cm | Foldcoat Caliper 15 | Glossy Lamination With Gold Stamping; Emboss | 10,000 pcs | 8.00 per pc | 80,000.00 pesos |
-| Brent C. Bartolome | Clamshell Box_BrentBartolome | L: 5” H: .75” W: 3” | Foldcoat Caliper 18 | Matte finish With Gold Stamping & Emboss | 1,000 pcs | 1.00 per pc | 15,000.00 |
+| Brent C. Bartolome | Clamshell Box_BrentBartolome | L: 5” H: .75” W: 3” | Foldcoat Caliper 18 | Matte finish With Gold Stamping & Emboss | 1,000 pcs | 15.00 per pc (+ 1" sticker seal 2,000 × 1.00) | 15,000.00 (+2,000) |
 | Mark Boncodin | Clamshell Box_Mac_Boncodin | L: 6.3” H: 6.2” W: 2.25” | Foldcoat Caliper 18 | Glossy | 2,000 pcs | — | 40,000.00 |
 | Mark Boncodin | Clamshell Box_Mac_Boncodin1 | L: 6.3” H: 6.2” W: 2.25” | Foldcoat Caliper 18 | Glossy | 2,000 pcs | — | 40,000.00 |
 | Mark Boncodin | Clamshell Box_Mac_Boncodin2 | L: 6.3” H: 6.2” W: 2.25” | Foldcoat Caliper 18 | Glossy | 1,000 pcs | — | 35,000.00 |

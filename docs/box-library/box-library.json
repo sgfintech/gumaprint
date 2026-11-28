@@ -1,0 +1,3526 @@
+{
+ "version": 2,
+ "generated": "2026-09-26T05:33:10.106Z",
+ "families": [
+  {
+   "id": "cake-box",
+   "name": "cake box",
+   "aliases": [
+    "cake box",
+    "cakebox",
+    "kahon ng cake",
+    "bakery box"
+   ],
+   "defaultStyle": "lid-and-base",
+   "styleConfirmed": true,
+   "note": "founder 2026-09-25; FC 20 standard; window = premium"
+  },
+  {
+   "id": "pastry-box",
+   "name": "pastry box",
+   "aliases": [
+    "pastry box",
+    "pastry"
+   ],
+   "defaultStyle": "lid-and-base",
+   "styleConfirmed": false,
+   "note": "workbook family; ran 1 set per 43x31 sheet - lid-and-base OR hinged, founder to confirm"
+  },
+  {
+   "id": "cookie-box",
+   "name": "cookie box",
+   "aliases": [
+    "cookie box",
+    "cookies box",
+    "donut box",
+    "doughnut box"
+   ],
+   "defaultStyle": "hinged-tray",
+   "styleConfirmed": false,
+   "note": "orange sample; workbook COOKIE BOX 36x36 parent"
+  },
+  {
+   "id": "choco-box",
+   "name": "choco box",
+   "aliases": [
+    "choco box",
+    "chocolate box",
+    "tsokolate"
+   ],
+   "defaultStyle": "top-tuck-end-bottom-locked",
+   "styleConfirmed": false
+  },
+  {
+   "id": "clamshell-box",
+   "name": "clamshell box",
+   "aliases": [
+    "clamshell",
+    "clam shell"
+   ],
+   "defaultStyle": "clamshell",
+   "styleConfirmed": true,
+   "note": "his own quotation wording"
+  },
+  {
+   "id": "soap-box",
+   "name": "soap box",
+   "aliases": [
+    "soap box",
+    "sabon",
+    "soap"
+   ],
+   "defaultStyle": "top-tuck-end-bottom-locked",
+   "styleConfirmed": true,
+   "note": "founder 2026-08-27: beauty products = top tuck end, bottom locked"
+  },
+  {
+   "id": "perfume-box",
+   "name": "perfume box",
+   "aliases": [
+    "perfume",
+    "pabango",
+    "cologne",
+    "fragrance",
+    "rejuv",
+    "nwhite",
+    "kagayaku"
+   ],
+   "defaultStyle": "top-tuck-end-bottom-locked",
+   "styleConfirmed": true
+  },
+  {
+   "id": "cosmetics-box",
+   "name": "cosmetics box",
+   "aliases": [
+    "cosmetic",
+    "cosmetics",
+    "skin care",
+    "skincare",
+    "serum",
+    "scrub",
+    "lotion",
+    "cream",
+    "iskin",
+    "yippuda",
+    "eye lash",
+    "eyelash",
+    "massager",
+    "deo"
+   ],
+   "defaultStyle": "top-tuck-end-bottom-locked",
+   "styleConfirmed": true
+  },
+  {
+   "id": "medicine-box",
+   "name": "medicine box",
+   "aliases": [
+    "medicine",
+    "gamot",
+    "pharma",
+    "capsule",
+    "supplement",
+    "condom",
+    "defense"
+   ],
+   "defaultStyle": "top-tuck-end-bottom-locked",
+   "styleConfirmed": false
+  },
+  {
+   "id": "diamond-box",
+   "name": "diamond box",
+   "aliases": [
+    "diamond box"
+   ],
+   "defaultStyle": null,
+   "styleConfirmed": false,
+   "note": "workbook DIAMOND BOX 26x17 parent - construction unknown"
+  },
+  {
+   "id": "shoe-box",
+   "name": "shoe box",
+   "aliases": [
+    "shoe box",
+    "shoebox",
+    "sapatos",
+    "shoexpress"
+   ],
+   "defaultStyle": "lid-and-base",
+   "styleConfirmed": false
+  },
+  {
+   "id": "gift-box",
+   "name": "gift box",
+   "aliases": [
+    "gift box",
+    "giveaway",
+    "souvenir",
+    "regalo",
+    "set box"
+   ],
+   "defaultStyle": null,
+   "styleConfirmed": false
+  },
+  {
+   "id": "chipboard-box",
+   "name": "chipboard box",
+   "aliases": [
+    "chipboard",
+    "rigid box",
+    "hard box",
+    "scrapbook"
+   ],
+   "defaultStyle": "rigid-chipboard",
+   "styleConfirmed": false
+  },
+  {
+   "id": "corrugated-box",
+   "name": "corrugated box",
+   "aliases": [
+    "corrugated",
+    "corru",
+    "shelf box",
+    "pdq"
+   ],
+   "defaultStyle": "corrugated",
+   "styleConfirmed": false
+  },
+  {
+   "id": "sleeve",
+   "name": "sleeve",
+   "aliases": [
+    "sleeve",
+    "sleeves",
+    "match box",
+    "matchbox"
+   ],
+   "defaultStyle": "sleeve",
+   "styleConfirmed": false
+  },
+  {
+   "id": "sticker",
+   "name": "sticker",
+   "aliases": [
+    "sticker",
+    "label",
+    "decal",
+    "seal"
+   ],
+   "defaultStyle": "flat",
+   "styleConfirmed": true
+  },
+  {
+   "id": "packaging-box",
+   "name": "packaging box",
+   "aliases": [
+    "packaging",
+    "packing box",
+    "box",
+    "kahon",
+    "carton"
+   ],
+   "defaultStyle": "top-tuck-end-bottom-locked",
+   "styleConfirmed": false,
+   "note": "catch-all"
+  }
+ ],
+ "styles": [
+  {
+   "id": "top-tuck-end-bottom-locked",
+   "name": "top tuck end, bottom locked",
+   "pieces": 1,
+   "builder": "styleABlank",
+   "evidence": "Kensotakara die, measured 2026-08-27; founder: \"THE volume style\""
+  },
+  {
+   "id": "lid-and-base",
+   "name": "lid and base (2-piece)",
+   "pieces": 2,
+   "builder": null,
+   "evidence": "founder 2026-09-25: PH cake boxes are lid-and-base, with or without window"
+  },
+  {
+   "id": "hinged-tray",
+   "name": "one-piece tray with hinged lid",
+   "pieces": 1,
+   "builder": null,
+   "evidence": "orange cookie-box sample, 2026-08-27 (draft style C)"
+  },
+  {
+   "id": "clamshell",
+   "name": "clamshell",
+   "pieces": 1,
+   "builder": null,
+   "evidence": "his quotations use the word: Boncodin, Bartolome, Ganzagan"
+  },
+  {
+   "id": "sleeve",
+   "name": "sleeve",
+   "pieces": 1,
+   "builder": null,
+   "evidence": "workbook \"sleeves 15x15x5 cm\"; Deo packaging 2D"
+  },
+  {
+   "id": "sleeve-and-drawer",
+   "name": "sleeve and drawer",
+   "pieces": 2,
+   "builder": null,
+   "evidence": "Match Box quotation \"FC18 (Sleeve and drawer)\""
+  },
+  {
+   "id": "rigid-chipboard",
+   "name": "rigid chipboard box",
+   "pieces": 2,
+   "builder": null,
+   "evidence": "workbook Chipboard Box blocks"
+  },
+  {
+   "id": "corrugated",
+   "name": "corrugated",
+   "pieces": 1,
+   "builder": null,
+   "evidence": "workbook corrugated shelf box"
+  },
+  {
+   "id": "flat",
+   "name": "flat print (sticker/label/flyer)",
+   "pieces": 1,
+   "builder": null,
+   "evidence": ""
+  }
+ ],
+ "entries": [
+  {
+   "family": "corrugated-box",
+   "familyConfidence": "name",
+   "style": "corrugated",
+   "styleConfirmed": false,
+   "productAsWritten": "STICKERS FOR CORRU BOX PROJECT (PDQ A)",
+   "size": null,
+   "sizeKey": null,
+   "sizeClass": null,
+   "material": null,
+   "finishes": [
+    "plastic lamination",
+    "glued"
+   ],
+   "window": null,
+   "qty": 5000,
+   "pricePerPc": 75,
+   "total": 375000,
+   "client": null,
+   "date": "2022-23",
+   "source": {
+    "kind": "workbook",
+    "ref": "Corrugated Shelf Box.ods::Cake_Pastry_Boxes::r6"
+   },
+   "status": "historical",
+   "evidence": {
+    "parentSheet": "43x31",
+    "paperPricePerSheet": 35,
+    "cutsPerParent": 2,
+    "runnings": 10000,
+    "outs": 1,
+    "wasteRunnings": 5000,
+    "totalCost": 263400,
+    "net": 111600,
+    "markup": 1.42,
+    "notes": "sheet Cake_Pastry_Boxes row 6; CTP 300 1st1k 400 succ 300 blade 5000 lam/running 1.08 gluing 12"
+   },
+   "addedBy": "import-blocks",
+   "id": "corrugated-box-1",
+   "addedAt": "2026-09-25T05:58:17.250Z"
+  },
+  {
+   "family": "pastry-box",
+   "familyConfidence": "name",
+   "style": "lid-and-base",
+   "styleConfirmed": false,
+   "productAsWritten": "PASTRY BOX 10x10x5",
+   "size": {
+    "L": 10,
+    "W": 10,
+    "H": 5,
+    "unit": "in",
+    "asWritten": "10x10x5"
+   },
+   "sizeKey": "10x10x5in",
+   "sizeClass": "L",
+   "material": null,
+   "finishes": [
+    "plastic lamination",
+    "unglued"
+   ],
+   "window": null,
+   "qty": 1000,
+   "pricePerPc": 55,
+   "total": 55000,
+   "client": null,
+   "date": "2022-23",
+   "source": {
+    "kind": "workbook",
+    "ref": "Corrugated Shelf Box.ods::Cake_Pastry_Boxes::r14"
+   },
+   "status": "historical",
+   "evidence": {
+    "parentSheet": "43x31 (full, or stock bought at running size)",
+    "paperPricePerSheet": 15.38,
+    "cutsPerParent": 1,
+    "runnings": 1100,
+    "outs": 1,
+    "wasteRunnings": 100,
+    "totalCost": 28591,
+    "net": 26409,
+    "markup": 1.92,
+    "notes": "sheet Cake_Pastry_Boxes row 14; CTP 400 1st1k 400 succ 1400 blade 3500 lam/running 1.93 gluing 0"
+   },
+   "addedBy": "import-blocks",
+   "id": "pastry-box-2",
+   "addedAt": "2026-09-25T05:58:17.251Z"
+  },
+  {
+   "family": "pastry-box",
+   "familyConfidence": "name",
+   "style": "lid-and-base",
+   "styleConfirmed": false,
+   "productAsWritten": "PASTRY BOX 10x10x5",
+   "size": {
+    "L": 10,
+    "W": 10,
+    "H": 5,
+    "unit": "in",
+    "asWritten": "10x10x5"
+   },
+   "sizeKey": "10x10x5in",
+   "sizeClass": "L",
+   "material": null,
+   "finishes": [
+    "plastic lamination",
+    "unglued"
+   ],
+   "window": null,
+   "qty": 2000,
+   "pricePerPc": 45,
+   "total": 90000,
+   "client": null,
+   "date": "2022-23",
+   "source": {
+    "kind": "workbook",
+    "ref": "Corrugated Shelf Box.ods::Cake_Pastry_Boxes::r18"
+   },
+   "status": "historical",
+   "evidence": {
+    "parentSheet": "43x31 (full, or stock bought at running size)",
+    "paperPricePerSheet": 15.38,
+    "cutsPerParent": 1,
+    "runnings": 2100,
+    "outs": 1,
+    "wasteRunnings": 100,
+    "totalCost": 46501,
+    "net": 43499,
+    "markup": 1.94,
+    "notes": "sheet Cake_Pastry_Boxes row 18; CTP 400 1st1k 400 succ 1400 blade 3500 lam/running 1.93 gluing 0"
+   },
+   "addedBy": "import-blocks",
+   "id": "pastry-box-3",
+   "addedAt": "2026-09-25T05:58:17.251Z"
+  },
+  {
+   "family": "pastry-box",
+   "familyConfidence": "name",
+   "style": "lid-and-base",
+   "styleConfirmed": false,
+   "productAsWritten": "PASTRY BOX 10x10x5",
+   "size": {
+    "L": 10,
+    "W": 10,
+    "H": 5,
+    "unit": "in",
+    "asWritten": "10x10x5"
+   },
+   "sizeKey": "10x10x5in",
+   "sizeClass": "L",
+   "material": null,
+   "finishes": [
+    "plastic lamination",
+    "unglued"
+   ],
+   "window": null,
+   "qty": 5000,
+   "pricePerPc": 30,
+   "total": 150000,
+   "client": null,
+   "date": "2022-23",
+   "source": {
+    "kind": "workbook",
+    "ref": "Corrugated Shelf Box.ods::Cake_Pastry_Boxes::r23"
+   },
+   "status": "historical",
+   "evidence": {
+    "parentSheet": "43x31 (full, or stock bought at running size)",
+    "paperPricePerSheet": 15.38,
+    "cutsPerParent": 1,
+    "runnings": 5100,
+    "outs": 1,
+    "wasteRunnings": 100,
+    "totalCost": 99631,
+    "net": 50369,
+    "markup": 1.51,
+    "notes": "sheet Cake_Pastry_Boxes row 23; CTP 300 1st1k 400 succ 1400 blade 2500 lam/running 1.93 gluing 0"
+   },
+   "addedBy": "import-blocks",
+   "id": "pastry-box-4",
+   "addedAt": "2026-09-25T05:58:17.251Z"
+  },
+  {
+   "family": "pastry-box",
+   "familyConfidence": "name",
+   "style": "lid-and-base",
+   "styleConfirmed": false,
+   "productAsWritten": "PASTRY BOX 10x10x5",
+   "size": {
+    "L": 10,
+    "W": 10,
+    "H": 5,
+    "unit": "in",
+    "asWritten": "10x10x5"
+   },
+   "sizeKey": "10x10x5in",
+   "sizeClass": "L",
+   "material": null,
+   "finishes": [
+    "plastic lamination",
+    "unglued"
+   ],
+   "window": null,
+   "qty": 10000,
+   "pricePerPc": 28,
+   "total": 280000,
+   "client": null,
+   "date": "2022-23",
+   "source": {
+    "kind": "workbook",
+    "ref": "Corrugated Shelf Box.ods::Cake_Pastry_Boxes::r28"
+   },
+   "status": "historical",
+   "evidence": {
+    "parentSheet": "43x31 (full, or stock bought at running size)",
+    "paperPricePerSheet": 15.38,
+    "cutsPerParent": 1,
+    "runnings": 10100,
+    "outs": 1,
+    "wasteRunnings": 100,
+    "totalCost": 193181,
+    "net": 86819,
+    "markup": 1.45,
+    "notes": "sheet Cake_Pastry_Boxes row 28; CTP 300 1st1k 400 succ 1400 blade 2500 lam/running 1.93 gluing 0"
+   },
+   "addedBy": "import-blocks",
+   "id": "pastry-box-5",
+   "addedAt": "2026-09-25T05:58:17.251Z"
+  },
+  {
+   "family": "soap-box",
+   "familyConfidence": "name",
+   "style": "top-tuck-end-bottom-locked",
+   "styleConfirmed": true,
+   "productAsWritten": "Soap box 12x6x6",
+   "size": {
+    "L": 12,
+    "W": 6,
+    "H": 6,
+    "unit": "in",
+    "asWritten": "12x6x6"
+   },
+   "sizeKey": "12x6x6in",
+   "sizeClass": "L",
+   "material": null,
+   "finishes": [
+    "plastic lamination",
+    "glued"
+   ],
+   "window": null,
+   "qty": 2000,
+   "pricePerPc": 20,
+   "total": 40000,
+   "client": null,
+   "date": "2022-23",
+   "source": {
+    "kind": "workbook",
+    "ref": "Corrugated Shelf Box.ods::Cake_Pastry_Boxes::r93"
+   },
+   "status": "historical",
+   "evidence": {
+    "parentSheet": "43x31",
+    "paperPricePerSheet": 13.25,
+    "cutsPerParent": 2,
+    "runnings": 1100,
+    "outs": 2,
+    "wasteRunnings": 100,
+    "totalCost": 18137.5,
+    "net": 21862.5,
+    "markup": 2.21,
+    "notes": "sheet Cake_Pastry_Boxes row 93; CTP 280 1st1k 400 succ 800 blade 3500 lam/running 2.6 gluing 0.35"
+   },
+   "addedBy": "import-blocks",
+   "id": "soap-box-6",
+   "addedAt": "2026-09-25T05:58:17.251Z"
+  },
+  {
+   "family": "soap-box",
+   "familyConfidence": "name",
+   "style": "top-tuck-end-bottom-locked",
+   "styleConfirmed": true,
+   "productAsWritten": "Soap box 12x6x6",
+   "size": {
+    "L": 12,
+    "W": 6,
+    "H": 6,
+    "unit": "in",
+    "asWritten": "12x6x6"
+   },
+   "sizeKey": "12x6x6in",
+   "sizeClass": "L",
+   "material": null,
+   "finishes": [
+    "plastic lamination",
+    "glued"
+   ],
+   "window": null,
+   "qty": 2000,
+   "pricePerPc": 18,
+   "total": 36000,
+   "client": null,
+   "date": "2022-23",
+   "source": {
+    "kind": "workbook",
+    "ref": "Corrugated Shelf Box.ods::Cake_Pastry_Boxes::r101"
+   },
+   "status": "historical",
+   "evidence": {
+    "parentSheet": "43x31",
+    "paperPricePerSheet": 14.88,
+    "cutsPerParent": 2,
+    "runnings": 1100,
+    "outs": 2,
+    "wasteRunnings": 100,
+    "totalCost": 15914,
+    "net": 20086,
+    "markup": 2.26,
+    "notes": "sheet Cake_Pastry_Boxes row 101; CTP 280 1st1k 400 succ 800 blade ? lam/running 2.6 gluing 0.75"
+   },
+   "addedBy": "import-blocks",
+   "id": "soap-box-7",
+   "addedAt": "2026-09-25T05:58:17.251Z"
+  },
+  {
+   "family": "shoe-box",
+   "familyConfidence": "name",
+   "style": "lid-and-base",
+   "styleConfirmed": false,
+   "productAsWritten": "ShoExpress Box 7.9X7.47X2",
+   "size": {
+    "L": 7.9,
+    "W": 7.47,
+    "H": 2,
+    "unit": "in",
+    "asWritten": "7.9X7.47X2"
+   },
+   "sizeKey": "7.9x7.47x2in",
+   "sizeClass": "M",
+   "material": null,
+   "finishes": [
+    "plastic lamination",
+    "glued"
+   ],
+   "window": null,
+   "qty": 1000,
+   "pricePerPc": 27,
+   "total": 27000,
+   "client": null,
+   "date": "2022-23",
+   "source": {
+    "kind": "workbook",
+    "ref": "Corrugated Shelf Box.ods::Cake_Pastry_Boxes::r109"
+   },
+   "status": "historical",
+   "evidence": {
+    "parentSheet": "43x31",
+    "paperPricePerSheet": 20.3,
+    "cutsPerParent": 3,
+    "runnings": 1125,
+    "outs": 1,
+    "wasteRunnings": 125,
+    "totalCost": 37781.25,
+    "net": -10781.25,
+    "markup": 0.71,
+    "notes": "sheet Cake_Pastry_Boxes row 109; CTP 280 1st1k 400 succ 800 blade 3000 lam/running 2.36 gluing 0.35"
+   },
+   "addedBy": "import-blocks",
+   "id": "shoe-box-8",
+   "addedAt": "2026-09-25T05:58:17.251Z"
+  },
+  {
+   "family": "cake-box",
+   "familyConfidence": "name",
+   "style": "lid-and-base",
+   "styleConfirmed": true,
+   "productAsWritten": "Cake Box 11x9x3",
+   "size": {
+    "L": 11,
+    "W": 9,
+    "H": 3,
+    "unit": "in",
+    "asWritten": "11x9x3"
+   },
+   "sizeKey": "11x9x3in",
+   "sizeClass": "L",
+   "material": null,
+   "finishes": [
+    "plastic lamination",
+    "glued"
+   ],
+   "window": null,
+   "qty": 2000,
+   "pricePerPc": 40,
+   "total": 80000,
+   "client": null,
+   "date": "2022-23",
+   "source": {
+    "kind": "workbook",
+    "ref": "Corrugated Shelf Box.ods::Cake_Pastry_Boxes::r117"
+   },
+   "status": "historical",
+   "evidence": {
+    "parentSheet": "43x31 (full, or stock bought at running size)",
+    "paperPricePerSheet": 12,
+    "cutsPerParent": 1,
+    "runnings": 2100,
+    "outs": 1,
+    "wasteRunnings": 100,
+    "totalCost": 46498,
+    "net": 33502,
+    "markup": 1.72,
+    "notes": "sheet Cake_Pastry_Boxes row 117; CTP 280 1st1k 400 succ 800 blade 4000 lam/running 4.83 gluing 0.35"
+   },
+   "addedBy": "import-blocks",
+   "id": "cake-box-9",
+   "addedAt": "2026-09-25T05:58:17.251Z"
+  },
+  {
+   "family": "cake-box",
+   "familyConfidence": "name",
+   "style": "lid-and-base",
+   "styleConfirmed": true,
+   "productAsWritten": "Cake Box 11x9x3",
+   "size": {
+    "L": 11,
+    "W": 9,
+    "H": 3,
+    "unit": "in",
+    "asWritten": "11x9x3"
+   },
+   "sizeKey": "11x9x3in",
+   "sizeClass": "L",
+   "material": null,
+   "finishes": [
+    "plastic lamination",
+    "glued"
+   ],
+   "window": null,
+   "qty": 5000,
+   "pricePerPc": 35,
+   "total": 175000,
+   "client": null,
+   "date": "2022-23",
+   "source": {
+    "kind": "workbook",
+    "ref": "Corrugated Shelf Box.ods::Cake_Pastry_Boxes::r122"
+   },
+   "status": "historical",
+   "evidence": {
+    "parentSheet": "43x31 (full, or stock bought at running size)",
+    "paperPricePerSheet": 12,
+    "cutsPerParent": 1,
+    "runnings": 5100,
+    "outs": 1,
+    "wasteRunnings": 100,
+    "totalCost": 102838,
+    "net": 72162,
+    "markup": 1.7,
+    "notes": "sheet Cake_Pastry_Boxes row 122; CTP 280 1st1k 400 succ 800 blade 4000 lam/running 4.83 gluing 0.35"
+   },
+   "addedBy": "import-blocks",
+   "id": "cake-box-10",
+   "addedAt": "2026-09-25T05:58:17.251Z"
+  },
+  {
+   "family": "cake-box",
+   "familyConfidence": "name",
+   "style": "lid-and-base",
+   "styleConfirmed": true,
+   "productAsWritten": "Cake Box 12x12x3.5",
+   "size": {
+    "L": 12,
+    "W": 12,
+    "H": 3.5,
+    "unit": "in",
+    "asWritten": "12x12x3.5"
+   },
+   "sizeKey": "12x12x3.5in",
+   "sizeClass": "L",
+   "material": null,
+   "finishes": [
+    "plastic lamination",
+    "unglued"
+   ],
+   "window": null,
+   "qty": 1000,
+   "pricePerPc": 40,
+   "total": 40000,
+   "client": null,
+   "date": "2022-23",
+   "source": {
+    "kind": "workbook",
+    "ref": "Corrugated Shelf Box.ods::Cake_Pastry_Boxes::r137"
+   },
+   "status": "historical",
+   "evidence": {
+    "parentSheet": "43x31 (full, or stock bought at running size)",
+    "paperPricePerSheet": 11.8,
+    "cutsPerParent": 1,
+    "runnings": 1100,
+    "outs": 1,
+    "wasteRunnings": 100,
+    "totalCost": 24733,
+    "net": 15267,
+    "markup": 1.62,
+    "notes": "sheet Cake_Pastry_Boxes row 137; CTP 280 1st1k 400 succ 1200 blade 3000 lam/running 5.03 gluing 0"
+   },
+   "addedBy": "import-blocks",
+   "id": "cake-box-11",
+   "addedAt": "2026-09-25T05:58:17.251Z"
+  },
+  {
+   "family": "cake-box",
+   "familyConfidence": "name",
+   "style": "lid-and-base",
+   "styleConfirmed": true,
+   "productAsWritten": "Cake Box 12x12x3.5",
+   "size": {
+    "L": 12,
+    "W": 12,
+    "H": 3.5,
+    "unit": "in",
+    "asWritten": "12x12x3.5"
+   },
+   "sizeKey": "12x12x3.5in",
+   "sizeClass": "L",
+   "material": null,
+   "finishes": [
+    "plastic lamination",
+    "unglued"
+   ],
+   "window": null,
+   "qty": 5000,
+   "pricePerPc": 35,
+   "total": 175000,
+   "client": null,
+   "date": "2022-23",
+   "source": {
+    "kind": "workbook",
+    "ref": "Corrugated Shelf Box.ods::Cake_Pastry_Boxes::r141"
+   },
+   "status": "historical",
+   "evidence": {
+    "parentSheet": "43x31 (full, or stock bought at running size)",
+    "paperPricePerSheet": 11.8,
+    "cutsPerParent": 1,
+    "runnings": 5100,
+    "outs": 1,
+    "wasteRunnings": 100,
+    "totalCost": 98653,
+    "net": 76347,
+    "markup": 1.77,
+    "notes": "sheet Cake_Pastry_Boxes row 141; CTP 280 1st1k 400 succ 1200 blade 3000 lam/running 5.03 gluing 0"
+   },
+   "addedBy": "import-blocks",
+   "id": "cake-box-12",
+   "addedAt": "2026-09-25T05:58:17.251Z"
+  },
+  {
+   "family": "packaging-box",
+   "familyConfidence": "catch-all",
+   "style": "top-tuck-end-bottom-locked",
+   "styleConfirmed": false,
+   "productAsWritten": "Mae Belle Box 12x12x3.5",
+   "size": {
+    "L": 12,
+    "W": 12,
+    "H": 3.5,
+    "unit": "in",
+    "asWritten": "12x12x3.5"
+   },
+   "sizeKey": "12x12x3.5in",
+   "sizeClass": "L",
+   "material": null,
+   "finishes": [
+    "plastic lamination",
+    "glued"
+   ],
+   "window": null,
+   "qty": 4000,
+   "pricePerPc": 12,
+   "total": 48000,
+   "client": null,
+   "date": "2022-23",
+   "source": {
+    "kind": "workbook",
+    "ref": "Corrugated Shelf Box.ods::Cake_Pastry_Boxes::r152"
+   },
+   "status": "historical",
+   "evidence": {
+    "parentSheet": "43x31",
+    "paperPricePerSheet": 13.7,
+    "cutsPerParent": 2,
+    "runnings": 2200,
+    "outs": 2,
+    "wasteRunnings": 200,
+    "totalCost": 27368,
+    "net": 20632,
+    "markup": 1.75,
+    "notes": "sheet Cake_Pastry_Boxes row 152; CTP 280 1st1k 400 succ 800 blade 3000 lam/running 0.94 gluing 0.4"
+   },
+   "addedBy": "import-blocks",
+   "id": "packaging-box-13",
+   "addedAt": "2026-09-25T05:58:17.252Z"
+  },
+  {
+   "family": "packaging-box",
+   "familyConfidence": "catch-all",
+   "style": "top-tuck-end-bottom-locked",
+   "styleConfirmed": false,
+   "productAsWritten": "Mae Belle Box 7x6x2 in",
+   "size": {
+    "L": 7,
+    "W": 6,
+    "H": 2,
+    "unit": "in",
+    "asWritten": "7x6x2 in"
+   },
+   "sizeKey": "7x6x2in",
+   "sizeClass": "M",
+   "material": null,
+   "finishes": [
+    "plastic lamination",
+    "glued"
+   ],
+   "window": null,
+   "qty": 2000,
+   "pricePerPc": 21,
+   "total": 42000,
+   "client": null,
+   "date": "2022-23",
+   "source": {
+    "kind": "workbook",
+    "ref": "Corrugated Shelf Box.ods::Cake_Pastry_Boxes::r160"
+   },
+   "status": "historical",
+   "evidence": {
+    "parentSheet": "43x31",
+    "paperPricePerSheet": 13.7,
+    "cutsPerParent": 4,
+    "runnings": 2200,
+    "outs": 1,
+    "wasteRunnings": 200,
+    "totalCost": 21637,
+    "net": 20363,
+    "markup": 1.94,
+    "notes": "sheet Cake_Pastry_Boxes row 160; CTP 280 1st1k 400 succ 800 blade 3000 lam/running 2.16 gluing 0.4"
+   },
+   "addedBy": "import-blocks",
+   "id": "packaging-box-14",
+   "addedAt": "2026-09-25T05:58:17.252Z"
+  },
+  {
+   "family": "packaging-box",
+   "familyConfidence": "catch-all",
+   "style": "top-tuck-end-bottom-locked",
+   "styleConfirmed": false,
+   "productAsWritten": "Niel Padilla 7.5x4.67x1.5",
+   "size": {
+    "L": 7.5,
+    "W": 4.67,
+    "H": 1.5,
+    "unit": "in",
+    "asWritten": "7.5x4.67x1.5"
+   },
+   "sizeKey": "7.5x4.67x1.5in",
+   "sizeClass": "M",
+   "material": null,
+   "finishes": [
+    "plastic lamination",
+    "unglued"
+   ],
+   "window": null,
+   "qty": 2000,
+   "pricePerPc": 22,
+   "total": 44000,
+   "client": null,
+   "date": "2022-23",
+   "source": {
+    "kind": "workbook",
+    "ref": "Corrugated Shelf Box.ods::Cake_Pastry_Boxes::r168"
+   },
+   "status": "historical",
+   "evidence": {
+    "parentSheet": "43x31",
+    "paperPricePerSheet": 20.4,
+    "cutsPerParent": 3,
+    "runnings": 1125,
+    "outs": 2,
+    "wasteRunnings": 125,
+    "totalCost": 22080,
+    "net": 21920,
+    "markup": 1.99,
+    "notes": "sheet Cake_Pastry_Boxes row 168; CTP 280 1st1k 400 succ 800 blade 3000 lam/running 2.72 gluing 0"
+   },
+   "addedBy": "import-blocks",
+   "id": "packaging-box-15",
+   "addedAt": "2026-09-25T05:58:17.252Z"
+  },
+  {
+   "family": "packaging-box",
+   "familyConfidence": "catch-all",
+   "style": "top-tuck-end-bottom-locked",
+   "styleConfirmed": false,
+   "productAsWritten": "Niel Padilla 7.5x4.67x1.5",
+   "size": {
+    "L": 7.5,
+    "W": 4.67,
+    "H": 1.5,
+    "unit": "in",
+    "asWritten": "7.5x4.67x1.5"
+   },
+   "sizeKey": "7.5x4.67x1.5in",
+   "sizeClass": "M",
+   "material": null,
+   "finishes": [
+    "plastic lamination",
+    "unglued"
+   ],
+   "window": null,
+   "qty": 5000,
+   "pricePerPc": 15,
+   "total": 75000,
+   "client": null,
+   "date": "2022-23",
+   "source": {
+    "kind": "workbook",
+    "ref": "Corrugated Shelf Box.ods::Cake_Pastry_Boxes::r173"
+   },
+   "status": "historical",
+   "evidence": {
+    "parentSheet": "43x31",
+    "paperPricePerSheet": 10.9,
+    "cutsPerParent": 2,
+    "runnings": 1800,
+    "outs": 2,
+    "wasteRunnings": -700,
+    "totalCost": 28808,
+    "net": 46192,
+    "markup": 2.6,
+    "notes": "sheet Cake_Pastry_Boxes row 173; CTP 280 1st1k 400 succ 800 blade 3500 lam/running 2.46 gluing 0"
+   },
+   "addedBy": "import-blocks",
+   "id": "packaging-box-16",
+   "addedAt": "2026-09-25T05:58:17.252Z"
+  },
+  {
+   "family": "cosmetics-box",
+   "familyConfidence": "name",
+   "style": "top-tuck-end-bottom-locked",
+   "styleConfirmed": true,
+   "productAsWritten": "Yippuda 5.5x5x1.3",
+   "size": {
+    "L": 5.5,
+    "W": 5,
+    "H": 1.3,
+    "unit": "in",
+    "asWritten": "5.5x5x1.3"
+   },
+   "sizeKey": "5.5x5x1.3in",
+   "sizeClass": "S",
+   "material": null,
+   "finishes": [
+    "plastic lamination",
+    "glued"
+   ],
+   "window": null,
+   "qty": 1000,
+   "pricePerPc": 15,
+   "total": 15000,
+   "client": null,
+   "date": "2022-23",
+   "source": {
+    "kind": "workbook",
+    "ref": "Corrugated Shelf Box.ods::Cake_Pastry_Boxes::r190"
+   },
+   "status": "historical",
+   "evidence": {
+    "parentSheet": "43x31",
+    "paperPricePerSheet": 17,
+    "cutsPerParent": 3,
+    "runnings": 525,
+    "outs": 3,
+    "wasteRunnings": 191.66666666666669,
+    "totalCost": 7996.5,
+    "net": 7003.5,
+    "markup": 1.88,
+    "notes": "sheet Cake_Pastry_Boxes row 190; CTP 280 1st1k 400 succ 800 blade 1800 lam/running 2.46 gluing 0.4"
+   },
+   "addedBy": "import-blocks",
+   "id": "cosmetics-box-17",
+   "addedAt": "2026-09-25T05:58:17.252Z"
+  },
+  {
+   "family": "perfume-box",
+   "familyConfidence": "name",
+   "style": "top-tuck-end-bottom-locked",
+   "styleConfirmed": true,
+   "productAsWritten": "Perfume_Boxes",
+   "size": null,
+   "sizeKey": null,
+   "sizeClass": null,
+   "material": null,
+   "finishes": [
+    "plastic lamination",
+    "glued"
+   ],
+   "window": null,
+   "qty": 100000,
+   "pricePerPc": 4,
+   "total": 400000,
+   "client": null,
+   "date": "2022-23",
+   "source": {
+    "kind": "workbook",
+    "ref": "Corrugated Shelf Box.ods::Perfume_Boxes::r5"
+   },
+   "status": "historical",
+   "evidence": {
+    "parentSheet": "43x31",
+    "paperPricePerSheet": 20,
+    "cutsPerParent": 4,
+    "runnings": 25600,
+    "outs": 4,
+    "wasteRunnings": 600,
+    "totalCost": 221138,
+    "net": 178862,
+    "markup": 1.81,
+    "notes": "sheet Perfume_Boxes row 5; CTP 280 1st1k 400 succ 800 blade 2500 lam/running 0.83 gluing 0.4"
+   },
+   "addedBy": "import-blocks",
+   "id": "perfume-box-18",
+   "addedAt": "2026-09-25T05:58:17.252Z"
+  },
+  {
+   "family": "perfume-box",
+   "familyConfidence": "name",
+   "style": "top-tuck-end-bottom-locked",
+   "styleConfirmed": true,
+   "productAsWritten": "Perfume_Boxes",
+   "size": null,
+   "sizeKey": null,
+   "sizeClass": null,
+   "material": null,
+   "finishes": [
+    "3D lamination",
+    "plastic lamination",
+    "glued"
+   ],
+   "window": null,
+   "qty": 1000,
+   "pricePerPc": 25,
+   "total": 25000,
+   "client": null,
+   "date": "2022-23",
+   "source": {
+    "kind": "workbook",
+    "ref": "Corrugated Shelf Box.ods::Perfume_Boxes::r15"
+   },
+   "status": "historical",
+   "evidence": {
+    "parentSheet": "43x31",
+    "paperPricePerSheet": 15.25,
+    "cutsPerParent": 2,
+    "runnings": 550,
+    "outs": 2,
+    "wasteRunnings": 50,
+    "totalCost": 15190.75,
+    "net": 9809.25,
+    "markup": 1.65,
+    "notes": "sheet Perfume_Boxes row 15; CTP 300 1st1k 400 succ 800 blade 2500 lam/running 1.54 gluing 0.4"
+   },
+   "addedBy": "import-blocks",
+   "id": "perfume-box-19",
+   "addedAt": "2026-09-25T05:58:17.252Z"
+  },
+  {
+   "family": "perfume-box",
+   "familyConfidence": "name",
+   "style": "top-tuck-end-bottom-locked",
+   "styleConfirmed": true,
+   "productAsWritten": "Perfume_Boxes",
+   "size": null,
+   "sizeKey": null,
+   "sizeClass": null,
+   "material": null,
+   "finishes": [
+    "3D lamination",
+    "plastic lamination",
+    "glued"
+   ],
+   "window": null,
+   "qty": 1000,
+   "pricePerPc": 22,
+   "total": 22000,
+   "client": null,
+   "date": "2022-23",
+   "source": {
+    "kind": "workbook",
+    "ref": "Corrugated Shelf Box.ods::Perfume_Boxes::r24"
+   },
+   "status": "historical",
+   "evidence": {
+    "parentSheet": "43x31",
+    "paperPricePerSheet": 14.5,
+    "cutsPerParent": 2,
+    "runnings": 550,
+    "outs": 2,
+    "wasteRunnings": 50,
+    "totalCost": 14984.5,
+    "net": 7015.5,
+    "markup": 1.47,
+    "notes": "sheet Perfume_Boxes row 24; CTP 300 1st1k 400 succ 800 blade 2500 lam/running 1.54 gluing 0.4"
+   },
+   "addedBy": "import-blocks",
+   "id": "perfume-box-20",
+   "addedAt": "2026-09-25T05:58:17.252Z"
+  },
+  {
+   "family": "perfume-box",
+   "familyConfidence": "name",
+   "style": "top-tuck-end-bottom-locked",
+   "styleConfirmed": true,
+   "productAsWritten": "Perfume_Boxes",
+   "size": null,
+   "sizeKey": null,
+   "sizeClass": null,
+   "material": null,
+   "finishes": [
+    "3D lamination",
+    "plastic lamination",
+    "glued"
+   ],
+   "window": null,
+   "qty": 1000,
+   "pricePerPc": 22,
+   "total": 22000,
+   "client": null,
+   "date": "2022-23",
+   "source": {
+    "kind": "workbook",
+    "ref": "Corrugated Shelf Box.ods::Perfume_Boxes::r34"
+   },
+   "status": "historical",
+   "evidence": {
+    "parentSheet": "43x31",
+    "paperPricePerSheet": 14.5,
+    "cutsPerParent": 2,
+    "runnings": 550,
+    "outs": 2,
+    "wasteRunnings": 50,
+    "totalCost": 14984.5,
+    "net": 7015.5,
+    "markup": 1.47,
+    "notes": "sheet Perfume_Boxes row 34; CTP 300 1st1k 400 succ 800 blade 2500 lam/running 1.54 gluing 0.4"
+   },
+   "addedBy": "import-blocks",
+   "id": "perfume-box-21",
+   "addedAt": "2026-09-25T05:58:17.252Z"
+  },
+  {
+   "family": "perfume-box",
+   "familyConfidence": "name",
+   "style": "top-tuck-end-bottom-locked",
+   "styleConfirmed": true,
+   "productAsWritten": "Perfume_Boxes",
+   "size": null,
+   "sizeKey": null,
+   "sizeClass": null,
+   "material": null,
+   "finishes": [
+    "plastic lamination",
+    "glued"
+   ],
+   "window": null,
+   "qty": 1000,
+   "pricePerPc": 16,
+   "total": 16000,
+   "client": null,
+   "date": "2022-23",
+   "source": {
+    "kind": "workbook",
+    "ref": "Corrugated Shelf Box.ods::Perfume_Boxes::r44"
+   },
+   "status": "historical",
+   "evidence": {
+    "parentSheet": "43x31",
+    "paperPricePerSheet": 17,
+    "cutsPerParent": 4,
+    "runnings": 300,
+    "outs": 4,
+    "wasteRunnings": 50,
+    "totalCost": 8525,
+    "net": 7475,
+    "markup": 1.88,
+    "notes": "sheet Perfume_Boxes row 44; CTP 300 1st1k 400 succ 800 blade 2500 lam/running 2 gluing 0.4"
+   },
+   "addedBy": "import-blocks",
+   "id": "perfume-box-22",
+   "addedAt": "2026-09-25T05:58:17.252Z"
+  },
+  {
+   "family": "perfume-box",
+   "familyConfidence": "name",
+   "style": "top-tuck-end-bottom-locked",
+   "styleConfirmed": true,
+   "productAsWritten": "Perfume_Boxes",
+   "size": null,
+   "sizeKey": null,
+   "sizeClass": null,
+   "material": null,
+   "finishes": [
+    "plastic lamination",
+    "glued"
+   ],
+   "window": null,
+   "qty": 5000,
+   "pricePerPc": 7,
+   "total": 35000,
+   "client": null,
+   "date": "2022-23",
+   "source": {
+    "kind": "workbook",
+    "ref": "Corrugated Shelf Box.ods::Perfume_Boxes::r50"
+   },
+   "status": "historical",
+   "evidence": {
+    "parentSheet": "43x31",
+    "paperPricePerSheet": 17,
+    "cutsPerParent": 4,
+    "runnings": 1400,
+    "outs": 4,
+    "wasteRunnings": 150,
+    "totalCost": 17800,
+    "net": 17200,
+    "markup": 1.97,
+    "notes": "sheet Perfume_Boxes row 50; CTP 300 1st1k 400 succ 800 blade 2500 lam/running 2 gluing 0.4"
+   },
+   "addedBy": "import-blocks",
+   "id": "perfume-box-23",
+   "addedAt": "2026-09-25T05:58:17.252Z"
+  },
+  {
+   "family": "perfume-box",
+   "familyConfidence": "name",
+   "style": "top-tuck-end-bottom-locked",
+   "styleConfirmed": true,
+   "productAsWritten": "Perfume_Boxes",
+   "size": null,
+   "sizeKey": null,
+   "sizeClass": null,
+   "material": null,
+   "finishes": [
+    "plastic lamination",
+    "glued"
+   ],
+   "window": null,
+   "qty": 2000,
+   "pricePerPc": 12,
+   "total": 24000,
+   "client": null,
+   "date": "2022-23",
+   "source": {
+    "kind": "workbook",
+    "ref": "Corrugated Shelf Box.ods::Perfume_Boxes::r56"
+   },
+   "status": "historical",
+   "evidence": {
+    "parentSheet": "43x31",
+    "paperPricePerSheet": 17,
+    "cutsPerParent": 4,
+    "runnings": 560,
+    "outs": 4,
+    "wasteRunnings": 60,
+    "totalCost": 11350,
+    "net": 12650,
+    "markup": 2.11,
+    "notes": "sheet Perfume_Boxes row 56; CTP 300 1st1k 400 succ 800 blade 2500 lam/running 2 gluing 0.4"
+   },
+   "addedBy": "import-blocks",
+   "id": "perfume-box-24",
+   "addedAt": "2026-09-25T05:58:17.252Z"
+  },
+  {
+   "family": "packaging-box",
+   "familyConfidence": "catch-all",
+   "style": "top-tuck-end-bottom-locked",
+   "styleConfirmed": false,
+   "productAsWritten": "18x8x8 cm",
+   "size": {
+    "L": 18,
+    "W": 8,
+    "H": 8,
+    "unit": "cm",
+    "asWritten": "18x8x8 cm"
+   },
+   "sizeKey": "18x8x8cm",
+   "sizeClass": "M",
+   "material": null,
+   "finishes": [
+    "plastic lamination",
+    "glued"
+   ],
+   "window": null,
+   "qty": 2000,
+   "pricePerPc": 16,
+   "total": 32000,
+   "client": null,
+   "date": "2022-23",
+   "source": {
+    "kind": "workbook",
+    "ref": "Corrugated Shelf Box.ods::Perfume_Boxes::r66"
+   },
+   "status": "historical",
+   "evidence": {
+    "parentSheet": "43x31",
+    "paperPricePerSheet": 20.3,
+    "cutsPerParent": 3,
+    "runnings": 1125,
+    "outs": 2,
+    "wasteRunnings": 125,
+    "totalCost": 17622.5,
+    "net": 14377.5,
+    "markup": 1.82,
+    "notes": "sheet Perfume_Boxes row 66; CTP 300 1st1k 400 succ 800 blade 2500 lam/running 2.72 gluing 0.35"
+   },
+   "addedBy": "import-blocks",
+   "id": "packaging-box-25",
+   "addedAt": "2026-09-25T05:58:17.252Z"
+  },
+  {
+   "family": "perfume-box",
+   "familyConfidence": "name",
+   "style": "top-tuck-end-bottom-locked",
+   "styleConfirmed": true,
+   "productAsWritten": "Perfume_Boxes",
+   "size": null,
+   "sizeKey": null,
+   "sizeClass": null,
+   "material": null,
+   "finishes": [
+    "plastic lamination",
+    "glued"
+   ],
+   "window": null,
+   "qty": 5000,
+   "pricePerPc": 18,
+   "total": 90000,
+   "client": null,
+   "date": "2022-23",
+   "source": {
+    "kind": "workbook",
+    "ref": "Corrugated Shelf Box.ods::Perfume_Boxes::r76"
+   },
+   "status": "historical",
+   "evidence": {
+    "parentSheet": "43x31",
+    "paperPricePerSheet": 15,
+    "cutsPerParent": 4,
+    "runnings": 2700,
+    "outs": 2,
+    "wasteRunnings": 200,
+    "totalCost": 27657,
+    "net": 62343,
+    "markup": 3.25,
+    "notes": "sheet Perfume_Boxes row 76; CTP 300 1st1k 400 succ 400 blade 3500 lam/running 2.16 gluing 0.35"
+   },
+   "addedBy": "import-blocks",
+   "id": "perfume-box-26",
+   "addedAt": "2026-09-25T05:58:17.252Z"
+  },
+  {
+   "family": "perfume-box",
+   "familyConfidence": "name",
+   "style": "top-tuck-end-bottom-locked",
+   "styleConfirmed": true,
+   "productAsWritten": "rejuv_others",
+   "size": null,
+   "sizeKey": null,
+   "sizeClass": null,
+   "material": null,
+   "finishes": [
+    "plastic lamination",
+    "unglued"
+   ],
+   "window": null,
+   "qty": 2000,
+   "pricePerPc": 15,
+   "total": 30000,
+   "client": null,
+   "date": "2022-23",
+   "source": {
+    "kind": "workbook",
+    "ref": "Corrugated Shelf Box.ods::rejuv_others::r5"
+   },
+   "status": "historical",
+   "evidence": {
+    "parentSheet": "43x31",
+    "paperPricePerSheet": 14.6,
+    "cutsPerParent": 2,
+    "runnings": 1100,
+    "outs": 2,
+    "wasteRunnings": 100,
+    "totalCost": 16790,
+    "net": 13210,
+    "markup": 1.79,
+    "notes": "sheet rejuv_others row 5; CTP 300 1st1k 400 succ 800 blade 2500 lam/running 1.1 gluing 0"
+   },
+   "addedBy": "import-blocks",
+   "id": "perfume-box-27",
+   "addedAt": "2026-09-25T05:58:17.252Z"
+  },
+  {
+   "family": "perfume-box",
+   "familyConfidence": "name",
+   "style": "top-tuck-end-bottom-locked",
+   "styleConfirmed": true,
+   "productAsWritten": "rejuv_others",
+   "size": null,
+   "sizeKey": null,
+   "sizeClass": null,
+   "material": null,
+   "finishes": [
+    "plastic lamination",
+    "glued"
+   ],
+   "window": null,
+   "qty": 10000,
+   "pricePerPc": 4.5,
+   "total": 45000,
+   "client": null,
+   "date": "2022-23",
+   "source": {
+    "kind": "workbook",
+    "ref": "Corrugated Shelf Box.ods::rejuv_others::r15"
+   },
+   "status": "historical",
+   "evidence": {
+    "parentSheet": "43x31",
+    "paperPricePerSheet": 16,
+    "cutsPerParent": 4,
+    "runnings": 1200,
+    "outs": 10,
+    "wasteRunnings": 200,
+    "totalCost": 23142,
+    "net": 21858,
+    "markup": 1.94,
+    "notes": "sheet rejuv_others row 15; CTP 300 1st1k 400 succ 800 blade 2500 lam/running 5.66 gluing 0.4"
+   },
+   "addedBy": "import-blocks",
+   "id": "perfume-box-28",
+   "addedAt": "2026-09-25T05:58:17.252Z"
+  },
+  {
+   "family": "perfume-box",
+   "familyConfidence": "name",
+   "style": "top-tuck-end-bottom-locked",
+   "styleConfirmed": true,
+   "productAsWritten": "rejuv_others",
+   "size": null,
+   "sizeKey": null,
+   "sizeClass": null,
+   "material": null,
+   "finishes": [
+    "plastic lamination",
+    "glued"
+   ],
+   "window": null,
+   "qty": 1000,
+   "pricePerPc": 9,
+   "total": 9000,
+   "client": null,
+   "date": "2022-23",
+   "source": {
+    "kind": "workbook",
+    "ref": "Corrugated Shelf Box.ods::rejuv_others::r24"
+   },
+   "status": "historical",
+   "evidence": {
+    "parentSheet": "43x31",
+    "paperPricePerSheet": 20.7,
+    "cutsPerParent": 4,
+    "runnings": 400,
+    "outs": 6,
+    "wasteRunnings": 233.33333333333334,
+    "totalCost": 9222,
+    "net": -222,
+    "markup": 0.98,
+    "notes": "sheet rejuv_others row 24; CTP 280 1st1k 400 succ 800 blade 2500 lam/running 0.83 gluing 0.35"
+   },
+   "addedBy": "import-blocks",
+   "id": "perfume-box-29",
+   "addedAt": "2026-09-25T05:58:17.252Z"
+  },
+  {
+   "family": "perfume-box",
+   "familyConfidence": "name",
+   "style": "top-tuck-end-bottom-locked",
+   "styleConfirmed": true,
+   "productAsWritten": "rejuv_others",
+   "size": null,
+   "sizeKey": null,
+   "sizeClass": null,
+   "material": null,
+   "finishes": [
+    "plastic lamination",
+    "glued"
+   ],
+   "window": null,
+   "qty": 2000,
+   "pricePerPc": 25,
+   "total": 50000,
+   "client": null,
+   "date": "2022-23",
+   "source": {
+    "kind": "workbook",
+    "ref": "Corrugated Shelf Box.ods::rejuv_others::r36"
+   },
+   "status": "historical",
+   "evidence": {
+    "parentSheet": "43x31 (full, or stock bought at running size)",
+    "paperPricePerSheet": 11.99,
+    "cutsPerParent": 1,
+    "runnings": 1100,
+    "outs": 2,
+    "wasteRunnings": 100,
+    "totalCost": 24369,
+    "net": 25631,
+    "markup": 2.05,
+    "notes": "sheet rejuv_others row 36; CTP 300 1st1k 400 succ 800 blade 2500 lam/running 2.5 gluing 0.4"
+   },
+   "addedBy": "import-blocks",
+   "id": "perfume-box-30",
+   "addedAt": "2026-09-25T05:58:17.252Z"
+  },
+  {
+   "family": "perfume-box",
+   "familyConfidence": "name",
+   "style": "top-tuck-end-bottom-locked",
+   "styleConfirmed": true,
+   "productAsWritten": "rejuv_others",
+   "size": null,
+   "sizeKey": null,
+   "sizeClass": null,
+   "material": null,
+   "finishes": [
+    "plastic lamination",
+    "glued"
+   ],
+   "window": null,
+   "qty": 3000,
+   "pricePerPc": 9,
+   "total": 27000,
+   "client": null,
+   "date": "2022-23",
+   "source": {
+    "kind": "workbook",
+    "ref": "Corrugated Shelf Box.ods::rejuv_others::r46"
+   },
+   "status": "historical",
+   "evidence": {
+    "parentSheet": "43x31",
+    "paperPricePerSheet": 12.85,
+    "cutsPerParent": 2,
+    "runnings": 800,
+    "outs": 4,
+    "wasteRunnings": 50,
+    "totalCost": 14310,
+    "net": 12690,
+    "markup": 1.89,
+    "notes": "sheet rejuv_others row 46; CTP 300 1st1k 400 succ 800 blade 2000 lam/running 1.05 gluing 0.4"
+   },
+   "addedBy": "import-blocks",
+   "id": "perfume-box-31",
+   "addedAt": "2026-09-25T05:58:17.252Z"
+  },
+  {
+   "family": "perfume-box",
+   "familyConfidence": "name",
+   "style": "top-tuck-end-bottom-locked",
+   "styleConfirmed": true,
+   "productAsWritten": "rejuv_others",
+   "size": null,
+   "sizeKey": null,
+   "sizeClass": null,
+   "material": null,
+   "finishes": [
+    "plastic lamination",
+    "glued"
+   ],
+   "window": null,
+   "qty": 3000,
+   "pricePerPc": 12,
+   "total": 36000,
+   "client": null,
+   "date": "2022-23",
+   "source": {
+    "kind": "workbook",
+    "ref": "Corrugated Shelf Box.ods::rejuv_others::r53"
+   },
+   "status": "historical",
+   "evidence": {
+    "parentSheet": "43x31",
+    "paperPricePerSheet": 10.5,
+    "cutsPerParent": 2,
+    "runnings": 1600,
+    "outs": 2,
+    "wasteRunnings": 100,
+    "totalCost": 18090,
+    "net": 17910,
+    "markup": 1.99,
+    "notes": "sheet rejuv_others row 53; CTP 300 1st1k 400 succ 800 blade 2000 lam/running 0.85 gluing 0.4"
+   },
+   "addedBy": "import-blocks",
+   "id": "perfume-box-32",
+   "addedAt": "2026-09-25T05:58:17.252Z"
+  },
+  {
+   "family": "perfume-box",
+   "familyConfidence": "name",
+   "style": "top-tuck-end-bottom-locked",
+   "styleConfirmed": true,
+   "productAsWritten": "Nwhite box",
+   "size": null,
+   "sizeKey": null,
+   "sizeClass": null,
+   "material": null,
+   "finishes": [
+    "gold stamping",
+    "emboss",
+    "plastic lamination",
+    "glued"
+   ],
+   "window": null,
+   "qty": 3000,
+   "pricePerPc": 11,
+   "total": 33000,
+   "client": null,
+   "date": "2022-23",
+   "source": {
+    "kind": "workbook",
+    "ref": "Corrugated Shelf Box.ods::rejuv_others::r63"
+   },
+   "status": "historical",
+   "evidence": {
+    "parentSheet": "43x31",
+    "paperPricePerSheet": 24.2,
+    "cutsPerParent": 4,
+    "runnings": 540,
+    "outs": 6,
+    "wasteRunnings": 40,
+    "totalCost": 15549.4,
+    "net": 17450.6,
+    "markup": 2.12,
+    "notes": "sheet rejuv_others row 63; CTP 300 1st1k 400 succ ? blade 2500 lam/running 2.16 gluing 0.4"
+   },
+   "addedBy": "import-blocks",
+   "id": "perfume-box-33",
+   "addedAt": "2026-09-25T05:58:17.252Z"
+  },
+  {
+   "family": "perfume-box",
+   "familyConfidence": "name",
+   "style": "top-tuck-end-bottom-locked",
+   "styleConfirmed": true,
+   "productAsWritten": "Kagayaku box",
+   "size": null,
+   "sizeKey": null,
+   "sizeClass": null,
+   "material": null,
+   "finishes": [
+    "plastic lamination",
+    "glued"
+   ],
+   "window": null,
+   "qty": 5000,
+   "pricePerPc": 12,
+   "total": 60000,
+   "client": null,
+   "date": "2022-23",
+   "source": {
+    "kind": "workbook",
+    "ref": "Corrugated Shelf Box.ods::rejuv_others::r73"
+   },
+   "status": "historical",
+   "evidence": {
+    "parentSheet": "43x31",
+    "paperPricePerSheet": 13.7,
+    "cutsPerParent": 2,
+    "runnings": 1800,
+    "outs": 3,
+    "wasteRunnings": 133.33333333333326,
+    "totalCost": 26564,
+    "net": 33436,
+    "markup": 2.26,
+    "notes": "sheet rejuv_others row 73; CTP 300 1st1k 400 succ 800 blade 3500 lam/running 0.81 gluing 0.4"
+   },
+   "addedBy": "import-blocks",
+   "id": "perfume-box-34",
+   "addedAt": "2026-09-25T05:58:17.252Z"
+  },
+  {
+   "family": "perfume-box",
+   "familyConfidence": "name",
+   "style": "top-tuck-end-bottom-locked",
+   "styleConfirmed": true,
+   "productAsWritten": "Perfume box",
+   "size": null,
+   "sizeKey": null,
+   "sizeClass": null,
+   "material": null,
+   "finishes": [
+    "plastic lamination",
+    "glued"
+   ],
+   "window": null,
+   "qty": 2000,
+   "pricePerPc": 12,
+   "total": 24000,
+   "client": null,
+   "date": "2022-23",
+   "source": {
+    "kind": "workbook",
+    "ref": "Corrugated Shelf Box.ods::rejuv_others::r83"
+   },
+   "status": "historical",
+   "evidence": {
+    "parentSheet": "43x31",
+    "paperPricePerSheet": 24.5,
+    "cutsPerParent": 4,
+    "runnings": 400,
+    "outs": 6,
+    "wasteRunnings": 66.66666666666669,
+    "totalCost": 11912,
+    "net": 12088,
+    "markup": 2.01,
+    "notes": "sheet rejuv_others row 83; CTP 300 1st1k 400 succ ? blade 3500 lam/running 0.73 gluing 0.4"
+   },
+   "addedBy": "import-blocks",
+   "id": "perfume-box-35",
+   "addedAt": "2026-09-25T05:58:17.252Z"
+  },
+  {
+   "family": "choco-box",
+   "familyConfidence": "name",
+   "style": "top-tuck-end-bottom-locked",
+   "styleConfirmed": false,
+   "productAsWritten": "Choco Box",
+   "size": null,
+   "sizeKey": null,
+   "sizeClass": null,
+   "material": null,
+   "finishes": [
+    "plastic lamination",
+    "glued"
+   ],
+   "window": null,
+   "qty": 1000,
+   "pricePerPc": 22,
+   "total": 22000,
+   "client": null,
+   "date": "2022-23",
+   "source": {
+    "kind": "workbook",
+    "ref": "Corrugated Shelf Box.ods::rejuv_others::r93"
+   },
+   "status": "historical",
+   "evidence": {
+    "parentSheet": "43x31",
+    "paperPricePerSheet": 24,
+    "cutsPerParent": 4,
+    "runnings": 600,
+    "outs": 2,
+    "wasteRunnings": 100,
+    "totalCost": 11590,
+    "net": 10410,
+    "markup": 1.9,
+    "notes": "sheet rejuv_others row 93; CTP 300 1st1k 400 succ 800 blade 2500 lam/running 1.6 gluing 0.4"
+   },
+   "addedBy": "import-blocks",
+   "id": "choco-box-36",
+   "addedAt": "2026-09-25T05:58:17.252Z"
+  },
+  {
+   "family": "choco-box",
+   "familyConfidence": "name",
+   "style": "top-tuck-end-bottom-locked",
+   "styleConfirmed": false,
+   "productAsWritten": "Choco Box",
+   "size": null,
+   "sizeKey": null,
+   "sizeClass": null,
+   "material": null,
+   "finishes": [
+    "plastic lamination",
+    "glued"
+   ],
+   "window": null,
+   "qty": 2000,
+   "pricePerPc": 18,
+   "total": 36000,
+   "client": null,
+   "date": "2022-23",
+   "source": {
+    "kind": "workbook",
+    "ref": "Corrugated Shelf Box.ods::rejuv_others::r98"
+   },
+   "status": "historical",
+   "evidence": {
+    "parentSheet": "43x31",
+    "paperPricePerSheet": 24,
+    "cutsPerParent": 4,
+    "runnings": 1100,
+    "outs": 2,
+    "wasteRunnings": 100,
+    "totalCost": 17550,
+    "net": 18450,
+    "markup": 2.05,
+    "notes": "sheet rejuv_others row 98; CTP 300 1st1k 400 succ 800 blade 2500 lam/running 1.6 gluing 0.4"
+   },
+   "addedBy": "import-blocks",
+   "id": "choco-box-37",
+   "addedAt": "2026-09-25T05:58:17.252Z"
+  },
+  {
+   "family": "choco-box",
+   "familyConfidence": "name",
+   "style": "top-tuck-end-bottom-locked",
+   "styleConfirmed": false,
+   "productAsWritten": "Choco Box",
+   "size": null,
+   "sizeKey": null,
+   "sizeClass": null,
+   "material": null,
+   "finishes": [
+    "plastic lamination",
+    "glued"
+   ],
+   "window": null,
+   "qty": 5000,
+   "pricePerPc": 14,
+   "total": 70000,
+   "client": null,
+   "date": "2022-23",
+   "source": {
+    "kind": "workbook",
+    "ref": "Corrugated Shelf Box.ods::rejuv_others::r103"
+   },
+   "status": "historical",
+   "evidence": {
+    "parentSheet": "43x31",
+    "paperPricePerSheet": 24,
+    "cutsPerParent": 4,
+    "runnings": 2800,
+    "outs": 2,
+    "wasteRunnings": 300,
+    "totalCost": 34550,
+    "net": 35450,
+    "markup": 2.03,
+    "notes": "sheet rejuv_others row 103; CTP 300 1st1k 400 succ 800 blade 2500 lam/running 1.6 gluing 0.4"
+   },
+   "addedBy": "import-blocks",
+   "id": "choco-box-38",
+   "addedAt": "2026-09-25T05:58:17.252Z"
+  },
+  {
+   "family": "choco-box",
+   "familyConfidence": "name",
+   "style": "top-tuck-end-bottom-locked",
+   "styleConfirmed": false,
+   "productAsWritten": "Choco Box Aegean Soap Box (6.2x6.2x3 cm)",
+   "size": {
+    "L": 6.2,
+    "W": 6.2,
+    "H": 3,
+    "unit": "cm",
+    "asWritten": "Aegean Soap Box (6.2x6.2x3 cm)"
+   },
+   "sizeKey": "6.2x6.2x3cm",
+   "sizeClass": "XS",
+   "material": null,
+   "finishes": [
+    "gold stamping",
+    "emboss",
+    "plastic lamination",
+    "glued"
+   ],
+   "window": null,
+   "qty": 10000,
+   "pricePerPc": 8,
+   "total": 80000,
+   "client": null,
+   "date": "2022-23",
+   "source": {
+    "kind": "workbook",
+    "ref": "Corrugated Shelf Box.ods::rejuv_others::r112"
+   },
+   "status": "historical",
+   "evidence": {
+    "parentSheet": "43x31",
+    "paperPricePerSheet": 24.2,
+    "cutsPerParent": 4,
+    "runnings": 1720,
+    "outs": 6,
+    "wasteRunnings": 53.33333333333326,
+    "totalCost": 31377.2,
+    "net": 48622.8,
+    "markup": 2.55,
+    "notes": "sheet rejuv_others row 112; CTP 300 1st1k 400 succ 800 blade 2500 lam/running 2.16 gluing 0.4"
+   },
+   "addedBy": "import-blocks",
+   "id": "choco-box-39",
+   "addedAt": "2026-09-25T05:58:17.252Z"
+  },
+  {
+   "family": "soap-box",
+   "familyConfidence": "name",
+   "style": "top-tuck-end-bottom-locked",
+   "styleConfirmed": true,
+   "productAsWritten": "Beau Mich Aegean Soap Box (6.2x6.2x3 cm)",
+   "size": {
+    "L": 6.2,
+    "W": 6.2,
+    "H": 3,
+    "unit": "cm",
+    "asWritten": "Aegean Soap Box (6.2x6.2x3 cm)"
+   },
+   "sizeKey": "6.2x6.2x3cm",
+   "sizeClass": "XS",
+   "material": null,
+   "finishes": [
+    "plastic lamination",
+    "glued"
+   ],
+   "window": null,
+   "qty": 5000,
+   "pricePerPc": 7,
+   "total": 35000,
+   "client": null,
+   "date": "2022-23",
+   "source": {
+    "kind": "workbook",
+    "ref": "Corrugated Shelf Box.ods::rejuv_others::r123"
+   },
+   "status": "historical",
+   "evidence": {
+    "parentSheet": "43x31",
+    "paperPricePerSheet": 15.7,
+    "cutsPerParent": 2,
+    "runnings": 1400,
+    "outs": 4,
+    "wasteRunnings": 150,
+    "totalCost": 20946,
+    "net": 14054,
+    "markup": 1.67,
+    "notes": "sheet rejuv_others row 123; CTP 300 1st1k 400 succ 800 blade 2500 lam/running 0.94 gluing 0.4"
+   },
+   "addedBy": "import-blocks",
+   "id": "soap-box-40",
+   "addedAt": "2026-09-25T05:58:17.252Z"
+  },
+  {
+   "family": "soap-box",
+   "familyConfidence": "name",
+   "style": "top-tuck-end-bottom-locked",
+   "styleConfirmed": true,
+   "productAsWritten": "Beau Mich Aegean Soap Box (6.2x6.2x3 cm)",
+   "size": {
+    "L": 6.2,
+    "W": 6.2,
+    "H": 3,
+    "unit": "cm",
+    "asWritten": "Aegean Soap Box (6.2x6.2x3 cm)"
+   },
+   "sizeKey": "6.2x6.2x3cm",
+   "sizeClass": "XS",
+   "material": null,
+   "finishes": [
+    "gold stamping",
+    "plastic lamination",
+    "glued"
+   ],
+   "window": null,
+   "qty": 5000,
+   "pricePerPc": 9,
+   "total": 45000,
+   "client": null,
+   "date": "2022-23",
+   "source": {
+    "kind": "workbook",
+    "ref": "Corrugated Shelf Box.ods::rejuv_others::r128"
+   },
+   "status": "historical",
+   "evidence": {
+    "parentSheet": "43x31",
+    "paperPricePerSheet": 12.03,
+    "cutsPerParent": 2,
+    "runnings": 1850,
+    "outs": 3,
+    "wasteRunnings": 183.33333333333326,
+    "totalCost": 25299.75,
+    "net": 19700.25,
+    "markup": 1.78,
+    "notes": "sheet rejuv_others row 128; CTP 300 1st1k 400 succ 800 blade 2500 lam/running 0.72 gluing 0.4"
+   },
+   "addedBy": "import-blocks",
+   "id": "soap-box-41",
+   "addedAt": "2026-09-25T05:58:17.253Z"
+  },
+  {
+   "family": "soap-box",
+   "familyConfidence": "name",
+   "style": "top-tuck-end-bottom-locked",
+   "styleConfirmed": true,
+   "productAsWritten": "Beau Mich Aegean Soap Box (6.2x6.2x3 cm)",
+   "size": {
+    "L": 6.2,
+    "W": 6.2,
+    "H": 3,
+    "unit": "cm",
+    "asWritten": "Aegean Soap Box (6.2x6.2x3 cm)"
+   },
+   "sizeKey": "6.2x6.2x3cm",
+   "sizeClass": "XS",
+   "material": null,
+   "finishes": [
+    "gold stamping",
+    "plastic lamination",
+    "glued"
+   ],
+   "window": null,
+   "qty": 10000,
+   "pricePerPc": 8,
+   "total": 80000,
+   "client": null,
+   "date": "2022-23",
+   "source": {
+    "kind": "workbook",
+    "ref": "Corrugated Shelf Box.ods::rejuv_others::r133"
+   },
+   "status": "historical",
+   "evidence": {
+    "parentSheet": "43x31",
+    "paperPricePerSheet": 12.03,
+    "cutsPerParent": 2,
+    "runnings": 3600,
+    "outs": 3,
+    "wasteRunnings": 266.6666666666665,
+    "totalCost": 42886,
+    "net": 37114,
+    "markup": 1.87,
+    "notes": "sheet rejuv_others row 133; CTP 300 1st1k 400 succ 800 blade 2500 lam/running 0.72 gluing 0.4"
+   },
+   "addedBy": "import-blocks",
+   "id": "soap-box-42",
+   "addedAt": "2026-09-25T05:58:17.253Z"
+  },
+  {
+   "family": "pastry-box",
+   "familyConfidence": "name",
+   "style": "lid-and-base",
+   "styleConfirmed": false,
+   "productAsWritten": "PASTRY BOX 7x7x2",
+   "size": {
+    "L": 7,
+    "W": 7,
+    "H": 2,
+    "unit": "in",
+    "asWritten": "7x7x2"
+   },
+   "sizeKey": "7x7x2in",
+   "sizeClass": "M",
+   "material": null,
+   "finishes": [
+    "emboss",
+    "plastic lamination",
+    "unglued"
+   ],
+   "window": null,
+   "qty": 1000,
+   "pricePerPc": 33,
+   "total": 33000,
+   "client": null,
+   "date": "2022-23",
+   "source": {
+    "kind": "workbook",
+    "ref": "Corrugated Shelf Box.ods::rejuv_others::r143"
+   },
+   "status": "historical",
+   "evidence": {
+    "parentSheet": "43x31 (full, or stock bought at running size)",
+    "paperPricePerSheet": 9.67,
+    "cutsPerParent": 1,
+    "runnings": 600,
+    "outs": 2,
+    "wasteRunnings": 100,
+    "totalCost": 16794,
+    "net": 16206,
+    "markup": 1.96,
+    "notes": "sheet rejuv_others row 143; CTP 300 1st1k 400 succ 800 blade 2500 lam/running 3.16 gluing 0"
+   },
+   "addedBy": "import-blocks",
+   "id": "pastry-box-43",
+   "addedAt": "2026-09-25T05:58:17.253Z"
+  },
+  {
+   "family": "pastry-box",
+   "familyConfidence": "name",
+   "style": "lid-and-base",
+   "styleConfirmed": false,
+   "productAsWritten": "PASTRY BOX 6x9x2",
+   "size": {
+    "L": 6,
+    "W": 9,
+    "H": 2,
+    "unit": "in",
+    "asWritten": "6x9x2 #REF!"
+   },
+   "sizeKey": "6x9x2in",
+   "sizeClass": "M",
+   "material": null,
+   "finishes": [
+    "plastic lamination",
+    "unglued"
+   ],
+   "window": null,
+   "qty": 2000,
+   "pricePerPc": 22,
+   "total": 44000,
+   "client": null,
+   "date": "2022-23",
+   "source": {
+    "kind": "workbook",
+    "ref": "Corrugated Shelf Box.ods::rejuv_others::r171"
+   },
+   "status": "historical",
+   "evidence": {
+    "parentSheet": "43x31 (full, or stock bought at running size)",
+    "paperPricePerSheet": 12.84,
+    "cutsPerParent": 1,
+    "runnings": 1100,
+    "outs": 2,
+    "wasteRunnings": 100,
+    "totalCost": 23736,
+    "net": 20264,
+    "markup": 1.85,
+    "notes": "sheet rejuv_others row 171; CTP 300 1st1k 400 succ 800 blade 3000 lam/running 1.42 gluing 0"
+   },
+   "addedBy": "import-blocks",
+   "id": "pastry-box-44",
+   "addedAt": "2026-09-25T05:58:17.253Z"
+  },
+  {
+   "family": "pastry-box",
+   "familyConfidence": "name",
+   "style": "lid-and-base",
+   "styleConfirmed": false,
+   "productAsWritten": "PASTRY BOX 6x9x2",
+   "size": {
+    "L": 6,
+    "W": 9,
+    "H": 2,
+    "unit": "in",
+    "asWritten": "6x9x2 #REF!"
+   },
+   "sizeKey": "6x9x2in",
+   "sizeClass": "M",
+   "material": null,
+   "finishes": [
+    "plastic lamination",
+    "glued"
+   ],
+   "window": null,
+   "qty": 5000,
+   "pricePerPc": 8,
+   "total": 40000,
+   "client": null,
+   "date": "2022-23",
+   "source": {
+    "kind": "workbook",
+    "ref": "Corrugated Shelf Box.ods::rejuv_others::r176"
+   },
+   "status": "historical",
+   "evidence": {
+    "parentSheet": "43x31",
+    "paperPricePerSheet": 23.5,
+    "cutsPerParent": 4,
+    "runnings": 1800,
+    "outs": 3,
+    "wasteRunnings": 133.33333333333326,
+    "totalCost": 20749,
+    "net": 19251,
+    "markup": 1.93,
+    "notes": "sheet rejuv_others row 176; CTP 300 1st1k 400 succ 800 blade 2500 lam/running 0.73 gluing 0.4"
+   },
+   "addedBy": "import-blocks",
+   "id": "pastry-box-45",
+   "addedAt": "2026-09-25T05:58:17.253Z"
+  },
+  {
+   "family": "pastry-box",
+   "familyConfidence": "name",
+   "style": "lid-and-base",
+   "styleConfirmed": false,
+   "productAsWritten": "PASTRY BOX 6x9x2",
+   "size": {
+    "L": 6,
+    "W": 9,
+    "H": 2,
+    "unit": "in",
+    "asWritten": "6x9x2 #REF!"
+   },
+   "sizeKey": "6x9x2in",
+   "sizeClass": "M",
+   "material": null,
+   "finishes": [
+    "plastic lamination",
+    "glued"
+   ],
+   "window": null,
+   "qty": 2000,
+   "pricePerPc": 35,
+   "total": 70000,
+   "client": null,
+   "date": "2022-23",
+   "source": {
+    "kind": "workbook",
+    "ref": "Corrugated Shelf Box.ods::rejuv_others::r184"
+   },
+   "status": "historical",
+   "evidence": {
+    "parentSheet": "43x31 (full, or stock bought at running size)",
+    "paperPricePerSheet": 20.51,
+    "cutsPerParent": 1,
+    "runnings": 1100,
+    "outs": 2,
+    "wasteRunnings": 100,
+    "totalCost": 32638,
+    "net": 37362,
+    "markup": 2.14,
+    "notes": "sheet rejuv_others row 184; CTP 300 1st1k 400 succ 800 blade 2500 lam/running 2.27 gluing 0.4"
+   },
+   "addedBy": "import-blocks",
+   "id": "pastry-box-46",
+   "addedAt": "2026-09-25T05:58:17.253Z"
+  },
+  {
+   "family": "choco-box",
+   "familyConfidence": "name",
+   "style": "top-tuck-end-bottom-locked",
+   "styleConfirmed": false,
+   "productAsWritten": "Choco Box Shieldon 6x9x2",
+   "size": {
+    "L": 6,
+    "W": 9,
+    "H": 2,
+    "unit": "in",
+    "asWritten": "6x9x2 #REF!"
+   },
+   "sizeKey": "6x9x2in",
+   "sizeClass": "M",
+   "material": null,
+   "finishes": [
+    "emboss",
+    "plastic lamination",
+    "unglued"
+   ],
+   "window": null,
+   "qty": 1000,
+   "pricePerPc": 23,
+   "total": 23000,
+   "client": null,
+   "date": "2022-23",
+   "source": {
+    "kind": "workbook",
+    "ref": "Corrugated Shelf Box.ods::rejuv_others::r194"
+   },
+   "status": "historical",
+   "evidence": {
+    "parentSheet": "43x31",
+    "paperPricePerSheet": 24.2,
+    "cutsPerParent": 4,
+    "runnings": 580,
+    "outs": 2,
+    "wasteRunnings": 80,
+    "totalCost": 13169.4,
+    "net": 9830.6,
+    "markup": 1.75,
+    "notes": "sheet rejuv_others row 194; CTP 300 1st1k 400 succ 800 blade 2500 lam/running 3.38 gluing 0"
+   },
+   "addedBy": "import-blocks",
+   "id": "choco-box-47",
+   "addedAt": "2026-09-25T05:58:17.253Z"
+  },
+  {
+   "family": "packaging-box",
+   "familyConfidence": "catch-all",
+   "style": "top-tuck-end-bottom-locked",
+   "styleConfirmed": false,
+   "productAsWritten": "Small Quantity Boxes |",
+   "size": null,
+   "sizeKey": null,
+   "sizeClass": null,
+   "material": null,
+   "finishes": [
+    "plastic lamination",
+    "glued"
+   ],
+   "window": null,
+   "qty": 500,
+   "pricePerPc": 20,
+   "total": 10000,
+   "client": null,
+   "date": "2022-23",
+   "source": {
+    "kind": "workbook",
+    "ref": "Corrugated Shelf Box.ods::small_quantities::r4"
+   },
+   "status": "historical",
+   "evidence": {
+    "parentSheet": "15x21.5",
+    "paperPricePerSheet": 20.3,
+    "cutsPerParent": 4,
+    "runnings": 220,
+    "outs": 3,
+    "wasteRunnings": 53.33333333333334,
+    "totalCost": 4197.1,
+    "net": 5802.9,
+    "markup": 2.38,
+    "notes": "sheet small_quantities row 4; CTP 250 1st1k 300 succ 800 blade 2000 lam/running 0.83 gluing 0.3"
+   },
+   "addedBy": "import-blocks",
+   "id": "packaging-box-48",
+   "addedAt": "2026-09-25T05:58:17.253Z"
+  },
+  {
+   "family": "packaging-box",
+   "familyConfidence": "catch-all",
+   "style": "top-tuck-end-bottom-locked",
+   "styleConfirmed": false,
+   "productAsWritten": "Small Quantity Boxes |",
+   "size": null,
+   "sizeKey": null,
+   "sizeClass": null,
+   "material": null,
+   "finishes": [
+    "plastic lamination",
+    "glued"
+   ],
+   "window": null,
+   "qty": 200,
+   "pricePerPc": 35,
+   "total": 7000,
+   "client": null,
+   "date": "2022-23",
+   "source": {
+    "kind": "workbook",
+    "ref": "Corrugated Shelf Box.ods::small_quantities::r9"
+   },
+   "status": "historical",
+   "evidence": {
+    "parentSheet": "15x21.5",
+    "paperPricePerSheet": 20.3,
+    "cutsPerParent": 4,
+    "runnings": 100,
+    "outs": 3,
+    "wasteRunnings": 33.33333333333333,
+    "totalCost": 3380.5,
+    "net": 3619.5,
+    "markup": 2.07,
+    "notes": "sheet small_quantities row 9; CTP 250 1st1k 300 succ 800 blade 2000 lam/running 0.83 gluing 0.3"
+   },
+   "addedBy": "import-blocks",
+   "id": "packaging-box-49",
+   "addedAt": "2026-09-25T05:58:17.253Z"
+  },
+  {
+   "family": "perfume-box",
+   "familyConfidence": "name",
+   "style": "top-tuck-end-bottom-locked",
+   "styleConfirmed": true,
+   "productAsWritten": "Rejuv Box 4.4x3.5x2.25",
+   "size": {
+    "L": 4.4,
+    "W": 3.5,
+    "H": 2.25,
+    "unit": "in",
+    "asWritten": "4.4x3.5x2.25"
+   },
+   "sizeKey": "4.4x3.5x2.25in",
+   "sizeClass": "S",
+   "material": null,
+   "finishes": [
+    "plastic lamination",
+    "glued"
+   ],
+   "window": null,
+   "qty": 500,
+   "pricePerPc": 28,
+   "total": 14000,
+   "client": null,
+   "date": "2022-23",
+   "source": {
+    "kind": "workbook",
+    "ref": "Corrugated Shelf Box.ods::small_quantities::r27"
+   },
+   "status": "historical",
+   "evidence": {
+    "parentSheet": "43x31",
+    "paperPricePerSheet": 21,
+    "cutsPerParent": 4,
+    "runnings": 220,
+    "outs": 3,
+    "wasteRunnings": 53.33333333333334,
+    "totalCost": 8211.2,
+    "net": 5788.8,
+    "markup": 1.7,
+    "notes": "sheet small_quantities row 27; CTP 250 1st1k 400 succ 800 blade 3000 lam/running 2.16 gluing 0.35"
+   },
+   "addedBy": "import-blocks",
+   "id": "perfume-box-50",
+   "addedAt": "2026-09-25T05:58:17.253Z"
+  },
+  {
+   "family": "perfume-box",
+   "familyConfidence": "name",
+   "style": "top-tuck-end-bottom-locked",
+   "styleConfirmed": true,
+   "productAsWritten": "Rejuv Box 4.4x3.5x2.25",
+   "size": {
+    "L": 4.4,
+    "W": 3.5,
+    "H": 2.25,
+    "unit": "in",
+    "asWritten": "4.4x3.5x2.25"
+   },
+   "sizeKey": "4.4x3.5x2.25in",
+   "sizeClass": "S",
+   "material": null,
+   "finishes": [
+    "plastic lamination",
+    "glued"
+   ],
+   "window": null,
+   "qty": 500,
+   "pricePerPc": 28,
+   "total": 14000,
+   "client": null,
+   "date": "2022-23",
+   "source": {
+    "kind": "workbook",
+    "ref": "Corrugated Shelf Box.ods::small_quantities::r34"
+   },
+   "status": "historical",
+   "evidence": {
+    "parentSheet": "43x31",
+    "paperPricePerSheet": 21,
+    "cutsPerParent": 4,
+    "runnings": 220,
+    "outs": 3,
+    "wasteRunnings": 53.33333333333334,
+    "totalCost": 8211.2,
+    "net": 5788.8,
+    "markup": 1.7,
+    "notes": "sheet small_quantities row 34; CTP 250 1st1k 400 succ 800 blade 3000 lam/running 2.16 gluing 0.35"
+   },
+   "addedBy": "import-blocks",
+   "id": "perfume-box-51",
+   "addedAt": "2026-09-25T05:58:17.253Z"
+  },
+  {
+   "family": "soap-box",
+   "familyConfidence": "name",
+   "style": "top-tuck-end-bottom-locked",
+   "styleConfirmed": true,
+   "productAsWritten": "Soap box 4.4x3.5x2.25",
+   "size": {
+    "L": 4.4,
+    "W": 3.5,
+    "H": 2.25,
+    "unit": "in",
+    "asWritten": "4.4x3.5x2.25"
+   },
+   "sizeKey": "4.4x3.5x2.25in",
+   "sizeClass": "S",
+   "material": null,
+   "finishes": [
+    "plastic lamination",
+    "glued"
+   ],
+   "window": null,
+   "qty": 5000,
+   "pricePerPc": 5,
+   "total": 25000,
+   "client": null,
+   "date": "2022-23",
+   "source": {
+    "kind": "workbook",
+    "ref": "Corrugated Shelf Box.ods::small_quantities::r41"
+   },
+   "status": "historical",
+   "evidence": {
+    "parentSheet": "43x31",
+    "paperPricePerSheet": 17,
+    "cutsPerParent": 4,
+    "runnings": 680,
+    "outs": 8,
+    "wasteRunnings": 55,
+    "totalCost": 11799.2,
+    "net": 13200.8,
+    "markup": 2.12,
+    "notes": "sheet small_quantities row 41; CTP 280 1st1k 400 succ 800 blade 2500 lam/running 1.89 gluing 0.35"
+   },
+   "addedBy": "import-blocks",
+   "id": "soap-box-52",
+   "addedAt": "2026-09-25T05:58:17.253Z"
+  },
+  {
+   "family": "chipboard-box",
+   "familyConfidence": "name",
+   "style": "rigid-chipboard",
+   "styleConfirmed": false,
+   "productAsWritten": "Chipboard Box 4.4x3.5x2.25",
+   "size": {
+    "L": 4.4,
+    "W": 3.5,
+    "H": 2.25,
+    "unit": "in",
+    "asWritten": "4.4x3.5x2.25"
+   },
+   "sizeKey": "4.4x3.5x2.25in",
+   "sizeClass": "S",
+   "material": null,
+   "finishes": [
+    "glued"
+   ],
+   "window": null,
+   "qty": 1000,
+   "pricePerPc": 35,
+   "total": 35000,
+   "client": null,
+   "date": "2022-23",
+   "source": {
+    "kind": "workbook",
+    "ref": "Corrugated Shelf Box.ods::small_quantities::r56"
+   },
+   "status": "historical",
+   "evidence": {
+    "parentSheet": "43x31 (full, or stock bought at running size)",
+    "paperPricePerSheet": 25,
+    "cutsPerParent": 1,
+    "runnings": 550,
+    "outs": 2,
+    "wasteRunnings": 50,
+    "totalCost": 17135,
+    "net": 17865,
+    "markup": 2.04,
+    "notes": "sheet small_quantities row 56; CTP 280 1st1k 400 succ 800 blade 2500 lam/running 0 gluing 0.35"
+   },
+   "addedBy": "import-blocks",
+   "id": "chipboard-box-53",
+   "addedAt": "2026-09-25T05:58:17.253Z"
+  },
+  {
+   "family": "chipboard-box",
+   "familyConfidence": "name",
+   "style": "rigid-chipboard",
+   "styleConfirmed": false,
+   "productAsWritten": "Chipboard Box",
+   "size": null,
+   "sizeKey": null,
+   "sizeClass": null,
+   "material": null,
+   "finishes": [
+    "unglued"
+   ],
+   "window": null,
+   "qty": 5000,
+   "pricePerPc": 20,
+   "total": 100000,
+   "client": null,
+   "date": "2022-23",
+   "source": {
+    "kind": "workbook",
+    "ref": "Corrugated Shelf Box.ods::small_quantities::r70"
+   },
+   "status": "historical",
+   "evidence": {
+    "parentSheet": "43x31",
+    "paperPricePerSheet": 125,
+    "cutsPerParent": 6,
+    "runnings": 2700,
+    "outs": 2,
+    "wasteRunnings": 200,
+    "totalCost": 63050,
+    "net": 36950,
+    "markup": 1.59,
+    "notes": "sheet small_quantities row 70; CTP 280 1st1k 800 succ 1200 blade 3500 lam/running 0 gluing 0"
+   },
+   "addedBy": "import-blocks",
+   "id": "chipboard-box-54",
+   "addedAt": "2026-09-25T05:58:17.253Z"
+  },
+  {
+   "family": "sticker",
+   "familyConfidence": "name",
+   "style": "flat",
+   "styleConfirmed": true,
+   "productAsWritten": "stickers",
+   "size": null,
+   "sizeKey": null,
+   "sizeClass": null,
+   "material": null,
+   "finishes": [
+    "plastic lamination",
+    "unglued"
+   ],
+   "window": null,
+   "qty": 5000,
+   "pricePerPc": 5.5,
+   "total": 27500,
+   "client": null,
+   "date": "2022-23",
+   "source": {
+    "kind": "workbook",
+    "ref": "Corrugated Shelf Box.ods::stickers::r3"
+   },
+   "status": "historical",
+   "evidence": {
+    "parentSheet": "15x21.5",
+    "paperPricePerSheet": 14,
+    "cutsPerParent": 4,
+    "runnings": 1300,
+    "outs": 4,
+    "wasteRunnings": 50,
+    "totalCost": 12760,
+    "net": 14740,
+    "markup": 2.16,
+    "notes": "sheet stickers row 3; CTP 280 1st1k 400 succ 800 blade 2500 lam/running 1.3 gluing 0"
+   },
+   "addedBy": "import-blocks",
+   "id": "sticker-55",
+   "addedAt": "2026-09-25T05:58:17.253Z"
+  },
+  {
+   "family": "sleeve",
+   "familyConfidence": "name",
+   "style": "sleeve",
+   "styleConfirmed": false,
+   "productAsWritten": "sleeve",
+   "size": null,
+   "sizeKey": null,
+   "sizeClass": null,
+   "material": null,
+   "finishes": [
+    "plastic lamination",
+    "glued"
+   ],
+   "window": null,
+   "qty": 2000,
+   "pricePerPc": 9,
+   "total": 18000,
+   "client": null,
+   "date": "2022-23",
+   "source": {
+    "kind": "workbook",
+    "ref": "Corrugated Shelf Box.ods::stickers::r10"
+   },
+   "status": "historical",
+   "evidence": {
+    "parentSheet": "15x21.5",
+    "paperPricePerSheet": 15,
+    "cutsPerParent": 4,
+    "runnings": 720,
+    "outs": 3,
+    "wasteRunnings": 53.33333333333337,
+    "totalCost": 8773.6,
+    "net": 9226.4,
+    "markup": 2.05,
+    "notes": "sheet stickers row 10; CTP 280 1st1k 400 succ 800 blade 1500 lam/running 0.83 gluing 0.35"
+   },
+   "addedBy": "import-blocks",
+   "id": "sleeve-56",
+   "addedAt": "2026-09-25T05:58:17.253Z"
+  },
+  {
+   "family": "sticker",
+   "familyConfidence": "name",
+   "style": "flat",
+   "styleConfirmed": true,
+   "productAsWritten": "stickers",
+   "size": null,
+   "sizeKey": null,
+   "sizeClass": null,
+   "material": null,
+   "finishes": [
+    "plastic lamination",
+    "unglued"
+   ],
+   "window": null,
+   "qty": 10000,
+   "pricePerPc": 2,
+   "total": 20000,
+   "client": null,
+   "date": "2022-23",
+   "source": {
+    "kind": "workbook",
+    "ref": "Corrugated Shelf Box.ods::stickers::r17"
+   },
+   "status": "historical",
+   "evidence": {
+    "parentSheet": "15x21.5",
+    "paperPricePerSheet": 14,
+    "cutsPerParent": 4,
+    "runnings": 400,
+    "outs": 3,
+    "wasteRunnings": -2933.3333333333335,
+    "totalCost": 8180,
+    "net": 11820,
+    "markup": 2.44,
+    "notes": "sheet stickers row 17; CTP 280 1st1k 400 succ 800 blade 2500 lam/running 1.4 gluing 0"
+   },
+   "addedBy": "import-blocks",
+   "id": "sticker-57",
+   "addedAt": "2026-09-25T05:58:17.253Z"
+  },
+  {
+   "family": "packaging-box",
+   "familyConfidence": "catch-all",
+   "style": "top-tuck-end-bottom-locked",
+   "styleConfirmed": false,
+   "productAsWritten": "Mae Belle Box 12x12x3.5",
+   "size": {
+    "L": 12,
+    "W": 12,
+    "H": 3.5,
+    "unit": "in",
+    "asWritten": "12x12x3.5"
+   },
+   "sizeKey": "12x12x3.5in",
+   "sizeClass": "L",
+   "material": null,
+   "finishes": [
+    "plastic lamination",
+    "glued"
+   ],
+   "window": null,
+   "qty": 2000,
+   "pricePerPc": 14,
+   "total": 28000,
+   "client": null,
+   "date": "2022-23",
+   "source": {
+    "kind": "workbook",
+    "ref": "Corrugated Shelf Box1.ods::Cake_Pastry_Boxes::r152"
+   },
+   "status": "historical",
+   "evidence": {
+    "parentSheet": "43x31",
+    "paperPricePerSheet": 13.7,
+    "cutsPerParent": 2,
+    "runnings": 1200,
+    "outs": 2,
+    "wasteRunnings": 200,
+    "totalCost": 17978,
+    "net": 10022,
+    "markup": 1.56,
+    "notes": "sheet Cake_Pastry_Boxes row 152; CTP 280 1st1k 400 succ 800 blade 3000 lam/running 0.94 gluing 0.4"
+   },
+   "addedBy": "import-blocks",
+   "id": "packaging-box-58",
+   "addedAt": "2026-09-25T05:58:17.253Z"
+  },
+  {
+   "family": "cosmetics-box",
+   "familyConfidence": "name",
+   "style": "top-tuck-end-bottom-locked",
+   "styleConfirmed": true,
+   "productAsWritten": "Iskin 6.9x6x1.4",
+   "size": {
+    "L": 6.9,
+    "W": 6,
+    "H": 1.4,
+    "unit": "in",
+    "asWritten": "6.9x6x1.4"
+   },
+   "sizeKey": "6.9x6x1.4in",
+   "sizeClass": "M",
+   "material": null,
+   "finishes": [
+    "plastic lamination",
+    "glued"
+   ],
+   "window": null,
+   "qty": 1000,
+   "pricePerPc": 25,
+   "total": 25000,
+   "client": null,
+   "date": "2022-23",
+   "source": {
+    "kind": "workbook",
+    "ref": "Corrugated Shelf Box1.ods::Cake_Pastry_Boxes::r160"
+   },
+   "status": "historical",
+   "evidence": {
+    "parentSheet": "43x31",
+    "paperPricePerSheet": 20,
+    "cutsPerParent": 4,
+    "runnings": 700,
+    "outs": 2,
+    "wasteRunnings": 200,
+    "totalCost": 13292,
+    "net": 11708,
+    "markup": 1.88,
+    "notes": "sheet Cake_Pastry_Boxes row 160; CTP 280 1st1k 400 succ 800 blade 3500 lam/running 2.16 gluing 0.4"
+   },
+   "addedBy": "import-blocks",
+   "id": "cosmetics-box-59",
+   "addedAt": "2026-09-25T05:58:17.253Z"
+  },
+  {
+   "family": "cosmetics-box",
+   "familyConfidence": "name",
+   "style": "top-tuck-end-bottom-locked",
+   "styleConfirmed": true,
+   "productAsWritten": "Iskin 6.9x6x1.4",
+   "size": {
+    "L": 6.9,
+    "W": 6,
+    "H": 1.4,
+    "unit": "in",
+    "asWritten": "6.9x6x1.4"
+   },
+   "sizeKey": "6.9x6x1.4in",
+   "sizeClass": "M",
+   "material": null,
+   "finishes": [
+    "plastic lamination",
+    "glued"
+   ],
+   "window": null,
+   "qty": 2000,
+   "pricePerPc": 18,
+   "total": 36000,
+   "client": null,
+   "date": "2022-23",
+   "source": {
+    "kind": "workbook",
+    "ref": "Corrugated Shelf Box1.ods::Cake_Pastry_Boxes::r165"
+   },
+   "status": "historical",
+   "evidence": {
+    "parentSheet": "43x31",
+    "paperPricePerSheet": 20,
+    "cutsPerParent": 4,
+    "runnings": 1200,
+    "outs": 2,
+    "wasteRunnings": 200,
+    "totalCost": 18072,
+    "net": 17928,
+    "markup": 1.99,
+    "notes": "sheet Cake_Pastry_Boxes row 165; CTP 280 1st1k 400 succ 800 blade 3500 lam/running 2.16 gluing 0.4"
+   },
+   "addedBy": "import-blocks",
+   "id": "cosmetics-box-60",
+   "addedAt": "2026-09-25T05:58:17.253Z"
+  },
+  {
+   "family": "cosmetics-box",
+   "familyConfidence": "name",
+   "style": "top-tuck-end-bottom-locked",
+   "styleConfirmed": true,
+   "productAsWritten": "Small Cream fc18 15x15x5cm",
+   "size": {
+    "L": 15,
+    "W": 15,
+    "H": 5,
+    "unit": "cm",
+    "asWritten": "fc18 15x15x5cm"
+   },
+   "sizeKey": "15x15x5cm",
+   "sizeClass": "S",
+   "material": null,
+   "finishes": [
+    "plastic lamination",
+    "glued"
+   ],
+   "window": null,
+   "qty": 2000,
+   "pricePerPc": 8,
+   "total": 16000,
+   "client": null,
+   "date": "2022-23",
+   "source": {
+    "kind": "workbook",
+    "ref": "Corrugated Shelf Box1.ods::small_quantities::r91"
+   },
+   "status": "historical",
+   "evidence": {
+    "parentSheet": "43x31",
+    "paperPricePerSheet": 17,
+    "cutsPerParent": 4,
+    "runnings": 180,
+    "outs": 14,
+    "wasteRunnings": 37.14285714285714,
+    "totalCost": 7793.6,
+    "net": 8206.4,
+    "markup": 2.05,
+    "notes": "sheet small_quantities row 91; CTP 280 1st1k 400 succ 800 blade 2500 lam/running 1.67 gluing 0.4"
+   },
+   "addedBy": "import-blocks",
+   "id": "cosmetics-box-61",
+   "addedAt": "2026-09-25T05:58:17.253Z"
+  },
+  {
+   "family": "soap-box",
+   "familyConfidence": "name",
+   "style": "top-tuck-end-bottom-locked",
+   "styleConfirmed": true,
+   "productAsWritten": "Amy_Paule_Soap Box",
+   "size": {
+    "L": 8.5,
+    "W": 5.5,
+    "H": 3,
+    "unit": "cm",
+    "asWritten": "8.5 x 5.5 x 3 cm"
+   },
+   "sizeKey": "8.5x5.5x3cm",
+   "sizeClass": "S",
+   "material": "Foldcoat Caliper 15",
+   "finishes": [
+    "gloss lamination",
+    "gold stamping",
+    "emboss"
+   ],
+   "window": null,
+   "qty": 10000,
+   "pricePerPc": 8,
+   "total": 80000,
+   "client": "Amy Paule",
+   "date": "quotation (undated in archive)",
+   "source": {
+    "kind": "quotation",
+    "ref": "quote:Amy_Paule_Soap Box Price Quotation.pdf"
+   },
+   "status": "quoted",
+   "addedBy": "import-quotes",
+   "id": "soap-box-62",
+   "addedAt": "2026-09-25T05:58:18.076Z"
+  },
+  {
+   "family": "clamshell-box",
+   "familyConfidence": "name",
+   "style": "clamshell",
+   "styleConfirmed": true,
+   "productAsWritten": "Clamshell Box_BrentBartolome",
+   "size": {
+    "L": 5,
+    "W": 3,
+    "H": 0.75,
+    "unit": "in",
+    "asWritten": "L: 5” H: .75” W: 3”"
+   },
+   "sizeKey": "5x3x0.75in",
+   "sizeClass": "S",
+   "material": "Foldcoat Caliper 18",
+   "finishes": [
+    "matte lamination",
+    "gold stamping",
+    "emboss"
+   ],
+   "window": null,
+   "qty": 1000,
+   "pricePerPc": 15,
+   "total": 15000,
+   "client": "Brent C. Bartolome",
+   "date": "quotation (undated in archive)",
+   "source": {
+    "kind": "quotation",
+    "ref": "quote:Clamshell Box Price Quotation_BrentBartolome.pdf"
+   },
+   "status": "quoted",
+   "addedBy": "import-quotes",
+   "id": "clamshell-box-63",
+   "addedAt": "2026-09-25T05:58:18.076Z"
+  },
+  {
+   "family": "medicine-box",
+   "familyConfidence": "name",
+   "style": "top-tuck-end-bottom-locked",
+   "styleConfirmed": false,
+   "productAsWritten": "Defense Box_Manny_Santos",
+   "size": {
+    "L": 2.5,
+    "W": 0.6,
+    "H": 2.5,
+    "unit": "in",
+    "asWritten": "H: 2.5 L: 2.5 W: 0.6"
+   },
+   "sizeKey": "2.5x0.6x2.5in",
+   "sizeClass": "XS",
+   "material": "Foldcoat Caliper 12",
+   "finishes": [
+    "matte lamination",
+    "spot UV"
+   ],
+   "window": null,
+   "qty": 20000,
+   "pricePerPc": 4,
+   "total": 80000,
+   "client": "Manny Santos",
+   "date": "quotation (undated in archive)",
+   "source": {
+    "kind": "quotation",
+    "ref": "quote:Defense Box Price Quotation_Manny_Santos.pdf"
+   },
+   "status": "quoted",
+   "addedBy": "import-quotes",
+   "id": "medicine-box-64",
+   "addedAt": "2026-09-25T05:58:18.077Z"
+  },
+  {
+   "family": "cosmetics-box",
+   "familyConfidence": "name",
+   "style": "top-tuck-end-bottom-locked",
+   "styleConfirmed": true,
+   "productAsWritten": "Deo Packaing",
+   "size": null,
+   "sizeKey": null,
+   "sizeClass": null,
+   "material": "Foldcote Caliper 18",
+   "finishes": [
+    "matte lamination",
+    "spot UV"
+   ],
+   "window": null,
+   "qty": 10000,
+   "pricePerPc": 4.5,
+   "total": 45000,
+   "client": "Alyssa Maristz Tejada",
+   "date": "quotation (undated in archive)",
+   "source": {
+    "kind": "quotation",
+    "ref": "quote:Deo Packaing Price Quotation.pdf"
+   },
+   "status": "quoted",
+   "addedBy": "import-quotes",
+   "id": "cosmetics-box-65",
+   "addedAt": "2026-09-25T05:58:18.077Z"
+  },
+  {
+   "family": "cosmetics-box",
+   "familyConfidence": "name",
+   "style": "top-tuck-end-bottom-locked",
+   "styleConfirmed": true,
+   "productAsWritten": "Massager Box_Manny_Santos",
+   "size": {
+    "L": 6.8,
+    "W": 4.3,
+    "H": 23.5,
+    "unit": "cm",
+    "asWritten": "H: 23.5 L: 6.8 W: 4.3 cm"
+   },
+   "sizeKey": "6.8x4.3x23.5cm",
+   "sizeClass": "M",
+   "material": "Foldcoat Caliper 18",
+   "finishes": [
+    "matte lamination",
+    "spot UV"
+   ],
+   "window": null,
+   "qty": 2000,
+   "pricePerPc": 18,
+   "total": 36000,
+   "client": "Manny Santos",
+   "date": "quotation (undated in archive)",
+   "source": {
+    "kind": "quotation",
+    "ref": "quote:Massager Box Price Quotation_Manny_Santos.pdf"
+   },
+   "status": "quoted",
+   "addedBy": "import-quotes",
+   "id": "cosmetics-box-66",
+   "addedAt": "2026-09-25T05:58:18.077Z"
+  },
+  {
+   "family": "cosmetics-box",
+   "familyConfidence": "name",
+   "style": "top-tuck-end-bottom-locked",
+   "styleConfirmed": true,
+   "productAsWritten": "Nien Mendoza Eye Lash Box",
+   "size": null,
+   "sizeKey": null,
+   "sizeClass": null,
+   "material": "Foldcote Caliper 15",
+   "finishes": [
+    "gloss lamination"
+   ],
+   "window": null,
+   "qty": 2000,
+   "pricePerPc": 25,
+   "total": 50000,
+   "client": "Nien Mendoza",
+   "date": "quotation (undated in archive)",
+   "source": {
+    "kind": "quotation",
+    "ref": "quote:Nien Mendoza Eye Lash Box.pdf"
+   },
+   "status": "quoted",
+   "addedBy": "import-quotes",
+   "id": "cosmetics-box-67",
+   "addedAt": "2026-09-25T05:58:18.077Z"
+  },
+  {
+   "family": "chipboard-box",
+   "familyConfidence": "name",
+   "style": "rigid-chipboard",
+   "styleConfirmed": false,
+   "productAsWritten": "Scrapbook - Kat Hernandez",
+   "size": null,
+   "sizeKey": null,
+   "sizeClass": null,
+   "material": "Cardboard (400 grams) with cover",
+   "finishes": [],
+   "window": null,
+   "qty": 500,
+   "pricePerPc": 350,
+   "total": 175000,
+   "client": "Kat Hernandez",
+   "date": "quotation (undated in archive)",
+   "source": {
+    "kind": "quotation",
+    "ref": "quote:Scrapbook - Kat Hernandez.pdf"
+   },
+   "status": "quoted",
+   "addedBy": "import-quotes",
+   "id": "chipboard-box-68",
+   "addedAt": "2026-09-25T05:58:18.077Z"
+  },
+  {
+   "family": "soap-box",
+   "familyConfidence": "name",
+   "style": "top-tuck-end-bottom-locked",
+   "styleConfirmed": true,
+   "productAsWritten": "Soap Box Hubavenue",
+   "size": {
+    "L": 9.6,
+    "W": 2.091,
+    "H": 5.9,
+    "unit": "cm",
+    "asWritten": "H: 5.9 cm L: 9.6 cm W: 2.091 cm"
+   },
+   "sizeKey": "9.6x2.09x5.9cm",
+   "sizeClass": "S",
+   "material": "Foldcoat Caliper 15",
+   "finishes": [
+    "matte lamination"
+   ],
+   "window": null,
+   "qty": 5000,
+   "pricePerPc": 6,
+   "total": 30000,
+   "client": "Ms Lynne Abas",
+   "date": "quotation (undated in archive)",
+   "source": {
+    "kind": "quotation",
+    "ref": "quote:Soap Box Hubavenue Price Quotation.pdf"
+   },
+   "status": "quoted",
+   "addedBy": "import-quotes",
+   "id": "soap-box-69",
+   "addedAt": "2026-09-25T05:58:18.077Z"
+  },
+  {
+   "family": "soap-box",
+   "familyConfidence": "name",
+   "style": "top-tuck-end-bottom-locked",
+   "styleConfirmed": true,
+   "productAsWritten": "Soap Box_new",
+   "size": {
+    "L": 6.2,
+    "W": 6.2,
+    "H": 3,
+    "unit": "cm",
+    "asWritten": "6.2 x 6.2 x 3 cm"
+   },
+   "sizeKey": "6.2x6.2x3cm",
+   "sizeClass": "XS",
+   "material": "Foldcoat Caliper 15",
+   "finishes": [
+    "gloss lamination",
+    "gold stamping",
+    "emboss"
+   ],
+   "window": null,
+   "qty": 10000,
+   "pricePerPc": 8,
+   "total": 80000,
+   "client": "Amy Paule",
+   "date": "quotation (undated in archive)",
+   "source": {
+    "kind": "quotation",
+    "ref": "quote:Soap Box Price Quotation_new.pdf"
+   },
+   "status": "quoted",
+   "addedBy": "import-quotes",
+   "id": "soap-box-70",
+   "addedAt": "2026-09-25T05:58:18.077Z"
+  },
+  {
+   "family": "clamshell-box",
+   "familyConfidence": "name",
+   "style": "clamshell",
+   "styleConfirmed": true,
+   "productAsWritten": "clamshell box",
+   "size": {
+    "L": 6.3,
+    "W": 6.2,
+    "H": 2.25,
+    "unit": "in",
+    "asWritten": "6.3x6.2x2.25"
+   },
+   "sizeKey": "6.3x6.2x2.25in",
+   "sizeClass": "M",
+   "material": null,
+   "finishes": [],
+   "window": null,
+   "qty": 1000,
+   "pricePerPc": 35,
+   "total": 35000,
+   "client": "Boncodin",
+   "date": "2026-09-25",
+   "source": {
+    "kind": "manual",
+    "ref": "archive/quotation-boncodin"
+   },
+   "status": "quoted",
+   "addedBy": "founder",
+   "id": "clamshell-box-71",
+   "addedAt": "2026-09-25T05:58:18.856Z"
+  },
+  {
+   "family": "clamshell-box",
+   "familyConfidence": "name",
+   "style": "clamshell",
+   "styleConfirmed": true,
+   "productAsWritten": "clamshell box",
+   "size": {
+    "L": 6.3,
+    "W": 6.2,
+    "H": 2.25,
+    "unit": "in",
+    "asWritten": "6.3x6.2x2.25"
+   },
+   "sizeKey": "6.3x6.2x2.25in",
+   "sizeClass": "M",
+   "material": null,
+   "finishes": [],
+   "window": null,
+   "qty": 2000,
+   "pricePerPc": 20,
+   "total": 40000,
+   "client": "Boncodin",
+   "date": "2026-09-25",
+   "source": {
+    "kind": "manual",
+    "ref": "archive/quotation-boncodin"
+   },
+   "status": "quoted",
+   "addedBy": "founder",
+   "id": "clamshell-box-72",
+   "addedAt": "2026-09-25T05:58:19.673Z"
+  },
+  {
+   "family": "clamshell-box",
+   "familyConfidence": "name",
+   "style": "clamshell",
+   "styleConfirmed": true,
+   "productAsWritten": "clamshell box",
+   "size": {
+    "L": 6.3,
+    "W": 6.2,
+    "H": 2.25,
+    "unit": "in",
+    "asWritten": "6.3x6.2x2.25"
+   },
+   "sizeKey": "6.3x6.2x2.25in",
+   "sizeClass": "M",
+   "material": null,
+   "finishes": [],
+   "window": null,
+   "qty": 5000,
+   "pricePerPc": 15,
+   "total": 75000,
+   "client": "Boncodin",
+   "date": "2026-09-25",
+   "source": {
+    "kind": "manual",
+    "ref": "archive/quotation-boncodin"
+   },
+   "status": "quoted",
+   "addedBy": "founder",
+   "id": "clamshell-box-73",
+   "addedAt": "2026-09-25T05:58:20.442Z"
+  },
+  {
+   "family": "clamshell-box",
+   "familyConfidence": "name",
+   "style": "clamshell",
+   "styleConfirmed": true,
+   "productAsWritten": "clamshell box",
+   "size": {
+    "L": 6.3,
+    "W": 6.2,
+    "H": 2.25,
+    "unit": "in",
+    "asWritten": "6.3x6.2x2.25"
+   },
+   "sizeKey": "6.3x6.2x2.25in",
+   "sizeClass": "M",
+   "material": null,
+   "finishes": [],
+   "window": null,
+   "qty": 2000,
+   "pricePerPc": 14,
+   "total": 28000,
+   "client": "Ganzagan",
+   "date": "2026-09-25",
+   "source": {
+    "kind": "manual",
+    "ref": "archive/quotation-ganzagan"
+   },
+   "status": "quoted",
+   "addedBy": "founder",
+   "id": "clamshell-box-74",
+   "addedAt": "2026-09-25T05:58:21.238Z"
+  },
+  {
+   "family": "clamshell-box",
+   "familyConfidence": "name",
+   "style": "clamshell",
+   "styleConfirmed": true,
+   "productAsWritten": "clamshell box",
+   "size": {
+    "L": 6.3,
+    "W": 6.2,
+    "H": 2.5,
+    "unit": "in",
+    "asWritten": "6.3x6.2x2.5"
+   },
+   "sizeKey": "6.3x6.2x2.5in",
+   "sizeClass": "M",
+   "material": "Foldcoate 18 sand",
+   "finishes": [],
+   "window": false,
+   "qty": 4000,
+   "pricePerPc": 20,
+   "total": 80000,
+   "client": "Telegram test (founder computation)",
+   "date": "2026-09-26",
+   "source": {
+    "kind": "manual",
+    "ref": "docs/corpus/CALIBRATION-2026-09-26-clamshell.md"
+   },
+   "status": "quoted",
+   "addedBy": "founder",
+   "id": "clamshell-box-75",
+   "addedAt": "2026-09-26T04:26:11.228Z"
+  },
+  {
+   "family": "clamshell-box",
+   "familyConfidence": "name",
+   "style": "clamshell",
+   "styleConfirmed": true,
+   "productAsWritten": "clamshell box",
+   "size": {
+    "L": 6.3,
+    "W": 6.2,
+    "H": 2.5,
+    "unit": "in",
+    "asWritten": "6.3x6.2x2.5"
+   },
+   "sizeKey": "6.3x6.2x2.5in",
+   "sizeClass": "M",
+   "material": "Foldcoate 18 sand",
+   "finishes": [],
+   "window": false,
+   "qty": 4000,
+   "pricePerPc": 22,
+   "total": 88000,
+   "client": "Telegram test (founder computation, corrected lamination)",
+   "date": "2026-09-26",
+   "source": {
+    "kind": "manual",
+    "ref": "docs/corpus/CALIBRATION-2026-09-26-clamshell.md"
+   },
+   "status": "quoted",
+   "addedBy": "founder",
+   "id": "clamshell-box-76",
+   "addedAt": "2026-09-26T05:08:11.151Z"
+  },
+  {
+   "family": "clamshell-box",
+   "familyConfidence": "name",
+   "style": "clamshell",
+   "styleConfirmed": true,
+   "productAsWritten": "clamshell box",
+   "size": {
+    "L": 6.3,
+    "W": 6.2,
+    "H": 2.5,
+    "unit": "in",
+    "asWritten": "6.3x6.2x2.5"
+   },
+   "sizeKey": "6.3x6.2x2.5in",
+   "sizeClass": "M",
+   "material": "Foldcoate 18 sand",
+   "finishes": [],
+   "window": false,
+   "qty": 4000,
+   "pricePerPc": 25,
+   "total": 100000,
+   "client": "Telegram test (founder computation, FINAL - lamination per running sq in)",
+   "date": "2026-09-26",
+   "source": {
+    "kind": "manual",
+    "ref": "docs/corpus/CALIBRATION-2026-09-26-clamshell.md"
+   },
+   "status": "quoted",
+   "addedBy": "founder",
+   "id": "clamshell-box-77",
+   "addedAt": "2026-09-26T05:33:10.106Z"
+  }
+ ]
+}

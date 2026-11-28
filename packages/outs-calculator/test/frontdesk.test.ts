@@ -62,11 +62,17 @@ describe('parser: the founder\'s real inbox openers', () => {
 });
 
 describe('the safety rail: what may be sent without the founder', () => {
-  it('NEVER auto-sends a firm price', () => {
+  it('NEVER auto-sends a firm price - but the client is never left in silence either', () => {
     const s = newSession('t1');
     const r = handleMessage(s, 'magkano ang cake box 10x10x5, 1000pcs?', O);
     expect(r.reply.quote).toBeDefined();
-    expect(r.reply.sendPolicy).toBe('hold');
+    // the instant part carries no number and goes out immediately
+    expect(r.reply.sendPolicy).toBe('auto');
+    expect(r.reply.customerText).not.toMatch(/₱/);
+    expect(r.reply.customerText).toMatch(/10 x 10 x 5/);
+    // the price rides behind it and waits for the founder
+    expect(r.reply.addendum?.sendPolicy).toBe('hold');
+    expect(r.reply.addendum?.text).toMatch(/₱/);
   });
 
   it('auto-sends intake questions - the part that actually stops the bleeding', () => {
@@ -101,7 +107,9 @@ describe('the safety rail: what may be sent without the founder', () => {
   });
 
   it('refuses to invent a lead time, but states one once it is set', () => {
-    const bare = handleMessage(newSession('t4'), 'how long po ang gawa?', O);
+    // With the lead time blanked out, the assistant defers rather than guesses
+    const blank = { ...O, policy: { ...DEFAULT_POLICY, leadTimeDaysMin: null, leadTimeDaysMax: null } };
+    const bare = handleMessage(newSession('t4'), 'how long po ang gawa?', blank);
     expect(bare.reply.needsFounderInput).toContain('production lead time (working days)');
 
     const set = handleMessage(newSession('t5'), 'how long po ang gawa?', {
@@ -115,7 +123,9 @@ describe('the safety rail: what may be sent without the founder', () => {
   it('lists exactly what the founder still has to tell it', () => {
     const gaps = policyGaps();
     expect(gaps).toContain('MOQ for box');
-    expect(gaps).toContain('production lead time (working days)');
+    // Lead time is on file since 2026-09-25 (his printed 2-3 weeks -> 10-15
+    // working days), so it is no longer a gap.
+    expect(gaps).not.toContain('production lead time (working days)');
   });
 });
 
@@ -134,8 +144,62 @@ describe('slot filling: one intake, not twenty questions', () => {
     const c = handleMessage(s, '1000 pcs', O);
     expect(c.reply.quote).toBeDefined();
     expect(c.session.slots.quantity).toBe(1000);
-    expect(c.reply.customerText).toMatch(/₱/);
-    expect(c.reply.sendPolicy).toBe('hold');
+    expect(c.reply.sendPolicy).toBe('auto');
+    expect(c.reply.customerText).not.toMatch(/₱/);
+    expect(c.reply.addendum?.sendPolicy).toBe('hold');
+    expect(c.reply.addendum?.text).toMatch(/₱/);
+  });
+
+  it('keeps the language the thread opened in (first live conversation, 2026-09-25)', () => {
+    const s = newSession('t6b');
+    const a = handleMessage(s, 'hi po, magkano ang cake box?', O);
+    expect(a.reply.customerText).toMatch(/Salamat/);
+    // a bare spec has no Filipino markers - it must NOT flip the thread to English
+    const b = handleMessage(s, 'L: 6 W: 4 H: 2.5 inches', O);
+    expect(s.language).toBe('tl');
+    expect(b.reply.customerText).toMatch(/Nakuha ko na po/);
+    expect(b.reply.customerText).not.toMatch(/thanks for your message/i);
+    const c = handleMessage(s, '2000 pcs', O);
+    expect(c.reply.customerText).toMatch(/Kumpleto na po/);
+    expect(c.reply.addendum?.text).toMatch(/Narito po ang quotation/);
+  });
+
+  it('echoes the construction the shop builds for THAT family - a clamshell is not lid-and-base (live, 2026-09-26)', () => {
+    const s = newSession('t6c');
+    const r = handleMessage(s, 'clamshell box 6.3x6.2x2.25 2000 pcs', O);
+    expect(r.reply.customerText).toMatch(/clamshell/);
+    expect(r.reply.customerText).not.toMatch(/lid-and-base/);
+    const c = handleMessage(newSession('t6d'), 'cake box 10x10x5 1000 pcs', O);
+    expect(c.reply.customerText).toMatch(/lid-and-base/);
+    const p = handleMessage(newSession('t6e'), 'perfume box 3x3x8 5000 pcs', O);
+    expect(p.reply.customerText).not.toMatch(/lid-and-base|clamshell/);
+  });
+
+  it('"ok po im waiting" after a quote holds the line and queues nothing new', () => {
+    const s = newSession('t6d');
+    const a = handleMessage(s, 'magkano po ang cake box 10x10x5, 1000pcs?', O);
+    expect(a.reply.addendum?.sendPolicy).toBe('hold');
+    expect(s.quoted).toBe(true);
+    const b = handleMessage(s, 'ok po im waiting', O);
+    expect(b.reply.sendPolicy).toBe('auto');
+    expect(b.reply.addendum).toBeUndefined();      // no second draft
+    expect(b.reply.quote).toBeUndefined();
+    expect(b.reply.customerText).toMatch(/Hinihintay ko lang po/);
+    expect(b.reply.customerText).not.toMatch(/Kumpleto na po/);
+    // a revision IS new information and gets quoted again
+    const c = handleMessage(s, '2000 pcs na lang po', O);
+    expect(c.reply.quote).toBeDefined();
+    expect(c.session.slots.quantity).toBe(2000);
+    expect(c.reply.addendum?.sendPolicy).toBe('hold');
+  });
+
+  it('greets once, then stops re-introducing itself', () => {
+    const s = newSession('t6c');
+    const a = handleMessage(s, 'I need boxes for my soap', O);
+    expect(a.reply.customerText).toMatch(/^Hi — thanks for your message/);
+    const b = handleMessage(s, '3 x 3 x 1 inches', O);
+    expect(b.reply.customerText).toMatch(/^Thanks!/);
+    expect(b.reply.customerText).not.toMatch(/thanks for your message/);
   });
 
   it('a later message never erases a slot already given', () => {
@@ -159,11 +223,11 @@ describe('the reply itself', () => {
   it('answers English in English', () => {
     const e = handleMessage(newSession('t9'), 'How much for 1000 pcs cake box 10x10x5?', O);
     expect(e.reply.customerText).not.toMatch(/\bpo\b/);
-    expect(e.reply.customerText).toContain('per piece');
+    expect(e.reply.addendum?.text).toContain('per piece');
   });
 
   it('states the payment terms the founder actually uses', () => {
-    expect(r.reply.customerText).toContain('50%');
+    expect(r.reply.addendum?.text).toContain('50%');
   });
 
   it('briefs the founder with cost lines, the history band and stale rates', () => {
@@ -177,7 +241,141 @@ describe('the reply itself', () => {
   });
 
   it('flags the assumed stock rather than pretending the client chose it', () => {
-    expect(r.reply.customerText).toContain('Foldcoate 18 sand');
+    // a cake box carries weight: the founder's standard is FC 20, not 18
+    expect(r.reply.addendum?.text).toContain('Foldcoate 20 sand');
+    expect(r.reply.addendum?.text).toContain('mungkahi namin');
     expect(r.reply.ownerNote).toContain('[ASSUMED]');
+  });
+
+  it('states his printed terms: delivery not included, +/-10% overrun, lead time after artwork', () => {
+    const t = r.reply.addendum!.text;
+    expect(t).toMatch(/Hindi pa po kasama ang delivery/);
+    expect(t).toMatch(/±10%/);
+    expect(t).toMatch(/10–15 working days/);
+    expect(r.reply.quote!.lines.map((l) => l.name)).not.toContain('Delivery (LALAMOVE)');
+  });
+
+  it('a repeat customer with existing boxes is not charged a new blade', () => {
+    const rep = handleMessage(newSession('t8b'), 'magkano po ang cake box 10x10x5, 1000pcs? same as before, may existing boxes ako', O);
+    expect(rep.reply.quote!.lines.map((l) => l.name)).not.toContain('Blade (new die)');
+  });
+
+  it('offers print-and-finish upgrades AFTER the base price, never before', () => {
+    const t = r.reply.addendum!.text;
+    expect(t.indexOf('kada piraso')).toBeLessThan(t.indexOf('spot UV'));
+    expect(r.reply.customerText).not.toMatch(/spot UV|matte|foil/);
+  });
+});
+
+describe('the founder\'s second-tier intake (2026-09-25)', () => {
+  it('asks window, design and deadline alongside the price asks, in one message', () => {
+    const s = newSession('u1');
+    const r = handleMessage(s, 'hi po, magkano ang cake box?', O);
+    const t = r.reply.customerText;
+    expect(t).toMatch(/Sukat po/);
+    expect(t).toMatch(/window/);
+    expect(t).toMatch(/design/);
+    expect(t).toMatch(/Kailan po/);
+    // asked once - the next intake reply must not repeat them
+    expect(s.asked).toEqual(expect.arrayContaining(['window', 'design', 'deadline']));
+    const r2 = handleMessage(s, '10x10x5 po', O);
+    expect(r2.reply.customerText).not.toMatch(/window/);
+    expect(r2.reply.customerText).not.toMatch(/Kailan po/);
+    // ...except design and deadline, which the founder always asks: the
+    // acknowledgement puts them once more if they were skipped
+    const r3 = handleMessage(s, '1000 pcs', O);
+    expect(r3.reply.customerText).toMatch(/Kumpleto na po/);
+    expect(r3.reply.customerText).toMatch(/design/);
+    expect(r3.reply.customerText).toMatch(/Kailan po/);
+    expect(r3.reply.customerText).not.toMatch(/window po ba/);   // standard applies, not re-asked
+  });
+
+  it('reads "walang window" as NO window, and "may window" as with', () => {
+    expect(parseInquiry('cake box walang window po').window).toBe(false);
+    expect(parseInquiry('with window po').window).toBe(true);
+    expect(parseInquiry('cake box 10x10x5').window).toBeUndefined();
+  });
+
+  it('quotes the standard (no window) when unanswered, and says so', () => {
+    const r = handleMessage(newSession('u2'), 'magkano po ang cake box 10x10x5, 1000pcs?', O);
+    expect(r.reply.customerText).toMatch(/walang window \(standard\)/);
+    expect(r.reply.ownerNote).not.toContain('WINDOW requested');
+  });
+
+  it('treats a window as premium and tells the founder there is no rate for it yet', () => {
+    const r = handleMessage(newSession('u3'), 'magkano po ang cake box 10x10x5 with window, 1000pcs?', O);
+    expect(r.reply.customerText).toMatch(/may window/);
+    expect(r.reply.addendum?.text).toMatch(/premium/);
+    expect(r.reply.ownerNote).toContain('WINDOW requested');
+  });
+
+  it('"need design" means they have none; "attached design" means they do', () => {
+    expect(parseInquiry('need design po').needsDesign).toBe(true);
+    expect(parseInquiry('need design po').hasArtwork).toBe(false);
+    expect(parseInquiry('attached po ang design').hasArtwork).toBe(true);
+    expect(parseInquiry('attached po ang design').needsDesign).toBeUndefined();
+  });
+
+  it('keeps the deadline verbatim for the founder and never for the engine', () => {
+    expect(parseInquiry('need it by Oct 5 po').neededBy).toBe('Oct 5 po');
+    expect(parseInquiry('rush po').neededBy).toBe('ASAP');
+    expect(parseInquiry('cake box 10x10x5').neededBy).toBeUndefined();
+  });
+
+  it('asks material only of a repeat customer with existing boxes', () => {
+    const first = handleMessage(newSession('u4'), 'magkano po ang cake box?', O);
+    expect(first.reply.customerText).not.toMatch(/Foldcoate/);
+    const repeat = handleMessage(newSession('u5'), 'magkano po ang cake box, same as before, may existing boxes ako', O);
+    expect(repeat.reply.customerText).toMatch(/Foldcoate 20/);
+  });
+
+  it('"next month" after "Kailan po ninyo kailangan?" IS the deadline (live, 2026-09-25)', () => {
+    const s = newSession('u7');
+    handleMessage(s, 'magkano po ang cake box 10x10x5, 1000pcs?', O);   // ack asks the deadline
+    expect(s.asked).toContain('deadline');
+    const r = handleMessage(s, 'next month', O);
+    expect(s.slots.neededBy).toBe('next month');
+    expect(r.reply.customerText).toMatch(/Noted po: kailangan sa next month/);
+    // but chatter is never mistaken for a date
+    const s2 = newSession('u7b');
+    handleMessage(s2, 'magkano po ang cake box 10x10x5, 1000pcs?', O);
+    handleMessage(s2, 'ok po im waiting', O);
+    expect(s2.slots.neededBy).toBeUndefined();
+  });
+
+  it('"ilang days po ang process?" is a lead-time question, answered without inventing a number', () => {
+    const s = newSession('u8');
+    handleMessage(s, 'magkano po ang cake box 10x10x5, 1000pcs?', O);
+    const r = handleMessage(s, 'or ilang days po ang process?', O);
+    expect(r.parsed.primaryIntent).toBe('leadtime');
+    // his printed terms: 2-3 weeks from approved artwork -> 10-15 working days
+    expect(r.reply.customerText).toMatch(/10–15 working days/);
+    expect(r.reply.sendPolicy).toBe('auto');
+  });
+
+  it('"can i speak to a human" hands over and the bot goes quiet on the thread', () => {
+    const s = newSession('u9');
+    handleMessage(s, 'magkano po ang cake box 10x10x5, 1000pcs?', O);
+    const r = handleMessage(s, 'can i speak to human agent pls?', O);
+    expect(r.reply.needsHuman).toBe(true);
+    expect(r.reply.customerText).toMatch(/real person|tao po/);
+    expect(s.handoffAt).toBeDefined();
+    // the next message gets NO bot reply...
+    const q = handleMessage(s, 'hello??', O);
+    expect(q.reply.customerText).toBe('');
+    // ...unless it carries a new spec, which is worth a quote regardless
+    const rq = handleMessage(s, '2000 pcs na lang', O);
+    expect(rq.reply.quote).toBeDefined();
+  });
+
+  it('a second-tier answer after the quote is noted, not re-quoted', () => {
+    const s = newSession('u6');
+    handleMessage(s, 'magkano po ang cake box 10x10x5, 1000pcs?', O);
+    const r = handleMessage(s, 'need design po, kailangan ko sa Friday', O);
+    expect(r.reply.quote).toBeUndefined();
+    expect(r.reply.addendum).toBeUndefined();
+    expect(r.reply.customerText).toMatch(/Noted po/);
+    expect(s.slots.needsDesign).toBe(true);
+    expect(s.slots.neededBy).toMatch(/Friday/);
   });
 });

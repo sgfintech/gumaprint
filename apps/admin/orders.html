@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GumaPrint · Material orders</title>
+<style>
+:root{--bg:#0f1220;--card:#171b2e;--line:#262c46;--txt:#e8ecf7;--mut:#98a2c0;--ok:#37d39a;--warn:#ffb020;--bad:#ff5c5c;--accent:#6c8cff}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,Segoe UI,sans-serif;background:var(--bg);color:var(--txt)}
+header{padding:14px 22px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+h1{font-size:18px;margin:0}h1 span{color:var(--mut);font-weight:400}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.8px;color:var(--mut);margin:0 0 10px}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;padding:16px 22px}
+@media (max-width:1000px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}
+.pill{font-size:11px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mut);white-space:nowrap}
+.ok{color:var(--ok);border-color:#1c4a3a}.warn{color:var(--warn);border-color:#4a3a14}.bad{color:var(--bad);border-color:#4a1c22}.acc{color:var(--accent);border-color:#2d3d7a}
+.muted{color:var(--mut);font-size:12px}
+input,select,button,textarea{font:inherit;color:var(--txt)}
+input,select,textarea{background:#0d1122;border:1px solid var(--line);border-radius:8px;padding:7px 9px;width:100%}
+button{background:var(--accent);border:0;border-radius:8px;padding:8px 12px;cursor:pointer;font-weight:600;color:#fff}
+button.ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}
+button.danger{background:transparent;border:1px solid #5b2330;color:var(--bad)}
+button.small{padding:4px 8px;font-size:12px}
+button[disabled]{opacity:.35;cursor:not-allowed}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin-top:8px}.row>div{flex:1;min-width:120px}
+label{font-size:12px;color:var(--mut);display:block;margin-bottom:3px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:5px 6px;border-bottom:1px solid var(--line);font-size:13px;vertical-align:top}
+th{color:var(--mut);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.5px}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.lines td{padding:4px 3px}.lines input,.lines select{padding:5px 6px;font-size:13px}
+.quote{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:#cbd3ea;background:#0d1122;border:1px solid var(--line);border-radius:8px;padding:8px;white-space:pre-wrap;margin-top:6px}
+.po{border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:10px}
+.po.sent{border-color:#2d3d7a}.po.confirmed,.po.paid{border-color:#4a3a14}.po.closed,.po.delivered{border-color:#1c4a3a}.po.declined,.po.cancelled{opacity:.6}
+.ev{font-size:12px;color:var(--mut);border-left:2px solid var(--line);padding:2px 0 2px 8px;margin:3px 0}
+.ev b{color:var(--txt);font-weight:600}
+a{color:var(--accent);text-decoration:none}
+.tot{font-size:18px;font-weight:700}
+</style></head><body>
+<header>
+  <h1>GumaPrint <span>· Material orders</span></h1>
+  <span class="pill" id="tg">…</span>
+  <span class="muted" id="meta"></span>
+  <span style="flex:1"></span>
+  <button class="ghost" onclick="refresh()">Refresh</button>
+  <a href="/price-checks.html">Price checks →</a>
+</header>
+<div class="grid">
+  <div>
+    <div class="card">
+      <h2>New order</h2>
+      <div class="row">
+        <div><label>Supplier</label><select id="sup" onchange="supChanged()"></select></div>
+        <div style="flex:0 0 190px"><label>Payment</label><select id="pay">
+          <option value="advance">Advance (GCash / bank)</option><option value="cod">Cash on delivery</option>
+          <option value="terms">Credit terms</option><option value="other">Other</option></select></div>
+      </div>
+      <table class="lines" style="margin-top:10px">
+        <tr><th style="width:130px">Material</th><th>Item</th><th style="width:80px">Size</th><th style="width:80px">Qty</th><th style="width:80px">Unit</th><th style="width:90px">₱ / unit</th><th style="width:90px" class="n">Amount</th><th></th></tr>
+        <tbody id="lines"></tbody>
+      </table>
+      <datalist id="labels"></datalist><datalist id="places"></datalist>
+      <div class="row" style="align-items:center"><button class="ghost small" onclick="addLine()">+ Add item</button><span style="flex:1"></span><span class="muted">Total</span> <span class="tot" id="total">—</span></div>
+      <div class="row">
+        <div><label>Deliver to <span class="muted">(usually the press operator running the job)</span></label><input id="deliver" list="places" placeholder="e.g. Mang Ben Printing, 123 Kalye, Sampaloc"></div>
+        <div style="flex:0 0 160px"><label>Needed by</label><input id="needed" type="date"></div>
+      </div>
+      <div class="row">
+        <div><label>For job / client <span class="muted">(optional)</span></label><input id="job" placeholder="e.g. Boncodin clamshell 4,000"></div>
+        <div><label>Note to supplier <span class="muted">(optional)</span></label><input id="notes" placeholder="e.g. grain long, wrapped"></div>
+      </div>
+      <div class="row"><button class="ghost" onclick="preview()">Preview message</button><button onclick="send()">Send order on Telegram</button><span class="muted" id="msg"></span></div>
+      <div id="preview"></div>
+      <div class="muted" style="margin-top:8px">Prices fill in from the supplier's last approved or proposed price, else the rate book — change them if you agreed something else. The supplier's answer ("ok po, bukas", "wala pong stock") updates the order and reaches your Telegram. Unconfirmed orders get one nudge after 4 hours.</div>
+    </div>
+  </div>
+  <div>
+    <div class="card">
+      <h2>Orders</h2>
+      <div class="row" style="margin:0 0 8px"><div style="flex:0 0 200px"><select id="filter" onchange="renderOrders()"><option value="open">Open</option><option value="all">All</option></select></div></div>
+      <div id="orders" class="muted">loading…</div>
+    </div>
+  </div>
+</div>
+<script>
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const PESO = (n) => n == null || !Number.isFinite(Number(n)) ? '—' : '₱' + Number(n).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const ago = (iso) => { if (!iso) return ''; const s = (Date.now() - new Date(iso)) / 1000; return s < 3600 ? `${Math.max(1, Math.round(s / 60))}m` : s < 86400 ? `${Math.round(s / 3600)}h` : `${Math.round(s / 86400)}d`; };
+const CATS = { paper: 'Paper / board', corrugated: 'Corrugated / carton', pvc: 'PVC / window film', other: 'Other' };
+const UNITS = ['pcs', 'sheets', 'reams', 'rolls', 'meters', 'kg', 'boxes'];
+let S = { suppliers: [], orders: [], events: [], board: [], paper: [], deliverTo: [], labels: [] };
+let LINES = [];
+
+async function refresh() {
+  const r = await fetch('/api/po/state'); const j = await r.json();
+  if (!r.ok) { document.getElementById('meta').textContent = j.error; return; }
+  S = j;
+  document.getElementById('tg').textContent = j.telegram ? 'bot token ok' : 'no TELEGRAM_BOT_TOKEN in .env.local';
+  document.getElementById('tg').className = 'pill ' + (j.telegram ? 'ok' : 'bad');
+  const open = S.orders.filter(isOpen).length;
+  document.getElementById('meta').textContent = `${open} open · ${S.orders.length} total`;
+  const sel = document.getElementById('sup'); const cur = sel.value;
+  sel.innerHTML = '<option value="">— pick a supplier —</option>' + S.suppliers.filter(s => s.active).map(s => `<option value="${s.id}">${esc(s.name)}${s.telegramChatId ? '' : ' (not on Telegram yet)'}</option>`).join('');
+  if (cur) sel.value = cur;
+  document.getElementById('labels').innerHTML = [...new Set([...S.paper.map(p => p.label), ...S.labels])].map(l => `<option value="${esc(l)}">`).join('');
+  document.getElementById('places').innerHTML = S.deliverTo.map(l => `<option value="${esc(l)}">`).join('');
+  if (!LINES.length) addLine();
+  renderOrders();
+}
+const isOpen = (o) => ['sent', 'confirmed', 'paid', 'delivered'].includes(o.status);
+
+function supChanged() {
+  const s = S.suppliers.find(x => String(x.id) === document.getElementById('sup').value);
+  if (s && s.payTerms) document.getElementById('pay').value = s.payTerms;
+  // Start the lines from what this supplier is known to sell.
+  if (s && LINES.length === 1 && !LINES[0].label && s.items.length) {
+    LINES = s.items.map(i => ({ category: i.key.startsWith('paper:') ? 'paper' : 'other', label: i.key.startsWith('paper:') ? i.key.slice(6) : i.label, size: i.key.startsWith('paper:') ? '43x31' : '', qty: '', unit: 'pcs', unitPrice: priceFor(s.id, i.label, i.key) }));
+  }
+  LINES.forEach(l => { if (l.unitPrice === '' || l.unitPrice == null) l.unitPrice = priceFor(s && s.id, l.label); });
+  renderLines();
+}
+/** Last price from this supplier for this item, else the rate book. */
+function priceFor(supId, label, key) {
+  const k = key || (label ? 'paper:' + label : '');
+  const b = S.board.find(x => x.supplierId === supId && (x.itemKey === k || x.itemLabel.startsWith(label || '\u0000')));
+  if (b) return b.value;
+  const p = S.paper.find(x => x.key === k || x.label === label);
+  return p ? p.value : '';
+}
+function addLine() { LINES.push({ category: 'paper', label: '', size: '43x31', qty: '', unit: 'pcs', unitPrice: '' }); renderLines(); }
+function delLine(i) { LINES.splice(i, 1); if (!LINES.length) addLine(); else renderLines(); }
+function setLine(i, k, v) {
+  LINES[i][k] = v;
+  if (k === 'label' && (LINES[i].unitPrice === '' || LINES[i].unitPrice == null)) {
+    const supId = Number(document.getElementById('sup').value) || null;
+    LINES[i].unitPrice = priceFor(supId, v);
+    renderLines(); return;
+  }
+  if (k === 'category' && v !== 'paper' && LINES[i].size === '43x31') { LINES[i].size = ''; renderLines(); return; }
+  totals();
+}
+function renderLines() {
+  document.getElementById('lines').innerHTML = LINES.map((l, i) => `<tr>
+    <td><select onchange="setLine(${i},'category',this.value)">${Object.entries(CATS).map(([k, v]) => `<option value="${k}" ${l.category === k ? 'selected' : ''}>${v}</option>`).join('')}</select></td>
+    <td><input list="labels" value="${esc(l.label)}" placeholder="${l.category === 'pvc' ? 'PVC 0.3mm clear' : l.category === 'corrugated' ? 'E-flute sheet' : l.category === 'other' ? 'describe it' : 'Foldcoate 18 sand'}" onchange="setLine(${i},'label',this.value)"></td>
+    <td><input value="${esc(l.size || '')}" onchange="setLine(${i},'size',this.value)"></td>
+    <td><input type="number" min="0" value="${esc(l.qty)}" oninput="setLine(${i},'qty',this.value)"></td>
+    <td><input list="units" value="${esc(l.unit)}" onchange="setLine(${i},'unit',this.value)"></td>
+    <td><input type="number" step="0.01" value="${esc(l.unitPrice)}" oninput="setLine(${i},'unitPrice',this.value)"></td>
+    <td class="n" id="amt-${i}"></td>
+    <td><button class="small ghost" onclick="delLine(${i})" title="remove">×</button></td></tr>`).join('') + `<datalist id="units">${UNITS.map(u => `<option value="${u}">`).join('')}</datalist>`;
+  totals();
+}
+function totals() {
+  let t = 0, known = true;
+  LINES.forEach((l, i) => {
+    const a = Number(l.qty) > 0 && l.unitPrice !== '' && l.unitPrice != null ? Number(l.qty) * Number(l.unitPrice) : null;
+    const el = document.getElementById('amt-' + i); if (el) el.textContent = a == null ? '' : PESO(a);
+    if (Number(l.qty) > 0) { if (a == null) known = false; else t += a; }
+  });
+  document.getElementById('total').textContent = known && t > 0 ? PESO(t) : '—';
+}
+function draft() {
+  return {
+    supplierId: Number(document.getElementById('sup').value) || 0,
+    payTerms: document.getElementById('pay').value,
+    lines: LINES.filter(l => l.label && Number(l.qty) > 0).map(l => ({ ...l, qty: Number(l.qty), unitPrice: l.unitPrice === '' ? null : Number(l.unitPrice) })),
+    deliverTo: document.getElementById('deliver').value.trim(),
+    neededBy: document.getElementById('needed').value || null,
+    jobRef: document.getElementById('job').value.trim() || null,
+    notes: document.getElementById('notes').value.trim() || null,
+  };
+}
+async function preview() {
+  const r = await fetch('/api/po/preview', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(draft()) });
+  const j = await r.json();
+  document.getElementById('preview').innerHTML = r.ok ? `<div class="quote">${esc(j.text)}</div>` : `<div class="muted">${esc(j.error)}</div>`;
+}
+async function send() {
+  const msg = document.getElementById('msg'); msg.textContent = 'sending…';
+  const r = await fetch('/api/po/send', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(draft()) });
+  const j = await r.json();
+  if (!r.ok) { msg.textContent = j.error; return; }
+  msg.textContent = `sent — PO #${String(j.id).padStart(4, '0')}`;
+  LINES = []; ['job', 'notes', 'needed'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('preview').innerHTML = `<div class="quote">${esc(j.text)}</div>`;
+  refresh();
+}
+
+const STATUS_PILL = { sent: 'acc', confirmed: 'warn', paid: 'warn', delivered: 'ok', closed: 'ok', declined: 'bad', cancelled: 'bad', draft: '' };
+function renderOrders() {
+  const f = document.getElementById('filter').value;
+  const list = S.orders.filter(o => f === 'all' || isOpen(o));
+  const el = document.getElementById('orders');
+  if (!list.length) { el.innerHTML = '<span class="muted">no orders here yet</span>'; return; }
+  el.innerHTML = list.map(o => {
+    const evs = S.events.filter(e => e.poId === o.id && e.kind !== 'sent');
+    const needsPay = !o.paidAt && o.status !== 'cancelled' && o.status !== 'declined';
+    const needsDelivery = !o.deliveredAt && o.status !== 'cancelled' && o.status !== 'declined';
+    return `<div class="po ${o.status}">
+      <div class="row" style="margin:0;align-items:center"><b>PO #${String(o.id).padStart(4, '0')}</b> · ${esc(o.supplierName)}
+        <span class="pill ${STATUS_PILL[o.status] || ''}">${o.status}</span>
+        ${o.paidAt ? '<span class="pill ok">paid</span>' : o.payTerms === 'advance' && isOpen(o) ? '<span class="pill warn">advance due</span>' : ''}
+        ${o.supplierSaysDeliveredAt && !o.deliveredAt ? '<span class="pill warn">supplier says delivered</span>' : ''}
+        <span class="muted">${o.sentAt ? 'sent ' + ago(o.sentAt) + ' ago' : ''}${o.eta ? ' · ETA ' + esc(o.eta) : ''}${o.neededBy ? ' · needed ' + esc(o.neededBy) : ''}</span></div>
+      <div class="muted" style="margin-top:4px">${o.lines.map(l => `${esc(l.label)}${l.size ? ' ' + esc(l.size) : ''} — ${Number(l.qty).toLocaleString()} ${esc(l.unit)}${l.unitPrice != null ? ' @ ' + PESO(l.unitPrice) : ''}`).join('<br>')}</div>
+      <div class="muted">→ ${esc(o.deliverTo)}${o.jobRef ? ' · for ' + esc(o.jobRef) : ''} · <b>${PESO(o.total)}</b>${o.paidRef ? ' · ref ' + esc(o.paidRef) : ''}</div>
+      ${evs.map(e => `<div class="ev"><b>${e.who}</b> ${ago(e.at)} ago: ${esc(e.text)}</div>`).join('')}
+      ${isOpen(o) ? `<div class="row">
+        ${o.status === 'sent' ? `<button class="small ghost" onclick="act(${o.id},'confirmed')">Mark confirmed</button>` : ''}
+        ${needsPay ? `<input id="ref-${o.id}" placeholder="payment ref" style="width:130px;flex:0 0 130px;padding:4px 6px;font-size:12px"><button class="small" onclick="act(${o.id},'paid')">Paid → tell supplier</button>` : ''}
+        ${needsDelivery ? `<button class="small" onclick="act(${o.id},'delivered')">Received / delivered</button>` : ''}
+        <button class="small danger" onclick="act(${o.id},'cancelled')">Cancel</button></div>
+        <div class="row"><div><input id="say-${o.id}" placeholder="message the supplier about this order…"></div><button class="small ghost" onclick="say(${o.id})">Send</button></div>` : o.status === 'declined' || o.status === 'cancelled' ? `<div class="row"><button class="small ghost" onclick="act(${o.id},'reopen')">Reopen</button><button class="small ghost" onclick="reorder(${o.id})">Order these from another supplier</button></div>` : `<div class="row"><button class="small ghost" onclick="reorder(${o.id})">Order again</button></div>`}
+    </div>`;
+  }).join('');
+}
+async function act(id, action) {
+  if (action === 'cancelled' && !window.confirm(`Cancel PO #${String(id).padStart(4, '0')}? The supplier is told on Telegram.`)) return;
+  const refEl = document.getElementById('ref-' + id);
+  await fetch('/api/po/action', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id, action, ref: refEl ? refEl.value.trim() : null, notify: action === 'paid' || action === 'cancelled' }) });
+  refresh();
+}
+async function say(id) {
+  const el = document.getElementById('say-' + id); const text = el.value.trim(); if (!text) return;
+  const r = await fetch('/api/po/message', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id, text }) });
+  if (r.ok) el.value = ''; refresh();
+}
+function reorder(id) {
+  const o = S.orders.find(x => x.id === id); if (!o) return;
+  LINES = o.lines.map(l => ({ ...l, unitPrice: l.unitPrice ?? '' }));
+  document.getElementById('deliver').value = o.deliverTo; document.getElementById('job').value = o.jobRef || '';
+  if (o.status !== 'declined' && o.status !== 'cancelled') document.getElementById('sup').value = o.supplierId;
+  renderLines(); window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+refresh();
+setInterval(() => { if (!document.activeElement || !['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) refresh(); }, 15000);
+</script>
+</body></html>

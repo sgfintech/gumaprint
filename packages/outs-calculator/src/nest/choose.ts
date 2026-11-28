@@ -71,7 +71,6 @@ export interface RouteChoice {
 export function chooseRoute(req: RouteRequest): RouteChoice {
   const rates = req.rates ?? DEFAULT_RATE_BOOK;
   const colors = req.colors ?? 4;
-  const waste = req.wasteExtraRunning ?? 125;
   const parents = req.parents ?? PARENT_SHEETS;
   const presses = req.presses ?? PRESSES;
 
@@ -118,16 +117,19 @@ export function chooseRoute(req: RouteRequest): RouteChoice {
         }
 
         const runningsNeeded = req.quantity / bed.upsPerBed;
+        // Allowance in LARGE sheets (rate book) -> runnings via this route's packing.
+        const waste = req.wasteExtraRunning ?? rates.allowanceLargeSheets.value * pack.count;
         const runningsToBuyExact = runningsNeeded + waste;
         const runningsToBuy = Math.ceil(runningsToBuyExact);
+        const runningsTiered = Math.ceil(runningsNeeded); // tiers on need, not allowance (see quote.ts)
         const parentsExact = runningsToBuyExact / pack.count;
         const parentsToBuy = Math.ceil(parentsExact);
 
         const paperCost = parentsExact * paperRate;
-        const offset = offsetRunCost(runningsToBuy, colors, rates.offsetFirstPer1kPerColor.value, rates.offsetSucceedingPer1kPerColor.value);
-        const die = diecutCost(runningsToBuy, rates.diecutFirstPer1k.value, rates.diecutSucceedingPer1k.value, rates.diecutMinimum.value);
+        const offset = offsetRunCost(runningsTiered, colors, rates.offsetFirstPer1kPerColor.value, rates.offsetSucceedingPer1kPerColor.value);
+        const die = diecutCost(runningsTiered, rates.diecutFirstPer1k.value, rates.diecutSucceedingPer1k.value, rates.diecutMinimum.value);
         const lam = (req.lamination ?? true)
-          ? laminationPlasticCost(bed.height, bed.width, runningsNeeded, rates.lamPlasticPerSqIn.value)
+          ? laminationPlasticCost(bed.height, bed.width, runningsToBuy, rates.lamPlasticPerSqIn.value)
           : 0;
         const routeCost = paperCost + offset + die + lam;
 

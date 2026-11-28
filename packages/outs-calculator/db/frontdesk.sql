@@ -54,11 +54,16 @@ create unique index if not exists fd_message_mid on fd_message (mid) where mid i
 
 -- The approval queue. Anything carrying a number waits here for the
 -- founder's tap; 'auto' replies never land in this table at all.
+--
+-- kind = 'send'  a customer text he approves, and the console sends it
+-- kind = 'task'  something he must do himself (take over a thread); it has
+--                no customer text and approving it is refused.
 create table if not exists fd_draft (
   id            bigserial primary key,
   psid          text not null references fd_thread (psid) on delete cascade,
   created_at    timestamptz not null default now(),
   send_policy   text not null check (send_policy in ('review','hold')),
+  kind          text not null default 'send' check (kind in ('send','task')),
   customer_text text not null,               -- exactly what would be sent
   reason        text,                        -- why it was held
   brief         jsonb,                       -- cost lines, band, stale rates, warnings
@@ -69,6 +74,8 @@ create table if not exists fd_draft (
   sent_text     text                          -- what actually went out, if edited
 );
 create index if not exists fd_draft_pending on fd_draft (status, created_at) where status = 'pending';
+-- Added 2026-11-28 for tables created before the column existed.
+alter table fd_draft add column if not exists kind text not null default 'send';
 
 -- Shop policy: MOQ, lead time, down payment, hours. One row, id = 1.
 -- It lives in the database rather than a file for the same reason the

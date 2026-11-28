@@ -1,0 +1,9640 @@
+[
+ {
+  "source": "Corrugated Shelf Box.ods",
+  "sheet": "Cake_Pastry_Boxes",
+  "row": 6,
+  "title": "STICKERS FOR CORRU BOX PROJECT (PDQ A)",
+  "size": null,
+  "quantity": 5000.0,
+  "price_per_pc": 75.0,
+  "gross": 375000.0,
+  "paper_sheets": 5000.0,
+  "paper_price": 35.0,
+  "paper_cost": 175000.0,
+  "components": {
+   "STICKER LGE": {
+    "qty": 10000.0,
+    "unit": 14.0,
+    "qf": "",
+    "col": "C"
+   },
+   "_D": {
+    "qty": 40000.0,
+    "unit": null,
+    "qf": "=[.E6]*4",
+    "col": "D"
+   },
+   "RUNNING": {
+    "qty": 10000.0,
+    "unit": null,
+    "qf": "=[.C6]",
+    "col": "E"
+   },
+   "CTP": {
+    "qty": 300.0,
+    "unit": 2.0,
+    "qf": "",
+    "col": "F"
+   },
+   "1ST 1K": {
+    "qty": 400.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "G"
+   },
+   "SUCC": {
+    "qty": 300.0,
+    "unit": 10.0,
+    "qf": "",
+    "col": "H"
+   },
+   "BLADE": {
+    "qty": 5000.0,
+    "unit": 3.0,
+    "qf": "",
+    "col": "I"
+   },
+   "DIECUT": {
+    "qty": 8000.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "J"
+   },
+   "LALAMOVE": {
+    "qty": 1000.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "K"
+   },
+   "GLUING": {
+    "qty": 5000.0,
+    "unit": 12.0,
+    "qf": "=[.A6]",
+    "col": "L"
+   },
+   "LAMINATION": {
+    "qty": 5000.0,
+    "unit": 1.08,
+    "qf": "=[.A6]",
+    "col": "M"
+   }
+  },
+  "runnings": 10000.0,
+  "runnings_per_paper": null,
+  "colC": {
+   "v": 10000.0,
+   "f": ""
+  },
+  "outs": 1,
+  "pieces_yield": 10000.0,
+  "runnings_needed": 5000.0,
+  "waste_runnings": 5000.0,
+  "total_cost": 263400.0,
+  "net": 111600.0,
+  "markup_x": 1.42,
+  "unit_cost": 52.68,
+  "cuts_per_paper": 2.0,
+  "pieces": 10000.0,
+  "waste_pct": 1.0,
+  "rates": {
+   "CTP": {
+    "unit": 2.0,
+    "qty": 300.0
+   },
+   "1ST 1K": {
+    "unit": 1.0,
+    "qty": 400.0
+   },
+   "SUCC": {
+    "unit": 10.0,
+    "qty": 300.0
+   },
+   "BLADE": {
+    "unit": 3.0,
+    "qty": 5000.0
+   },
+   "DIECUT": {
+    "unit": 0.0,
+    "qty": 8000.0
+   },
+   "LALAMOVE": {
+    "unit": 4.0,
+    "qty": 1000.0
+   },
+   "GLUING": {
+    "unit": 12.0,
+    "qty": 5000.0
+   },
+   "LAMINATION": {
+    "unit": 1.08,
+    "qty": 5000.0
+   }
+  }
+ },
+ {
+  "source": "Corrugated Shelf Box.ods",
+  "sheet": "Cake_Pastry_Boxes",
+  "row": 14,
+  "title": "PASTRY BOX",
+  "size": "10x10x5",
+  "quantity": 1000.0,
+  "price_per_pc": 55.0,
+  "gross": 55000.0,
+  "paper_sheets": 1100.0,
+  "paper_price": 15.38,
+  "paper_cost": 16918.0,
+  "components": {
+   "Paper 31x43": {
+    "qty": 1100.0,
+    "unit": 0.0,
+    "qf": "=[.E15]*1",
+    "col": "C"
+   },
+   "RUNNING": {
+    "qty": 1100.0,
+    "unit": null,
+    "qf": "=[.B15]*1",
+    "col": "E"
+   },
+   "CTP": {
+    "qty": 400.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "F"
+   },
+   "1ST 1K": {
+    "qty": 400.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "G"
+   },
+   "SUCC": {
+    "qty": 1400.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "H"
+   },
+   "BLADE": {
+    "qty": 3500.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "I"
+   },
+   "DIECUT": {
+    "qty": 300.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "J"
+   },
+   "DIECUT2": {
+    "qty": 150.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "K"
+   },
+   "Emboss": {
+    "qty": 450.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "L"
+   },
+   "Stamping": {
+    "qty": 1100.0,
+    "unit": 0.0,
+    "qf": "=[.C15]",
+    "col": "M"
+   },
+   "Lalamove": {
+    "qty": 1000.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "N"
+   },
+   "GLUING": {
+    "qty": 1100.0,
+    "unit": 0.0,
+    "qf": "=[.C15]",
+    "col": "P"
+   },
+   "Lamination": {
+    "qty": 1100.0,
+    "unit": 1.93,
+    "qf": "=[.E15]",
+    "col": "Q"
+   }
+  },
+  "runnings": 1100.0,
+  "runnings_per_paper": 1.0,
+  "colC": {
+   "v": 1100.0,
+   "f": "=[.E15]*1"
+  },
+  "outs": 1,
+  "pieces_yield": 1100.0,
+  "runnings_needed": 1000.0,
+  "waste_runnings": 100.0,
+  "total_cost": 28591.0,
+  "net": 26409.0,
+  "markup_x": 1.92,
+  "unit_cost": 28.591,
+  "cuts_per_paper": 1.0,
+  "pieces": 1100.0,
+  "waste_pct": 0.1,
+  "rates": {
+   "CTP": {
+    "unit": 4.0,
+    "qty": 400.0
+   },
+   "1ST 1K": {
+    "unit": 4.0,
+    "qty": 400.0
+   },
+   "SUCC": {
+    "unit": 1.0,
+    "qty": 1400.0
+   },
+   "BLADE": {
+    "unit": 1.0,
+    "qty": 3500.0
+   },
+   "DIECUT": {
+    "unit": 1.0,
+    "qty": 300.0
+   },
+   "DIECUT2": {
+    "unit": 1.0,
+    "qty": 150.0
+   },
+   "EMBOSS": {
+    "unit": 0.0,
+    "qty": 450.0
+   },
+   "STAMPING": {
+    "unit": 0.0,
+    "qty": 1100.0
+   },
+   "LALAMOVE": {
+    "unit": 1.0,
+    "qty": 1000.0
+   },
+   "GLUING": {
+    "unit": 0.0,
+    "qty": 1100.0
+   },
+   "LAMINATION": {
+    "unit": 1.93,
+    "qty": 1100.0
+   }
+  }
+ },
+ {
+  "source": "Corrugated Shelf Box.ods",
+  "sheet": "Cake_Pastry_Boxes",
+  "row": 18,
+  "title": "PASTRY BOX",
+  "size": "10x10x5",
+  "quantity": 2000.0,
+  "price_per_pc": 45.0,
+  "gross": 90000.0,
+  "paper_sheets": 2100.0,
+  "paper_price": 15.38,
+  "paper_cost": 32298.0,
+  "components": {
+   "Paper 31x43": {
+    "qty": 2100.0,
+    "unit": 0.0,
+    "qf": "=[.E19]*1",
+    "col": "C"
+   },
+   "RUNNING": {
+    "qty": 2100.0,
+    "unit": null,
+    "qf": "=[.B19]*1",
+    "col": "E"
+   },
+   "CTP": {
+    "qty": 400.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "F"
+   },
+   "1ST 1K": {
+    "qty": 400.0,
+    "unit": 2.0,
+    "qf": "",
+    "col": "G"
+   },
+   "SUCC": {
+    "qty": 1400.0,
+    "unit": 2.0,
+    "qf": "",
+    "col": "H"
+   },
+   "BLADE": {
+    "qty": 3500.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "I"
+   },
+   "DIECUT": {
+    "qty": 300.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "J"
+   },
+   "DIECUT2": {
+    "qty": 150.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "K"
+   },
+   "Emboss": {
+    "qty": 450.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "L"
+   },
+   "Stamping": {
+    "qty": 2100.0,
+    "unit": 0.0,
+    "qf": "=[.C19]",
+    "col": "M"
+   },
+   "Lalamove": {
+    "qty": 1000.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "N"
+   },
+   "GLUING": {
+    "qty": 2100.0,
+    "unit": 0.0,
+    "qf": "=[.C19]",
+    "col": "P"
+   },
+   "Lamination": {
+    "qty": 2100.0,
+    "unit": 1.93,
+    "qf": "=[.E19]",
+    "col": "Q"
+   }
+  },
+  "runnings": 2100.0,
+  "runnings_per_paper": 1.0,
+  "colC": {
+   "v": 2100.0,
+   "f": "=[.E19]*1"
+  },
+  "outs": 1,
+  "pieces_yield": 2100.0,
+  "runnings_needed": 2000.0,
+  "waste_runnings": 100.0,
+  "total_cost": 46501.0,
+  "net": 43499.0,
+  "markup_x": 1.94,
+  "unit_cost": 23.25,
+  "cuts_per_paper": 1.0,
+  "pieces": 2100.0,
+  "waste_pct": 0.05,
+  "rates": {
+   "CTP": {
+    "unit": 4.0,
+    "qty": 400.0
+   },
+   "1ST 1K": {
+    "unit": 2.0,
+    "qty": 400.0
+   },
+   "SUCC": {
+    "unit": 2.0,
+    "qty": 1400.0
+   },
+   "BLADE": {
+    "unit": 1.0,
+    "qty": 3500.0
+   },
+   "DIECUT": {
+    "unit": 1.0,
+    "qty": 300.0
+   },
+   "DIECUT2": {
+    "unit": 1.0,
+    "qty": 150.0
+   },
+   "EMBOSS": {
+    "unit": 0.0,
+    "qty": 450.0
+   },
+   "STAMPING": {
+    "unit": 0.0,
+    "qty": 2100.0
+   },
+   "LALAMOVE": {
+    "unit": 1.0,
+    "qty": 1000.0
+   },
+   "GLUING": {
+    "unit": 0.0,
+    "qty": 2100.0
+   },
+   "LAMINATION": {
+    "unit": 1.93,
+    "qty": 2100.0
+   }
+  }
+ },
+ {
+  "source": "Corrugated Shelf Box.ods",
+  "sheet": "Cake_Pastry_Boxes",
+  "row": 23,
+  "title": "PASTRY BOX",
+  "size": "10x10x5",
+  "quantity": 5000.0,
+  "price_per_pc": 30.0,
+  "gross": 150000.0,
+  "paper_sheets": 5100.0,
+  "paper_price": 15.38,
+  "paper_cost": 78438.0,
+  "components": {
+   "Paper 31x43": {
+    "qty": 5100.0,
+    "unit": 0.0,
+    "qf": "=[.E24]*1",
+    "col": "C"
+   },
+   "RUNNING": {
+    "qty": 5100.0,
+    "unit": null,
+    "qf": "=[.B24]*1",
+    "col": "E"
+   },
+   "CTP": {
+    "qty": 300.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "F"
+   },
+   "1ST 1K": {
+    "qty": 400.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "G"
+   },
+   "SUCC": {
+    "qty": 1400.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "H"
+   },
+   "BLADE": {
+    "qty": 2500.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "I"
+   },
+   "DIECUT": {
+    "qty": 300.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "J"
+   },
+   "DIECUT2": {
+    "qty": 150.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "K"
+   },
+   "Emboss": {
+    "qty": 450.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "L"
+   },
+   "Stamping": {
+    "qty": 5100.0,
+    "unit": 0.0,
+    "qf": "=[.C24]",
+    "col": "M"
+   },
+   "Lalamove": {
+    "qty": 1000.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "N"
+   },
+   "GLUING": {
+    "qty": 5100.0,
+    "unit": 0.0,
+    "qf": "=[.C24]",
+    "col": "P"
+   },
+   "Lamination": {
+    "qty": 5100.0,
+    "unit": 1.93,
+    "qf": "=[.E24]",
+    "col": "Q"
+   }
+  },
+  "runnings": 5100.0,
+  "runnings_per_paper": 1.0,
+  "colC": {
+   "v": 5100.0,
+   "f": "=[.E24]*1"
+  },
+  "outs": 1,
+  "pieces_yield": 5100.0,
+  "runnings_needed": 5000.0,
+  "waste_runnings": 100.0,
+  "total_cost": 99631.0,
+  "net": 50369.0,
+  "markup_x": 1.51,
+  "unit_cost": 19.926,
+  "cuts_per_paper": 1.0,
+  "pieces": 5100.0,
+  "waste_pct": 0.02,
+  "rates": {
+   "CTP": {
+    "unit": 4.0,
+    "qty": 300.0
+   },
+   "1ST 1K": {
+    "unit": 4.0,
+    "qty": 400.0
+   },
+   "SUCC": {
+    "unit": 4.0,
+    "qty": 1400.0
+   },
+   "BLADE": {
+    "unit": 1.0,
+    "qty": 2500.0
+   },
+   "DIECUT": {
+    "unit": 1.0,
+    "qty": 300.0
+   },
+   "DIECUT2": {
+    "unit": 1.0,
+    "qty": 150.0
+   },
+   "EMBOSS": {
+    "unit": 0.0,
+    "qty": 450.0
+   },
+   "STAMPING": {
+    "unit": 0.0,
+    "qty": 5100.0
+   },
+   "LALAMOVE": {
+    "unit": 0.0,
+    "qty": 1000.0
+   },
+   "GLUING": {
+    "unit": 0.0,
+    "qty": 5100.0
+   },
+   "LAMINATION": {
+    "unit": 1.93,
+    "qty": 5100.0
+   }
+  }
+ },
+ {
+  "source": "Corrugated Shelf Box.ods",
+  "sheet": "Cake_Pastry_Boxes",
+  "row": 28,
+  "title": "PASTRY BOX",
+  "size": "10x10x5",
+  "quantity": 10000.0,
+  "price_per_pc": 28.0,
+  "gross": 280000.0,
+  "paper_sheets": 10100.0,
+  "paper_price": 15.38,
+  "paper_cost": 155338.0,
+  "components": {
+   "Paper 31x43": {
+    "qty": 10100.0,
+    "unit": 0.0,
+    "qf": "=[.E29]*1",
+    "col": "C"
+   },
+   "RUNNING": {
+    "qty": 10100.0,
+    "unit": null,
+    "qf": "=[.B29]*1",
+    "col": "E"
+   },
+   "CTP": {
+    "qty": 300.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "F"
+   },
+   "1ST 1K": {
+    "qty": 400.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "G"
+   },
+   "SUCC": {
+    "qty": 1400.0,
+    "unit": 9.0,
+    "qf": "",
+    "col": "H"
+   },
+   "BLADE": {
+    "qty": 2500.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "I"
+   },
+   "DIECUT": {
+    "qty": 300.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "J"
+   },
+   "DIECUT2": {
+    "qty": 150.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "K"
+   },
+   "Emboss": {
+    "qty": 450.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "L"
+   },
+   "Stamping": {
+    "qty": 10100.0,
+    "unit": 0.0,
+    "qf": "=[.C29]",
+    "col": "M"
+   },
+   "Lalamove": {
+    "qty": 1000.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "N"
+   },
+   "GLUING": {
+    "qty": 10100.0,
+    "unit": 0.0,
+    "qf": "=[.C29]",
+    "col": "P"
+   },
+   "Lamination": {
+    "qty": 10100.0,
+    "unit": 1.93,
+    "qf": "=[.E29]",
+    "col": "Q"
+   }
+  },
+  "runnings": 10100.0,
+  "runnings_per_paper": 1.0,
+  "colC": {
+   "v": 10100.0,
+   "f": "=[.E29]*1"
+  },
+  "outs": 1,
+  "pieces_yield": 10100.0,
+  "runnings_needed": 10000.0,
+  "waste_runnings": 100.0,
+  "total_cost": 193181.0,
+  "net": 86819.0,
+  "markup_x": 1.45,
+  "unit_cost": 19.318,
+  "cuts_per_paper": 1.0,
+  "pieces": 10100.0,
+  "waste_pct": 0.01,
+  "rates": {
+   "CTP": {
+    "unit": 4.0,
+    "qty": 300.0
+   },
+   "1ST 1K": {
+    "unit": 4.0,
+    "qty": 400.0
+   },
+   "SUCC": {
+    "unit": 9.0,
+    "qty": 1400.0
+   },
+   "BLADE": {
+    "unit": 1.0,
+    "qty": 2500.0
+   },
+   "DIECUT": {
+    "unit": 1.0,
+    "qty": 300.0
+   },
+   "DIECUT2": {
+    "unit": 1.0,
+    "qty": 150.0
+   },
+   "EMBOSS": {
+    "unit": 0.0,
+    "qty": 450.0
+   },
+   "STAMPING": {
+    "unit": 0.0,
+    "qty": 10100.0
+   },
+   "LALAMOVE": {
+    "unit": 0.0,
+    "qty": 1000.0
+   },
+   "GLUING": {
+    "unit": 0.0,
+    "qty": 10100.0
+   },
+   "LAMINATION": {
+    "unit": 1.93,
+    "qty": 10100.0
+   }
+  }
+ },
+ {
+  "source": "Corrugated Shelf Box.ods",
+  "sheet": "Cake_Pastry_Boxes",
+  "row": 93,
+  "title": "Soap box",
+  "size": "12x6x6",
+  "quantity": 2000.0,
+  "price_per_pc": 20.0,
+  "gross": 40000.0,
+  "paper_sheets": 550.0,
+  "paper_price": 13.25,
+  "paper_cost": 7287.5,
+  "components": {
+   "Paper LGE": {
+    "qty": 2200.0,
+    "unit": 0.0,
+    "qf": "=[.E94]*2",
+    "col": "C"
+   },
+   "_E": {
+    "qty": 1100.0,
+    "unit": null,
+    "qf": "=[.B94]*2",
+    "col": "E"
+   },
+   "RUNNING": {
+    "qty": 1100.0,
+    "unit": null,
+    "qf": "=[.E94]",
+    "col": "F"
+   },
+   "CTP": {
+    "qty": 280.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "G"
+   },
+   "1ST 1K": {
+    "qty": 400.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "H"
+   },
+   "SUCC": {
+    "qty": 800.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "I"
+   },
+   "BLADE": {
+    "qty": 3500.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "J"
+   },
+   "DIECUT": {
+    "qty": 350.0,
+    "unit": 2.0,
+    "qf": "",
+    "col": "K"
+   },
+   "DIECUT2": {
+    "qty": 150.0,
+    "unit": 2.0,
+    "qf": "",
+    "col": "L"
+   },
+   "Emboss": {
+    "qty": 450.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "M"
+   },
+   "Stamping": {
+    "qty": 2200.0,
+    "unit": 0.0,
+    "qf": "=[.C94]",
+    "col": "N"
+   },
+   "Cliche": {
+    "qty": 500.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "O"
+   },
+   "GLUING": {
+    "qty": 2200.0,
+    "unit": 0.35,
+    "qf": "=[.C94]",
+    "col": "P"
+   },
+   "Lamination": {
+    "qty": 1100.0,
+    "unit": 2.6,
+    "qf": "=[.E94]",
+    "col": "Q"
+   }
+  },
+  "runnings": 1100.0,
+  "runnings_per_paper": null,
+  "colC": {
+   "v": 2200.0,
+   "f": "=[.E94]*2"
+  },
+  "outs": 2.0,
+  "pieces_yield": 2200.0,
+  "runnings_needed": 1000.0,
+  "waste_runnings": 100.0,
+  "total_cost": 18137.5,
+  "net": 21862.5,
+  "markup_x": 2.21,
+  "unit_cost": 9.069,
+  "cuts_per_paper": 2.0,
+  "pieces": 2200.0,
+  "waste_pct": 0.1,
+  "rates": {
+   "CTP": {
+    "unit": 4.0,
+    "qty": 280.0
+   },
+   "1ST 1K": {
+    "unit": 4.0,
+    "qty": 400.0
+   },
+   "SUCC": {
+    "unit": 0.0,
+    "qty": 800.0
+   },
+   "BLADE": {
+    "unit": 1.0,
+    "qty": 3500.0
+   },
+   "DIECUT": {
+    "unit": 2.0,
+    "qty": 350.0
+   },
+   "DIECUT2": {
+    "unit": 2.0,
+    "qty": 150.0
+   },
+   "EMBOSS": {
+    "unit": 0.0,
+    "qty": 450.0
+   },
+   "STAMPING": {
+    "unit": 0.0,
+    "qty": 2200.0
+   },
+   "CLICHE": {
+    "unit": 0.0,
+    "qty": 500.0
+   },
+   "GLUING": {
+    "unit": 0.35,
+    "qty": 2200.0
+   },
+   "LAMINATION": {
+    "unit": 2.6,
+    "qty": 1100.0
+   }
+  }
+ },
+ {
+  "source": "Corrugated Shelf Box.ods",
+  "sheet": "Cake_Pastry_Boxes",
+  "row": 101,
+  "title": "Soap box",
+  "size": "12x6x6",
+  "quantity": 2000.0,
+  "price_per_pc": 18.0,
+  "gross": 36000.0,
+  "paper_sheets": 550.0,
+  "paper_price": 14.88,
+  "paper_cost": 8184.0,
+  "components": {
+   "Paper LGE": {
+    "qty": 2200.0,
+    "unit": 0.0,
+    "qf": "=[.E102]*2",
+    "col": "C"
+   },
+   "_E": {
+    "qty": 1100.0,
+    "unit": null,
+    "qf": "=[.B102]*2",
+    "col": "E"
+   },
+   "RUNNING": {
+    "qty": 1100.0,
+    "unit": null,
+    "qf": "=[.E102]",
+    "col": "F"
+   },
+   "CTP": {
+    "qty": 280.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "G"
+   },
+   "1ST 1K": {
+    "qty": 400.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "H"
+   },
+   "SUCC": {
+    "qty": 800.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "I"
+   },
+   "BLADE": {
+    "qty": null,
+    "unit": 1.0,
+    "qf": "",
+    "col": "J"
+   },
+   "DIECUT": {
+    "qty": 350.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "K"
+   },
+   "DIECUT2": {
+    "qty": 150.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "L"
+   },
+   "Emboss": {
+    "qty": 450.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "M"
+   },
+   "Stamping": {
+    "qty": 2200.0,
+    "unit": 0.0,
+    "qf": "=[.C102]",
+    "col": "N"
+   },
+   "Cliche": {
+    "qty": 500.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "O"
+   },
+   "GLUING": {
+    "qty": 2200.0,
+    "unit": 0.75,
+    "qf": "=[.C102]",
+    "col": "P"
+   },
+   "Lamination": {
+    "qty": 1100.0,
+    "unit": 2.6,
+    "qf": "=[.E102]",
+    "col": "Q"
+   }
+  },
+  "runnings": 1100.0,
+  "runnings_per_paper": null,
+  "colC": {
+   "v": 2200.0,
+   "f": "=[.E102]*2"
+  },
+  "outs": 2.0,
+  "pieces_yield": 2200.0,
+  "runnings_needed": 1000.0,
+  "waste_runnings": 100.0,
+  "total_cost": 15914.0,
+  "net": 20086.0,
+  "markup_x": 2.26,
+  "unit_cost": 7.957,
+  "cuts_per_paper": 2.0,
+  "pieces": 2200.0,
+  "waste_pct": 0.1,
+  "rates": {
+   "CTP": {
+    "unit": 4.0,
+    "qty": 280.0
+   },
+   "1ST 1K": {
+    "unit": 4.0,
+    "qty": 400.0
+   },
+   "SUCC": {
+    "unit": 0.0,
+    "qty": 800.0
+   },
+   "BLADE": {
+    "unit": 1.0,
+    "qty": null
+   },
+   "DIECUT": {
+    "unit": 1.0,
+    "qty": 350.0
+   },
+   "DIECUT2": {
+    "unit": 1.0,
+    "qty": 150.0
+   },
+   "EMBOSS": {
+    "unit": 0.0,
+    "qty": 450.0
+   },
+   "STAMPING": {
+    "unit": 0.0,
+    "qty": 2200.0
+   },
+   "CLICHE": {
+    "unit": 0.0,
+    "qty": 500.0
+   },
+   "GLUING": {
+    "unit": 0.75,
+    "qty": 2200.0
+   },
+   "LAMINATION": {
+    "unit": 2.6,
+    "qty": 1100.0
+   }
+  }
+ },
+ {
+  "source": "Corrugated Shelf Box.ods",
+  "sheet": "Cake_Pastry_Boxes",
+  "row": 109,
+  "title": "ShoExpress Box",
+  "size": "7.9X7.47X2",
+  "quantity": 1000.0,
+  "price_per_pc": 27.0,
+  "gross": 27000.0,
+  "paper_sheets": 375.0,
+  "paper_price": 20.3,
+  "paper_cost": 7612.5,
+  "components": {
+   "Paper LGE": {
+    "qty": 1125.0,
+    "unit": 0.0,
+    "qf": "=[.F112]*1",
+    "col": "C"
+   },
+   "Bedding": {
+    "qty": 100.0,
+    "unit": 17.0,
+    "qf": "",
+    "col": "D"
+   },
+   "_E": {
+    "qty": 1200.0,
+    "unit": 17.0,
+    "qf": "=[.B157]*12",
+    "col": "E"
+   },
+   "_F": {
+    "qty": 1125.0,
+    "unit": null,
+    "qf": "=[.B112]*3",
+    "col": "F"
+   },
+   "RUNNING": {
+    "qty": 1125.0,
+    "unit": null,
+    "qf": "=[.F112]",
+    "col": "G"
+   },
+   "CTP": {
+    "qty": 280.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "H"
+   },
+   "1ST 1K": {
+    "qty": 400.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "I"
+   },
+   "SUCC": {
+    "qty": 800.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "J"
+   },
+   "BLADE": {
+    "qty": 3000.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "K"
+   },
+   "DIECUT": {
+    "qty": 350.0,
+    "unit": 2.0,
+    "qf": "",
+    "col": "L"
+   },
+   "DIECUT2": {
+    "qty": 150.0,
+    "unit": 2.0,
+    "qf": "",
+    "col": "M"
+   },
+   "Emboss": {
+    "qty": 450.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "N"
+   },
+   "Stamping": {
+    "qty": 1125.0,
+    "unit": 0.0,
+    "qf": "=[.C112]",
+    "col": "O"
+   },
+   "Cliche": {
+    "qty": 500.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "P"
+   },
+   "GLUING": {
+    "qty": 1125.0,
+    "unit": 0.35,
+    "qf": "=[.C112]",
+    "col": "Q"
+   },
+   "Lamination": {
+    "qty": 1125.0,
+    "unit": 2.36,
+    "qf": "=[.F112]",
+    "col": "R"
+   }
+  },
+  "runnings": 1125.0,
+  "runnings_per_paper": null,
+  "colC": {
+   "v": 1125.0,
+   "f": "=[.F112]*1"
+  },
+  "outs": 1,
+  "pieces_yield": 1125.0,
+  "runnings_needed": 1000.0,
+  "waste_runnings": 125.0,
+  "total_cost": 37781.25,
+  "net": -10781.25,
+  "markup_x": 0.71,
+  "unit_cost": 37.781,
+  "cuts_per_paper": 3.0,
+  "pieces": 1125.0,
+  "waste_pct": 0.125,
+  "rates": {
+   "BEDDING": {
+    "unit": 17.0,
+    "qty": 100.0
+   },
+   "CTP": {
+    "unit": 4.0,
+    "qty": 280.0
+   },
+   "1ST 1K": {
+    "unit": 4.0,
+    "qty": 400.0
+   },
+   "SUCC": {
+    "unit": 0.0,
+    "qty": 800.0
+   },
+   "BLADE": {
+    "unit": 1.0,
+    "qty": 3000.0
+   },
+   "DIECUT": {
+    "unit": 2.0,
+    "qty": 350.0
+   },
+   "DIECUT2": {
+    "unit": 2.0,
+    "qty": 150.0
+   },
+   "EMBOSS": {
+    "unit": 0.0,
+    "qty": 450.0
+   },
+   "STAMPING": {
+    "unit": 0.0,
+    "qty": 1125.0
+   },
+   "CLICHE": {
+    "unit": 0.0,
+    "qty": 500.0
+   },
+   "GLUING": {
+    "unit": 0.35,
+    "qty": 1125.0
+   },
+   "LAMINATION": {
+    "unit": 2.36,
+    "qty": 1125.0
+   }
+  }
+ },
+ {
+  "source": "Corrugated Shelf Box.ods",
+  "sheet": "Cake_Pastry_Boxes",
+  "row": 117,
+  "title": "Cake Box",
+  "size": "11x9x3",
+  "quantity": 2000.0,
+  "price_per_pc": 40.0,
+  "gross": 80000.0,
+  "paper_sheets": 2100.0,
+  "paper_price": 12.0,
+  "paper_cost": 25200.0,
+  "components": {
+   "Paper LGE": {
+    "qty": 2100.0,
+    "unit": 0.0,
+    "qf": "=[.E127]*1",
+    "col": "C"
+   },
+   "_E": {
+    "qty": 2100.0,
+    "unit": null,
+    "qf": "=[.B127]*1",
+    "col": "E"
+   },
+   "RUNNING": {
+    "qty": 2100.0,
+    "unit": null,
+    "qf": "=[.E127]",
+    "col": "F"
+   },
+   "CTP": {
+    "qty": 280.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "G"
+   },
+   "1ST 1K": {
+    "qty": 400.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "H"
+   },
+   "SUCC": {
+    "qty": 800.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "I"
+   },
+   "BLADE": {
+    "qty": 4000.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "J"
+   },
+   "DIECUT": {
+    "qty": 350.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "K"
+   },
+   "DIECUT2": {
+    "qty": 150.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "L"
+   },
+   "Emboss": {
+    "qty": 450.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "M"
+   },
+   "Stamping": {
+    "qty": 2100.0,
+    "unit": 0.0,
+    "qf": "=[.C127]",
+    "col": "N"
+   },
+   "Cliche": {
+    "qty": 500.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "O"
+   },
+   "GLUING": {
+    "qty": 2100.0,
+    "unit": 0.35,
+    "qf": "=[.C127]",
+    "col": "P"
+   },
+   "Lamination": {
+    "qty": 2100.0,
+    "unit": 4.83,
+    "qf": "=[.E127]",
+    "col": "Q"
+   }
+  },
+  "runnings": 2100.0,
+  "runnings_per_paper": null,
+  "colC": {
+   "v": 2100.0,
+   "f": "=[.E127]*1"
+  },
+  "outs": 1,
+  "pieces_yield": 2100.0,
+  "runnings_needed": 2000.0,
+  "waste_runnings": 100.0,
+  "total_cost": 46498.0,
+  "net": 33502.0,
+  "markup_x": 1.72,
+  "unit_cost": 23.249,
+  "cuts_per_paper": 1.0,
+  "pieces": 2100.0,
+  "waste_pct": 0.05,
+  "rates": {
+   "CTP": {
+    "unit": 4.0,
+    "qty": 280.0
+   },
+   "1ST 1K": {
+    "unit": 4.0,
+    "qty": 400.0
+   },
+   "SUCC": {
+    "unit": 4.0,
+    "qty": 800.0
+   },
+   "BLADE": {
+    "unit": 1.0,
+    "qty": 4000.0
+   },
+   "DIECUT": {
+    "unit": 1.0,
+    "qty": 350.0
+   },
+   "DIECUT2": {
+    "unit": 1.0,
+    "qty": 150.0
+   },
+   "EMBOSS": {
+    "unit": 0.0,
+    "qty": 450.0
+   },
+   "STAMPING": {
+    "unit": 0.0,
+    "qty": 2100.0
+   },
+   "CLICHE": {
+    "unit": 0.0,
+    "qty": 500.0
+   },
+   "GLUING": {
+    "unit": 0.35,
+    "qty": 2100.0
+   },
+   "LAMINATION": {
+    "unit": 4.83,
+    "qty": 2100.0
+   }
+  }
+ },
+ {
+  "source": "Corrugated Shelf Box.ods",
+  "sheet": "Cake_Pastry_Boxes",
+  "row": 122,
+  "title": "Cake Box",
+  "size": "11x9x3",
+  "quantity": 5000.0,
+  "price_per_pc": 35.0,
+  "gross": 175000.0,
+  "paper_sheets": 5100.0,
+  "paper_price": 12.0,
+  "paper_cost": 61200.0,
+  "components": {
+   "Paper LGE": {
+    "qty": 5100.0,
+    "unit": 0.0,
+    "qf": "=[.E132]*1",
+    "col": "C"
+   },
+   "_E": {
+    "qty": 5100.0,
+    "unit": null,
+    "qf": "=[.B132]*1",
+    "col": "E"
+   },
+   "RUNNING": {
+    "qty": 5100.0,
+    "unit": null,
+    "qf": "=[.E132]",
+    "col": "F"
+   },
+   "CTP": {
+    "qty": 280.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "G"
+   },
+   "1ST 1K": {
+    "qty": 400.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "H"
+   },
+   "SUCC": {
+    "qty": 800.0,
+    "unit": 10.0,
+    "qf": "",
+    "col": "I"
+   },
+   "BLADE": {
+    "qty": 4000.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "J"
+   },
+   "DIECUT": {
+    "qty": 350.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "K"
+   },
+   "DIECUT2": {
+    "qty": 150.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "L"
+   },
+   "Emboss": {
+    "qty": 450.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "M"
+   },
+   "Stamping": {
+    "qty": 5100.0,
+    "unit": 0.0,
+    "qf": "=[.C132]",
+    "col": "N"
+   },
+   "Cliche": {
+    "qty": 500.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "O"
+   },
+   "GLUING": {
+    "qty": 5100.0,
+    "unit": 0.35,
+    "qf": "=[.C132]",
+    "col": "P"
+   },
+   "Lamination": {
+    "qty": 5100.0,
+    "unit": 4.83,
+    "qf": "=[.E132]",
+    "col": "Q"
+   }
+  },
+  "runnings": 5100.0,
+  "runnings_per_paper": null,
+  "colC": {
+   "v": 5100.0,
+   "f": "=[.E132]*1"
+  },
+  "outs": 1,
+  "pieces_yield": 5100.0,
+  "runnings_needed": 5000.0,
+  "waste_runnings": 100.0,
+  "total_cost": 102838.0,
+  "net": 72162.0,
+  "markup_x": 1.7,
+  "unit_cost": 20.568,
+  "cuts_per_paper": 1.0,
+  "pieces": 5100.0,
+  "waste_pct": 0.02,
+  "rates": {
+   "CTP": {
+    "unit": 4.0,
+    "qty": 280.0
+   },
+   "1ST 1K": {
+    "unit": 4.0,
+    "qty": 400.0
+   },
+   "SUCC": {
+    "unit": 10.0,
+    "qty": 800.0
+   },
+   "BLADE": {
+    "unit": 1.0,
+    "qty": 4000.0
+   },
+   "DIECUT": {
+    "unit": 1.0,
+    "qty": 350.0
+   },
+   "DIECUT2": {
+    "unit": 1.0,
+    "qty": 150.0
+   },
+   "EMBOSS": {
+    "unit": 0.0,
+    "qty": 450.0
+   },
+   "STAMPING": {
+    "unit": 0.0,
+    "qty": 5100.0
+   },
+   "CLICHE": {
+    "unit": 0.0,
+    "qty": 500.0
+   },
+   "GLUING": {
+    "unit": 0.35,
+    "qty": 5100.0
+   },
+   "LAMINATION": {
+    "unit": 4.83,
+    "qty": 5100.0
+   }
+  }
+ },
+ {
+  "source": "Corrugated Shelf Box.ods",
+  "sheet": "Cake_Pastry_Boxes",
+  "row": 137,
+  "title": "Cake Box",
+  "size": "12x12x3.5",
+  "quantity": 1000.0,
+  "price_per_pc": 40.0,
+  "gross": 40000.0,
+  "paper_sheets": 1100.0,
+  "paper_price": 11.8,
+  "paper_cost": 12980.0,
+  "components": {
+   "Paper LGE": {
+    "qty": 1100.0,
+    "unit": 0.0,
+    "qf": "=[.E148]*1",
+    "col": "C"
+   },
+   "_E": {
+    "qty": 1100.0,
+    "unit": null,
+    "qf": "=[.B148]*1",
+    "col": "E"
+   },
+   "RUNNING": {
+    "qty": 1100.0,
+    "unit": null,
+    "qf": "=[.E148]",
+    "col": "F"
+   },
+   "CTP": {
+    "qty": 280.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "G"
+   },
+   "1ST 1K": {
+    "qty": 400.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "H"
+   },
+   "SUCC": {
+    "qty": 1200.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "I"
+   },
+   "BLADE": {
+    "qty": 3000.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "J"
+   },
+   "DIECUT": {
+    "qty": 350.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "K"
+   },
+   "DIECUT2": {
+    "qty": 150.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "L"
+   },
+   "Emboss": {
+    "qty": 450.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "M"
+   },
+   "Stamping": {
+    "qty": 1100.0,
+    "unit": 0.0,
+    "qf": "=[.C148]",
+    "col": "N"
+   },
+   "Cliche": {
+    "qty": 500.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "O"
+   },
+   "GLUING": {
+    "qty": 1100.0,
+    "unit": 0.0,
+    "qf": "=[.C148]",
+    "col": "P"
+   },
+   "Lamination": {
+    "qty": 1100.0,
+    "unit": 5.03,
+    "qf": "=[.E148]",
+    "col": "Q"
+   }
+  },
+  "runnings": 1100.0,
+  "runnings_per_paper": null,
+  "colC": {
+   "v": 1100.0,
+   "f": "=[.E148]*1"
+  },
+  "outs": 1,
+  "pieces_yield": 1100.0,
+  "runnings_needed": 1000.0,
+  "waste_runnings": 100.0,
+  "total_cost": 24733.0,
+  "net": 15267.0,
+  "markup_x": 1.62,
+  "unit_cost": 24.733,
+  "cuts_per_paper": 1.0,
+  "pieces": 1100.0,
+  "waste_pct": 0.1,
+  "rates": {
+   "CTP": {
+    "unit": 4.0,
+    "qty": 280.0
+   },
+   "1ST 1K": {
+    "unit": 4.0,
+    "qty": 400.0
+   },
+   "SUCC": {
+    "unit": 0.0,
+    "qty": 1200.0
+   },
+   "BLADE": {
+    "unit": 1.0,
+    "qty": 3000.0
+   },
+   "DIECUT": {
+    "unit": 1.0,
+    "qty": 350.0
+   },
+   "DIECUT2": {
+    "unit": 1.0,
+    "qty": 150.0
+   },
+   "EMBOSS": {
+    "unit": 0.0,
+    "qty": 450.0
+   },
+   "STAMPING": {
+    "unit": 0.0,
+    "qty": 1100.0
+   },
+   "CLICHE": {
+    "unit": 0.0,
+    "qty": 500.0
+   },
+   "GLUING": {
+    "unit": 0.0,
+    "qty": 1100.0
+   },
+   "LAMINATION": {
+    "unit": 5.03,
+    "qty": 1100.0
+   }
+  }
+ },
+ {
+  "source": "Corrugated Shelf Box.ods",
+  "sheet": "Cake_Pastry_Boxes",
+  "row": 141,
+  "title": "Cake Box",
+  "size": "12x12x3.5",
+  "quantity": 5000.0,
+  "price_per_pc": 35.0,
+  "gross": 175000.0,
+  "paper_sheets": 5100.0,
+  "paper_price": 11.8,
+  "paper_cost": 60180.0,
+  "components": {
+   "Paper LGE": {
+    "qty": 5100.0,
+    "unit": 0.0,
+    "qf": "=[.E152]*1",
+    "col": "C"
+   },
+   "_E": {
+    "qty": 5100.0,
+    "unit": null,
+    "qf": "=[.B152]*1",
+    "col": "E"
+   },
+   "RUNNING": {
+    "qty": 5100.0,
+    "unit": null,
+    "qf": "=[.E152]",
+    "col": "F"
+   },
+   "CTP": {
+    "qty": 280.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "G"
+   },
+   "1ST 1K": {
+    "qty": 400.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "H"
+   },
+   "SUCC": {
+    "qty": 1200.0,
+    "unit": 5.0,
+    "qf": "",
+    "col": "I"
+   },
+   "BLADE": {
+    "qty": 3000.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "J"
+   },
+   "DIECUT": {
+    "qty": 350.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "K"
+   },
+   "DIECUT2": {
+    "qty": 150.0,
+    "unit": 5.0,
+    "qf": "",
+    "col": "L"
+   },
+   "Emboss": {
+    "qty": 450.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "M"
+   },
+   "Stamping": {
+    "qty": 5100.0,
+    "unit": 0.0,
+    "qf": "=[.C152]",
+    "col": "N"
+   },
+   "Cliche": {
+    "qty": 500.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "O"
+   },
+   "GLUING": {
+    "qty": 5100.0,
+    "unit": 0.0,
+    "qf": "=[.C152]",
+    "col": "P"
+   },
+   "Lamination": {
+    "qty": 5100.0,
+    "unit": 5.03,
+    "qf": "=[.E152]",
+    "col": "Q"
+   }
+  },
+  "runnings": 5100.0,
+  "runnings_per_paper": null,
+  "colC": {
+   "v": 5100.0,
+   "f": "=[.E152]*1"
+  },
+  "outs": 1,
+  "pieces_yield": 5100.0,
+  "runnings_needed": 5000.0,
+  "waste_runnings": 100.0,
+  "total_cost": 98653.0,
+  "net": 76347.0,
+  "markup_x": 1.77,
+  "unit_cost": 19.731,
+  "cuts_per_paper": 1.0,
+  "pieces": 5100.0,
+  "waste_pct": 0.02,
+  "rates": {
+   "CTP": {
+    "unit": 4.0,
+    "qty": 280.0
+   },
+   "1ST 1K": {
+    "unit": 4.0,
+    "qty": 400.0
+   },
+   "SUCC": {
+    "unit": 5.0,
+    "qty": 1200.0
+   },
+   "BLADE": {
+    "unit": 1.0,
+    "qty": 3000.0
+   },
+   "DIECUT": {
+    "unit": 1.0,
+    "qty": 350.0
+   },
+   "DIECUT2": {
+    "unit": 5.0,
+    "qty": 150.0
+   },
+   "EMBOSS": {
+    "unit": 0.0,
+    "qty": 450.0
+   },
+   "STAMPING": {
+    "unit": 0.0,
+    "qty": 5100.0
+   },
+   "CLICHE": {
+    "unit": 0.0,
+    "qty": 500.0
+   },
+   "GLUING": {
+    "unit": 0.0,
+    "qty": 5100.0
+   },
+   "LAMINATION": {
+    "unit": 5.03,
+    "qty": 5100.0
+   }
+  }
+ },
+ {
+  "source": "Corrugated Shelf Box.ods",
+  "sheet": "Cake_Pastry_Boxes",
+  "row": 152,
+  "title": "Mae Belle Box",
+  "size": "12x12x3.5",
+  "quantity": 4000.0,
+  "price_per_pc": 12.0,
+  "gross": 48000.0,
+  "paper_sheets": 1100.0,
+  "paper_price": 13.7,
+  "paper_cost": 15070.0,
+  "components": {
+   "Paper LGE": {
+    "qty": 4400.0,
+    "unit": 0.0,
+    "qf": "=[.E165]*2",
+    "col": "C"
+   },
+   "_E": {
+    "qty": 2200.0,
+    "unit": null,
+    "qf": "=[.B165]*2",
+    "col": "E"
+   },
+   "RUNNING": {
+    "qty": 2200.0,
+    "unit": null,
+    "qf": "=[.E165]",
+    "col": "F"
+   },
+   "CTP": {
+    "qty": 280.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "G"
+   },
+   "1ST 1K": {
+    "qty": 400.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "H"
+   },
+   "SUCC": {
+    "qty": 800.0,
+    "unit": 2.0,
+    "qf": "",
+    "col": "I"
+   },
+   "BLADE": {
+    "qty": 3000.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "J"
+   },
+   "DIECUT": {
+    "qty": 350.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "K"
+   },
+   "DIECUT2": {
+    "qty": 150.0,
+    "unit": 2.0,
+    "qf": "",
+    "col": "L"
+   },
+   "Emboss": {
+    "qty": 450.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "M"
+   },
+   "Stamping": {
+    "qty": 4400.0,
+    "unit": 0.0,
+    "qf": "=[.C165]",
+    "col": "N"
+   },
+   "Lalamove": {
+    "qty": 500.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "O"
+   },
+   "GLUING": {
+    "qty": 4400.0,
+    "unit": 0.4,
+    "qf": "=[.C165]",
+    "col": "P"
+   },
+   "Lamination": {
+    "qty": 2200.0,
+    "unit": 0.94,
+    "qf": "=[.E165]",
+    "col": "Q"
+   }
+  },
+  "runnings": 2200.0,
+  "runnings_per_paper": null,
+  "colC": {
+   "v": 4400.0,
+   "f": "=[.E165]*2"
+  },
+  "outs": 2.0,
+  "pieces_yield": 4400.0,
+  "runnings_needed": 2000.0,
+  "waste_runnings": 200.0,
+  "total_cost": 27368.0,
+  "net": 20632.0,
+  "markup_x": 1.75,
+  "unit_cost": 6.842,
+  "cuts_per_paper": 2.0,
+  "pieces": 4400.0,
+  "waste_pct": 0.1,
+  "rates": {
+   "CTP": {
+    "unit": 4.0,
+    "qty": 280.0
+   },
+   "1ST 1K": {
+    "unit": 4.0,
+    "qty": 400.0
+   },
+   "SUCC": {
+    "unit": 2.0,
+    "qty": 800.0
+   },
+   "BLADE": {
+    "unit": 1.0,
+    "qty": 3000.0
+   },
+   "DIECUT": {
+    "unit": 1.0,
+    "qty": 350.0
+   },
+   "DIECUT2": {
+    "unit": 2.0,
+    "qty": 150.0
+   },
+   "EMBOSS": {
+    "unit": 0.0,
+    "qty": 450.0
+   },
+   "STAMPING": {
+    "unit": 0.0,
+    "qty": 4400.0
+   },
+   "LALAMOVE": {
+    "unit": 1.0,
+    "qty": 500.0
+   },
+   "GLUING": {
+    "unit": 0.4,
+    "qty": 4400.0
+   },
+   "LAMINATION": {
+    "unit": 0.94,
+    "qty": 2200.0
+   }
+  }
+ },
+ {
+  "source": "Corrugated Shelf Box.ods",
+  "sheet": "Cake_Pastry_Boxes",
+  "row": 160,
+  "title": "Mae Belle Box",
+  "size": "7x6x2 in",
+  "quantity": 2000.0,
+  "price_per_pc": 21.0,
+  "gross": 42000.0,
+  "paper_sheets": 550.0,
+  "paper_price": 13.7,
+  "paper_cost": 7535.0,
+  "components": {
+   "Paper LGE": {
+    "qty": 2200.0,
+    "unit": 0.0,
+    "qf": "=[.E173]*1",
+    "col": "C"
+   },
+   "_E": {
+    "qty": 2200.0,
+    "unit": null,
+    "qf": "=[.B173]*4",
+    "col": "E"
+   },
+   "RUNNING": {
+    "qty": 2200.0,
+    "unit": null,
+    "qf": "=[.E173]",
+    "col": "F"
+   },
+   "CTP": {
+    "qty": 280.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "G"
+   },
+   "1ST 1K": {
+    "qty": 400.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "H"
+   },
+   "SUCC": {
+    "qty": 800.0,
+    "unit": 2.0,
+    "qf": "",
+    "col": "I"
+   },
+   "BLADE": {
+    "qty": 3000.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "J"
+   },
+   "DIECUT": {
+    "qty": 350.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "K"
+   },
+   "DIECUT2": {
+    "qty": 150.0,
+    "unit": 2.0,
+    "qf": "",
+    "col": "L"
+   },
+   "Emboss": {
+    "qty": 450.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "M"
+   },
+   "Stamping": {
+    "qty": 2200.0,
+    "unit": 0.0,
+    "qf": "=[.C173]",
+    "col": "N"
+   },
+   "Lalamove": {
+    "qty": 500.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "O"
+   },
+   "GLUING": {
+    "qty": 2200.0,
+    "unit": 0.4,
+    "qf": "=[.C173]",
+    "col": "P"
+   },
+   "Lamination": {
+    "qty": 2200.0,
+    "unit": 2.16,
+    "qf": "=[.E173]",
+    "col": "Q"
+   }
+  },
+  "runnings": 2200.0,
+  "runnings_per_paper": null,
+  "colC": {
+   "v": 2200.0,
+   "f": "=[.E173]*1"
+  },
+  "outs": 1,
+  "pieces_yield": 2200.0,
+  "runnings_needed": 2000.0,
+  "waste_runnings": 200.0,
+  "total_cost": 21637.0,
+  "net": 20363.0,
+  "markup_x": 1.94,
+  "unit_cost": 10.819,
+  "cuts_per_paper": 4.0,
+  "pieces": 2200.0,
+  "waste_pct": 0.1,
+  "rates": {
+   "CTP": {
+    "unit": 4.0,
+    "qty": 280.0
+   },
+   "1ST 1K": {
+    "unit": 4.0,
+    "qty": 400.0
+   },
+   "SUCC": {
+    "unit": 2.0,
+    "qty": 800.0
+   },
+   "BLADE": {
+    "unit": 1.0,
+    "qty": 3000.0
+   },
+   "DIECUT": {
+    "unit": 1.0,
+    "qty": 350.0
+   },
+   "DIECUT2": {
+    "unit": 2.0,
+    "qty": 150.0
+   },
+   "EMBOSS": {
+    "unit": 0.0,
+    "qty": 450.0
+   },
+   "STAMPING": {
+    "unit": 0.0,
+    "qty": 2200.0
+   },
+   "LALAMOVE": {
+    "unit": 1.0,
+    "qty": 500.0
+   },
+   "GLUING": {
+    "unit": 0.4,
+    "qty": 2200.0
+   },
+   "LAMINATION": {
+    "unit": 2.16,
+    "qty": 2200.0
+   }
+  }
+ },
+ {
+  "source": "Corrugated Shelf Box.ods",
+  "sheet": "Cake_Pastry_Boxes",
+  "row": 168,
+  "title": "Niel Padilla",
+  "size": "7.5x4.67x1.5",
+  "quantity": 2000.0,
+  "price_per_pc": 22.0,
+  "gross": 44000.0,
+  "paper_sheets": 375.0,
+  "paper_price": 20.4,
+  "paper_cost": 7649.999999999999,
+  "components": {
+   "Paper LGE": {
+    "qty": 2250.0,
+    "unit": 0.0,
+    "qf": "=[.G181]*2",
+    "col": "C"
+   },
+   "Bed": {
+    "qty": 125.0,
+    "unit": 20.4,
+    "qf": "",
+    "col": "D"
+   },
+   "_E": {
+    "qty": 500.0,
+    "unit": null,
+    "qf": "=[.D181]*4",
+    "col": "E"
+   },
+   "_F": {
+    "qty": 2500.0,
+    "unit": null,
+    "qf": "=[.E181]*5",
+    "col": "F"
+   },
+   "_G": {
+    "qty": 1125.0,
+    "unit": null,
+    "qf": "=[.B181]*3",
+    "col": "G"
+   },
+   "RUNNING": {
+    "qty": 1125.0,
+    "unit": null,
+    "qf": "=[.G181]",
+    "col": "H"
+   },
+   "CTP": {
+    "qty": 280.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "I"
+   },
+   "1ST 1K": {
+    "qty": 400.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "J"
+   },
+   "SUCC": {
+    "qty": 800.0,
+    "unit": 2.0,
+    "qf": "",
+    "col": "K"
+   },
+   "BLADE": {
+    "qty": 3000.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "L"
+   },
+   "DIECUT": {
+    "qty": 350.0,
+    "unit": 2.0,
+    "qf": "",
+    "col": "M"
+   },
+   "DIECUT2": {
+    "qty": 150.0,
+    "unit": 2.0,
+    "qf": "",
+    "col": "N"
+   },
+   "Emboss": {
+    "qty": 450.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "O"
+   },
+   "Stamping": {
+    "qty": 2250.0,
+    "unit": 0.0,
+    "qf": "=[.C181]",
+    "col": "P"
+   },
+   "Lalamove": {
+    "qty": 500.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "Q"
+   },
+   "GLUING": {
+    "qty": 2250.0,
+    "unit": 0.0,
+    "qf": "=[.C181]",
+    "col": "R"
+   },
+   "Lamination": {
+    "qty": 1125.0,
+    "unit": 2.72,
+    "qf": "=[.G181]",
+    "col": "S"
+   }
+  },
+  "runnings": 1125.0,
+  "runnings_per_paper": null,
+  "colC": {
+   "v": 2250.0,
+   "f": "=[.G181]*2"
+  },
+  "outs": 2.0,
+  "pieces_yield": 2250.0,
+  "runnings_needed": 1000.0,
+  "waste_runnings": 125.0,
+  "total_cost": 22080.0,
+  "net": 21920.0,
+  "markup_x": 1.99,
+  "unit_cost": 11.04,
+  "cuts_per_paper": 3.0,
+  "pieces": 2250.0,
+  "waste_pct": 0.125,
+  "rates": {
+   "CTP": {
+    "unit": 4.0,
+    "qty": 280.0
+   },
+   "1ST 1K": {
+    "unit": 4.0,
+    "qty": 400.0
+   },
+   "SUCC": {
+    "unit": 2.0,
+    "qty": 800.0
+   },
+   "BLADE": {
+    "unit": 1.0,
+    "qty": 3000.0
+   },
+   "DIECUT": {
+    "unit": 2.0,
+    "qty": 350.0
+   },
+   "DIECUT2": {
+    "unit": 2.0,
+    "qty": 150.0
+   },
+   "EMBOSS": {
+    "unit": 0.0,
+    "qty": 450.0
+   },
+   "STAMPING": {
+    "unit": 0.0,
+    "qty": 2250.0
+   },
+   "LALAMOVE": {
+    "unit": 1.0,
+    "qty": 500.0
+   },
+   "GLUING": {
+    "unit": 0.0,
+    "qty": 2250.0
+   },
+   "LAMINATION": {
+    "unit": 2.72,
+    "qty": 1125.0
+   }
+  }
+ },
+ {
+  "source": "Corrugated Shelf Box.ods",
+  "sheet": "Cake_Pastry_Boxes",
+  "row": 173,
+  "title": "Niel Padilla",
+  "size": "7.5x4.67x1.5",
+  "quantity": 5000.0,
+  "price_per_pc": 15.0,
+  "gross": 75000.0,
+  "paper_sheets": 900.0,
+  "paper_price": 10.9,
+  "paper_cost": 9810.0,
+  "components": {
+   "Paper LGE": {
+    "qty": 3600.0,
+    "unit": 0.0,
+    "qf": "=[.G186]*2",
+    "col": "C"
+   },
+   "Bed": {
+    "qty": 350.0,
+    "unit": 15.0,
+    "qf": "",
+    "col": "D"
+   },
+   "_E": {
+    "qty": 1750.0,
+    "unit": null,
+    "qf": "=[.D186]*5",
+    "col": "E"
+   },
+   "_F": {
+    "qty": 5400.0,
+    "unit": null,
+    "qf": "=[.G186]*3",
+    "col": "F"
+   },
+   "_G": {
+    "qty": 1800.0,
+    "unit": null,
+    "qf": "=[.B186]*2",
+    "col": "G"
+   },
+   "RUNNING": {
+    "qty": 1800.0,
+    "unit": null,
+    "qf": "=[.G186]",
+    "col": "H"
+   },
+   "CTP": {
+    "qty": 280.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "I"
+   },
+   "1ST 1K": {
+    "qty": 400.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "J"
+   },
+   "SUCC": {
+    "qty": 800.0,
+    "unit": 2.0,
+    "qf": "",
+    "col": "K"
+   },
+   "BLADE": {
+    "qty": 3500.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "L"
+   },
+   "DIECUT": {
+    "qty": 350.0,
+    "unit": 2.0,
+    "qf": "",
+    "col": "M"
+   },
+   "DIECUT2": {
+    "qty": 150.0,
+    "unit": 2.0,
+    "qf": "",
+    "col": "N"
+   },
+   "Emboss": {
+    "qty": 450.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "O"
+   },
+   "Stamping": {
+    "qty": 3600.0,
+    "unit": 0.0,
+    "qf": "=[.C186]",
+    "col": "P"
+   },
+   "Lalamove": {
+    "qty": 500.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "Q"
+   },
+   "GLUING": {
+    "qty": 3600.0,
+    "unit": 0.0,
+    "qf": "=[.C186]",
+    "col": "R"
+   },
+   "Lamination": {
+    "qty": 1800.0,
+    "unit": 2.46,
+    "qf": "=[.G186]",
+    "col": "S"
+   }
+  },
+  "runnings": 1800.0,
+  "runnings_per_paper": null,
+  "colC": {
+   "v": 3600.0,
+   "f": "=[.G186]*2"
+  },
+  "outs": 2.0,
+  "pieces_yield": 3600.0,
+  "runnings_needed": 2500.0,
+  "waste_runnings": -700.0,
+  "total_cost": 28808.0,
+  "net": 46192.0,
+  "markup_x": 2.6,
+  "unit_cost": 5.762,
+  "cuts_per_paper": 2.0,
+  "pieces": 3600.0,
+  "waste_pct": -0.28,
+  "rates": {
+   "CTP": {
+    "unit": 4.0,
+    "qty": 280.0
+   },
+   "1ST 1K": {
+    "unit": 4.0,
+    "qty": 400.0
+   },
+   "SUCC": {
+    "unit": 2.0,
+    "qty": 800.0
+   },
+   "BLADE": {
+    "unit": 1.0,
+    "qty": 3500.0
+   },
+   "DIECUT": {
+    "unit": 2.0,
+    "qty": 350.0
+   },
+   "DIECUT2": {
+    "unit": 2.0,
+    "qty": 150.0
+   },
+   "EMBOSS": {
+    "unit": 0.0,
+    "qty": 450.0
+   },
+   "STAMPING": {
+    "unit": 0.0,
+    "qty": 3600.0
+   },
+   "LALAMOVE": {
+    "unit": 1.0,
+    "qty": 500.0
+   },
+   "GLUING": {
+    "unit": 0.0,
+    "qty": 3600.0
+   },
+   "LAMINATION": {
+    "unit": 2.46,
+    "qty": 1800.0
+   }
+  }
+ },
+ {
+  "source": "Corrugated Shelf Box.ods",
+  "sheet": "Cake_Pastry_Boxes",
+  "row": 190,
+  "title": "Yippuda",
+  "size": "5.5x5x1.3",
+  "quantity": 1000.0,
+  "price_per_pc": 15.0,
+  "gross": 15000.0,
+  "paper_sheets": 175.0,
+  "paper_price": 17.0,
+  "paper_cost": 2975.0,
+  "components": {
+   "Paper LGE": {
+    "qty": 1575.0,
+    "unit": 0.0,
+    "qf": "=[.E203]*3",
+    "col": "C"
+   },
+   "_E": {
+    "qty": 525.0,
+    "unit": null,
+    "qf": "=[.B203]*3",
+    "col": "E"
+   },
+   "RUNNING": {
+    "qty": 525.0,
+    "unit": null,
+    "qf": "=[.E203]",
+    "col": "F"
+   },
+   "CTP": {
+    "qty": 280.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "G"
+   },
+   "1ST 1K": {
+    "qty": 400.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "H"
+   },
+   "SUCC": {
+    "qty": 800.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "I"
+   },
+   "BLADE": {
+    "qty": 1800.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "J"
+   },
+   "DIECUT": {
+    "qty": 350.0,
+    "unit": 2.0,
+    "qf": "",
+    "col": "K"
+   },
+   "DIECUT2": {
+    "qty": 150.0,
+    "unit": 2.0,
+    "qf": "",
+    "col": "L"
+   },
+   "Emboss": {
+    "qty": 450.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "M"
+   },
+   "Stamping": {
+    "qty": 1575.0,
+    "unit": 0.0,
+    "qf": "=[.C203]",
+    "col": "N"
+   },
+   "Lalamove": {
+    "qty": 500.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "O"
+   },
+   "GLUING": {
+    "qty": 1575.0,
+    "unit": 0.4,
+    "qf": "=[.C203]",
+    "col": "P"
+   },
+   "Lamination": {
+    "qty": 525.0,
+    "unit": 2.46,
+    "qf": "=[.E203]",
+    "col": "Q"
+   }
+  },
+  "runnings": 525.0,
+  "runnings_per_paper": null,
+  "colC": {
+   "v": 1575.0,
+   "f": "=[.E203]*3"
+  },
+  "outs": 3.0,
+  "pieces_yield": 1575.0,
+  "runnings_needed": 333.3333333333333,
+  "waste_runnings": 191.66666666666669,
+  "total_cost": 7996.5,
+  "net": 7003.5,
+  "markup_x": 1.88,
+  "unit_cost": 7.997,
+  "cuts_per_paper": 3.0,
+  "pieces": 1575.0,
+  "waste_pct": 0.5750000000000001,
+  "rates": {
+   "CTP": {
+    "unit": 0.0,
+    "qty": 280.0
+   },
+   "1ST 1K": {
+    "unit": 4.0,
+    "qty": 400.0
+   },
+   "SUCC": {
+    "unit": 0.0,
+    "qty": 800.0
+   },
+   "BLADE": {
+    "unit": 0.0,
+    "qty": 1800.0
+   },
+   "DIECUT": {
+    "unit": 2.0,
+    "qty": 350.0
+   },
+   "DIECUT2": {
+    "unit": 2.0,
+    "qty": 150.0
+   },
+   "EMBOSS": {
+    "unit": 0.0,
+    "qty": 450.0
+   },
+   "STAMPING": {
+    "unit": 0.0,
+    "qty": 1575.0
+   },
+   "LALAMOVE": {
+    "unit": 1.0,
+    "qty": 500.0
+   },
+   "GLUING": {
+    "unit": 0.4,
+    "qty": 1575.0
+   },
+   "LAMINATION": {
+    "unit": 2.46,
+    "qty": 525.0
+   }
+  }
+ },
+ {
+  "source": "Corrugated Shelf Box.ods",
+  "sheet": "Perfume_Boxes",
+  "row": 5,
+  "title": null,
+  "size": "PERFUME BOX 31x26",
+  "quantity": 100000.0,
+  "price_per_pc": 4.0,
+  "gross": 400000.0,
+  "paper_sheets": 6400.0,
+  "paper_price": 20.0,
+  "paper_cost": 128000.0,
+  "components": {
+   "Paper LGE": {
+    "qty": 102400.0,
+    "unit": 0.0,
+    "qf": "=[.E5]*4",
+    "col": "C"
+   },
+   "_D": {
+    "qty": 25.6,
+    "unit": null,
+    "qf": "=[.E5]/1000",
+    "col": "D"
+   },
+   "RUNNING": {
+    "qty": 25600.0,
+    "unit": null,
+    "qf": "=[.B5]*4",
+    "col": "E"
+   },
+   "CTP": {
+    "qty": 280.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "F"
+   },
+   "1ST 1K": {
+    "qty": 400.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "G"
+   },
+   "SUCC": {
+    "qty": 800.0,
+    "unit": 25.6,
+    "qf": "",
+    "col": "H"
+   },
+   "BLADE": {
+    "qty": 2500.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "I"
+   },
+   "DIECUT": {
+    "qty": 350.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "J"
+   },
+   "DIECUT2": {
+    "qty": 150.0,
+    "unit": 25.6,
+    "qf": "",
+    "col": "K"
+   },
+   "LALAMOVE": {
+    "qty": 1000.0,
+    "unit": 2.0,
+    "qf": "",
+    "col": "L"
+   },
+   "GLUING": {
+    "qty": 100000.0,
+    "unit": 0.4,
+    "qf": "=[.A5]",
+    "col": "M"
+   },
+   "LAMINATION": {
+    "qty": 25600.0,
+    "unit": 0.83,
+    "qf": "=[.E5]",
+    "col": "N"
+   }
+  },
+  "runnings": 25600.0,
+  "runnings_per_paper": 4.0,
+  "colC": {
+   "v": 102400.0,
+   "f": "=[.E5]*4"
+  },
+  "outs": 4.0,
+  "pieces_yield": 102400.0,
+  "runnings_needed": 25000.0,
+  "waste_runnings": 600.0,
+  "total_cost": 221138.0,
+  "net": 178862.0,
+  "markup_x": 1.81,
+  "unit_cost": 2.211,
+  "cuts_per_paper": 4.0,
+  "pieces": 102400.0,
+  "waste_pct": 0.024,
+  "rates": {
+   "CTP": {
+    "unit": 4.0,
+    "qty": 280.0
+   },
+   "1ST 1K": {
+    "unit": 4.0,
+    "qty": 400.0
+   },
+   "SUCC": {
+    "unit": 25.6,
+    "qty": 800.0
+   },
+   "BLADE": {
+    "unit": 1.0,
+    "qty": 2500.0
+   },
+   "DIECUT": {
+    "unit": 1.0,
+    "qty": 350.0
+   },
+   "DIECUT2": {
+    "unit": 25.6,
+    "qty": 150.0
+   },
+   "LALAMOVE": {
+    "unit": 2.0,
+    "qty": 1000.0
+   },
+   "GLUING": {
+    "unit": 0.4,
+    "qty": 100000.0
+   },
+   "LAMINATION": {
+    "unit": 0.83,
+    "qty": 25600.0
+   }
+  }
+ },
+ {
+  "source": "Corrugated Shelf Box.ods",
+  "sheet": "Perfume_Boxes",
+  "row": 15,
+  "title": null,
+  "size": "SCRUB BOX 26 X 34",
+  "quantity": 1000.0,
+  "price_per_pc": 25.0,
+  "gross": 25000.0,
+  "paper_sheets": 275.0,
+  "paper_price": 15.25,
+  "paper_cost": 4193.75,
+  "components": {
+   "Paper LGE": {
+    "qty": 1100.0,
+    "unit": 0.0,
+    "qf": "=[.D15]*2",
+    "col": "C"
+   },
+   "_D": {
+    "qty": 550.0,
+    "unit": null,
+    "qf": "=[.B15]*2",
+    "col": "D"
+   },
+   "RUNNING": {
+    "qty": 1100.0,
+    "unit": null,
+    "qf": "=[.C15]",
+    "col": "E"
+   },
+   "CTP": {
+    "qty": 300.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "F"
+   },
+   "1ST 1K": {
+    "qty": 400.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "G"
+   },
+   "SUCC": {
+    "qty": 800.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "H"
+   },
+   "BLADE": {
+    "qty": 2500.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "I"
+   },
+   "DIECUT": {
+    "qty": 300.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "J"
+   },
+   "DIECUT2": {
+    "qty": 150.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "K"
+   },
+   "LALAMOVE": {
+    "qty": 1000.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "L"
+   },
+   "GLUING": {
+    "qty": 1000.0,
+    "unit": 0.4,
+    "qf": "=[.A15]",
+    "col": "M"
+   },
+   "LAMINATION": {
+    "qty": 550.0,
+    "unit": 1.54,
+    "qf": "=[.D15]",
+    "col": "N"
+   },
+   "3D LAM": {
+    "qty": 1100.0,
+    "unit": 2.0,
+    "qf": "=[.C15]",
+    "col": "O"
+   }
+  },
+  "runnings": 550.0,
+  "runnings_per_paper": null,
+  "colC": {
+   "v": 1100.0,
+   "f": "=[.D15]*2"
+  },
+  "outs": 2.0,
+  "pieces_yield": 1100.0,
+  "runnings_needed": 500.0,
+  "waste_runnings": 50.0,
+  "total_cost": 15190.75,
+  "net": 9809.25,
+  "markup_x": 1.65,
+  "unit_cost": 15.191,
+  "cuts_per_paper": 2.0,
+  "pieces": 1100.0,
+  "waste_pct": 0.1,
+  "rates": {
+   "CTP": {
+    "unit": 4.0,
+    "qty": 300.0
+   },
+   "1ST 1K": {
+    "unit": 4.0,
+    "qty": 400.0
+   },
+   "SUCC": {
+    "unit": 1.0,
+    "qty": 800.0
+   },
+   "BLADE": {
+    "unit": 1.0,
+    "qty": 2500.0
+   },
+   "DIECUT": {
+    "unit": 1.0,
+    "qty": 300.0
+   },
+   "DIECUT2": {
+    "unit": 1.0,
+    "qty": 150.0
+   },
+   "LALAMOVE": {
+    "unit": 1.0,
+    "qty": 1000.0
+   },
+   "GLUING": {
+    "unit": 0.4,
+    "qty": 1000.0
+   },
+   "LAMINATION": {
+    "unit": 1.54,
+    "qty": 550.0
+   },
+   "3D LAM": {
+    "unit": 2.0,
+    "qty": 1100.0
+   }
+  }
+ },
+ {
+  "source": "Corrugated Shelf Box.ods",
+  "sheet": "Perfume_Boxes",
+  "row": 24,
+  "title": null,
+  "size": "SERUM BOX 26 X 34",
+  "quantity": 1000.0,
+  "price_per_pc": 22.0,
+  "gross": 22000.0,
+  "paper_sheets": 275.0,
+  "paper_price": 14.5,
+  "paper_cost": 3987.5,
+  "components": {
+   "Paper LGE": {
+    "qty": 1100.0,
+    "unit": 0.0,
+    "qf": "=[.D24]*2",
+    "col": "C"
+   },
+   "_D": {
+    "qty": 550.0,
+    "unit": null,
+    "qf": "=[.B24]*2",
+    "col": "D"
+   },
+   "RUNNING": {
+    "qty": 1100.0,
+    "unit": null,
+    "qf": "=[.C24]",
+    "col": "E"
+   },
+   "CTP": {
+    "qty": 300.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "F"
+   },
+   "1ST 1K": {
+    "qty": 400.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "G"
+   },
+   "SUCC": {
+    "qty": 800.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "H"
+   },
+   "BLADE": {
+    "qty": 2500.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "I"
+   },
+   "DIECUT": {
+    "qty": 300.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "J"
+   },
+   "DIECUT2": {
+    "qty": 150.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "K"
+   },
+   "LALAMOVE": {
+    "qty": 1000.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "L"
+   },
+   "GLUING": {
+    "qty": 1000.0,
+    "unit": 0.4,
+    "qf": "=[.A24]",
+    "col": "M"
+   },
+   "LAMINATION": {
+    "qty": 550.0,
+    "unit": 1.54,
+    "qf": "=[.D24]",
+    "col": "N"
+   },
+   "3D LAM": {
+    "qty": 1100.0,
+    "unit": 2.0,
+    "qf": "=[.C24]",
+    "col": "O"
+   }
+  },
+  "runnings": 550.0,
+  "runnings_per_paper": null,
+  "colC": {
+   "v": 1100.0,
+   "f": "=[.D24]*2"
+  },
+  "outs": 2.0,
+  "pieces_yield": 1100.0,
+  "runnings_needed": 500.0,
+  "waste_runnings": 50.0,
+  "total_cost": 14984.5,
+  "net": 7015.5,
+  "markup_x": 1.47,
+  "unit_cost": 14.985,
+  "cuts_per_paper": 2.0,
+  "pieces": 1100.0,
+  "waste_pct": 0.1,
+  "rates": {
+   "CTP": {
+    "unit": 4.0,
+    "qty": 300.0
+   },
+   "1ST 1K": {
+    "unit": 4.0,
+    "qty": 400.0
+   },
+   "SUCC": {
+    "unit": 1.0,
+    "qty": 800.0
+   },
+   "BLADE": {
+    "unit": 1.0,
+    "qty": 2500.0
+   },
+   "DIECUT": {
+    "unit": 1.0,
+    "qty": 300.0
+   },
+   "DIECUT2": {
+    "unit": 1.0,
+    "qty": 150.0
+   },
+   "LALAMOVE": {
+    "unit": 1.0,
+    "qty": 1000.0
+   },
+   "GLUING": {
+    "unit": 0.4,
+    "qty": 1000.0
+   },
+   "LAMINATION": {
+    "unit": 1.54,
+    "qty": 550.0
+   },
+   "3D LAM": {
+    "unit": 2.0,
+    "qty": 1100.0
+   }
+  }
+ },
+ {
+  "source": "Corrugated Shelf Box.ods",
+  "sheet": "Perfume_Boxes",
+  "row": 34,
+  "title": null,
+  "size": "SERUM BOX 26 X 34",
+  "quantity": 1000.0,
+  "price_per_pc": 22.0,
+  "gross": 22000.0,
+  "paper_sheets": 275.0,
+  "paper_price": 14.5,
+  "paper_cost": 3987.5,
+  "components": {
+   "Paper LGE": {
+    "qty": 1100.0,
+    "unit": 0.0,
+    "qf": "=[.D34]*2",
+    "col": "C"
+   },
+   "_D": {
+    "qty": 550.0,
+    "unit": null,
+    "qf": "=[.B34]*2",
+    "col": "D"
+   },
+   "RUNNING": {
+    "qty": 1100.0,
+    "unit": null,
+    "qf": "=[.C34]",
+    "col": "E"
+   },
+   "CTP": {
+    "qty": 300.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "F"
+   },
+   "1ST 1K": {
+    "qty": 400.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "G"
+   },
+   "SUCC": {
+    "qty": 800.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "H"
+   },
+   "BLADE": {
+    "qty": 2500.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "I"
+   },
+   "DIECUT": {
+    "qty": 300.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "J"
+   },
+   "DIECUT2": {
+    "qty": 150.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "K"
+   },
+   "LALAMOVE": {
+    "qty": 1000.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "L"
+   },
+   "GLUING": {
+    "qty": 1000.0,
+    "unit": 0.4,
+    "qf": "=[.A34]",
+    "col": "M"
+   },
+   "LAMINATION": {
+    "qty": 550.0,
+    "unit": 1.54,
+    "qf": "=[.D34]",
+    "col": "N"
+   },
+   "3D LAM": {
+    "qty": 1100.0,
+    "unit": 2.0,
+    "qf": "=[.C34]",
+    "col": "O"
+   }
+  },
+  "runnings": 550.0,
+  "runnings_per_paper": null,
+  "colC": {
+   "v": 1100.0,
+   "f": "=[.D34]*2"
+  },
+  "outs": 2.0,
+  "pieces_yield": 1100.0,
+  "runnings_needed": 500.0,
+  "waste_runnings": 50.0,
+  "total_cost": 14984.5,
+  "net": 7015.5,
+  "markup_x": 1.47,
+  "unit_cost": 14.985,
+  "cuts_per_paper": 2.0,
+  "pieces": 1100.0,
+  "waste_pct": 0.1,
+  "rates": {
+   "CTP": {
+    "unit": 4.0,
+    "qty": 300.0
+   },
+   "1ST 1K": {
+    "unit": 4.0,
+    "qty": 400.0
+   },
+   "SUCC": {
+    "unit": 1.0,
+    "qty": 800.0
+   },
+   "BLADE": {
+    "unit": 1.0,
+    "qty": 2500.0
+   },
+   "DIECUT": {
+    "unit": 1.0,
+    "qty": 300.0
+   },
+   "DIECUT2": {
+    "unit": 1.0,
+    "qty": 150.0
+   },
+   "LALAMOVE": {
+    "unit": 1.0,
+    "qty": 1000.0
+   },
+   "GLUING": {
+    "unit": 0.4,
+    "qty": 1000.0
+   },
+   "LAMINATION": {
+    "unit": 1.54,
+    "qty": 550.0
+   },
+   "3D LAM": {
+    "unit": 2.0,
+    "qty": 1100.0
+   }
+  }
+ },
+ {
+  "source": "Corrugated Shelf Box.ods",
+  "sheet": "Perfume_Boxes",
+  "row": 44,
+  "title": null,
+  "size": "PERFUME BOX 26 X 34",
+  "quantity": 1000.0,
+  "price_per_pc": 16.0,
+  "gross": 16000.0,
+  "paper_sheets": 75.0,
+  "paper_price": 17.0,
+  "paper_cost": 1275.0,
+  "components": {
+   "Paper LGE": {
+    "qty": 1200.0,
+    "unit": 0.0,
+    "qf": "=[.D44]*4",
+    "col": "C"
+   },
+   "_D": {
+    "qty": 300.0,
+    "unit": null,
+    "qf": "=[.B44]*4",
+    "col": "D"
+   },
+   "RUNNING": {
+    "qty": 1200.0,
+    "unit": null,
+    "qf": "=[.C44]",
+    "col": "E"
+   },
+   "CTP": {
+    "qty": 300.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "F"
+   },
+   "1ST 1K": {
+    "qty": 400.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "G"
+   },
+   "SUCC": {
+    "qty": 800.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "H"
+   },
+   "BLADE": {
+    "qty": 2500.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "I"
+   },
+   "DIECUT": {
+    "qty": 300.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "J"
+   },
+   "DIECUT2": {
+    "qty": 150.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "K"
+   },
+   "LALAMOVE": {
+    "qty": 500.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "L"
+   },
+   "GLUING": {
+    "qty": 1000.0,
+    "unit": 0.4,
+    "qf": "=[.A44]",
+    "col": "M"
+   },
+   "LAMINATION": {
+    "qty": 300.0,
+    "unit": 2.0,
+    "qf": "=[.D44]",
+    "col": "N"
+   }
+  },
+  "runnings": 300.0,
+  "runnings_per_paper": null,
+  "colC": {
+   "v": 1200.0,
+   "f": "=[.D44]*4"
+  },
+  "outs": 4.0,
+  "pieces_yield": 1200.0,
+  "runnings_needed": 250.0,
+  "waste_runnings": 50.0,
+  "total_cost": 8525.0,
+  "net": 7475.0,
+  "markup_x": 1.88,
+  "unit_cost": 8.525,
+  "cuts_per_paper": 4.0,
+  "pieces": 1200.0,
+  "waste_pct": 0.2,
+  "rates": {
+   "CTP": {
+    "unit": 4.0,
+    "qty": 300.0
+   },
+   "1ST 1K": {
+    "unit": 4.0,
+    "qty": 400.0
+   },
+   "SUCC": {
+    "unit": 0.0,
+    "qty": 800.0
+   },
+   "BLADE": {
+    "unit": 1.0,
+    "qty": 2500.0
+   },
+   "DIECUT": {
+    "unit": 1.0,
+    "qty": 300.0
+   },
+   "DIECUT2": {
+    "unit": 1.0,
+    "qty": 150.0
+   },
+   "LALAMOVE": {
+    "unit": 1.0,
+    "qty": 500.0
+   },
+   "GLUING": {
+    "unit": 0.4,
+    "qty": 1000.0
+   },
+   "LAMINATION": {
+    "unit": 2.0,
+    "qty": 300.0
+   }
+  }
+ },
+ {
+  "source": "Corrugated Shelf Box.ods",
+  "sheet": "Perfume_Boxes",
+  "row": 50,
+  "title": null,
+  "size": "PERFUME BOX 26 X 34",
+  "quantity": 5000.0,
+  "price_per_pc": 7.0,
+  "gross": 35000.0,
+  "paper_sheets": 350.0,
+  "paper_price": 17.0,
+  "paper_cost": 5950.0,
+  "components": {
+   "Paper LGE": {
+    "qty": 5600.0,
+    "unit": 0.0,
+    "qf": "=[.D50]*4",
+    "col": "C"
+   },
+   "_D": {
+    "qty": 1400.0,
+    "unit": null,
+    "qf": "=[.B50]*4",
+    "col": "D"
+   },
+   "RUNNING": {
+    "qty": 5600.0,
+    "unit": null,
+    "qf": "=[.C50]",
+    "col": "E"
+   },
+   "CTP": {
+    "qty": 300.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "F"
+   },
+   "1ST 1K": {
+    "qty": 400.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "G"
+   },
+   "SUCC": {
+    "qty": 800.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "H"
+   },
+   "BLADE": {
+    "qty": 2500.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "I"
+   },
+   "DIECUT": {
+    "qty": 300.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "J"
+   },
+   "DIECUT2": {
+    "qty": 150.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "K"
+   },
+   "LALAMOVE": {
+    "qty": 500.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "L"
+   },
+   "GLUING": {
+    "qty": 5000.0,
+    "unit": 0.4,
+    "qf": "=[.A50]",
+    "col": "M"
+   },
+   "LAMINATION": {
+    "qty": 1400.0,
+    "unit": 2.0,
+    "qf": "=[.D50]",
+    "col": "N"
+   }
+  },
+  "runnings": 1400.0,
+  "runnings_per_paper": null,
+  "colC": {
+   "v": 5600.0,
+   "f": "=[.D50]*4"
+  },
+  "outs": 4.0,
+  "pieces_yield": 5600.0,
+  "runnings_needed": 1250.0,
+  "waste_runnings": 150.0,
+  "total_cost": 17800.0,
+  "net": 17200.0,
+  "markup_x": 1.97,
+  "unit_cost": 3.56,
+  "cuts_per_paper": 4.0,
+  "pieces": 5600.0,
+  "waste_pct": 0.12,
+  "rates": {
+   "CTP": {
+    "unit": 4.0,
+    "qty": 300.0
+   },
+   "1ST 1K": {
+    "unit": 4.0,
+    "qty": 400.0
+   },
+   "SUCC": {
+    "unit": 1.0,
+    "qty": 800.0
+   },
+   "BLADE": {
+    "unit": 1.0,
+    "qty": 2500.0
+   },
+   "DIECUT": {
+    "unit": 1.0,
+    "qty": 300.0
+   },
+   "DIECUT2": {
+    "unit": 1.0,
+    "qty": 150.0
+   },
+   "LALAMOVE": {
+    "unit": 1.0,
+    "qty": 500.0
+   },
+   "GLUING": {
+    "unit": 0.4,
+    "qty": 5000.0
+   },
+   "LAMINATION": {
+    "unit": 2.0,
+    "qty": 1400.0
+   }
+  }
+ },
+ {
+  "source": "Corrugated Shelf Box.ods",
+  "sheet": "Perfume_Boxes",
+  "row": 56,
+  "title": null,
+  "size": "PERFUME BOX 26 X 34",
+  "quantity": 2000.0,
+  "price_per_pc": 12.0,
+  "gross": 24000.0,
+  "paper_sheets": 140.0,
+  "paper_price": 17.0,
+  "paper_cost": 2380.0,
+  "components": {
+   "Paper LGE": {
+    "qty": 2240.0,
+    "unit": 0.0,
+    "qf": "=[.D56]*4",
+    "col": "C"
+   },
+   "_D": {
+    "qty": 560.0,
+    "unit": null,
+    "qf": "=[.B56]*4",
+    "col": "D"
+   },
+   "RUNNING": {
+    "qty": 2240.0,
+    "unit": null,
+    "qf": "=[.C56]",
+    "col": "E"
+   },
+   "CTP": {
+    "qty": 300.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "F"
+   },
+   "1ST 1K": {
+    "qty": 400.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "G"
+   },
+   "SUCC": {
+    "qty": 800.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "H"
+   },
+   "BLADE": {
+    "qty": 2500.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "I"
+   },
+   "DIECUT": {
+    "qty": 300.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "J"
+   },
+   "DIECUT2": {
+    "qty": 150.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "K"
+   },
+   "LALAMOVE": {
+    "qty": 500.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "L"
+   },
+   "GLUING": {
+    "qty": 2000.0,
+    "unit": 0.4,
+    "qf": "=[.A56]",
+    "col": "M"
+   },
+   "LAMINATION": {
+    "qty": 560.0,
+    "unit": 2.0,
+    "qf": "=[.D56]",
+    "col": "N"
+   }
+  },
+  "runnings": 560.0,
+  "runnings_per_paper": null,
+  "colC": {
+   "v": 2240.0,
+   "f": "=[.D56]*4"
+  },
+  "outs": 4.0,
+  "pieces_yield": 2240.0,
+  "runnings_needed": 500.0,
+  "waste_runnings": 60.0,
+  "total_cost": 11350.0,
+  "net": 12650.0,
+  "markup_x": 2.11,
+  "unit_cost": 5.675,
+  "cuts_per_paper": 4.0,
+  "pieces": 2240.0,
+  "waste_pct": 0.12,
+  "rates": {
+   "CTP": {
+    "unit": 4.0,
+    "qty": 300.0
+   },
+   "1ST 1K": {
+    "unit": 4.0,
+    "qty": 400.0
+   },
+   "SUCC": {
+    "unit": 1.0,
+    "qty": 800.0
+   },
+   "BLADE": {
+    "unit": 1.0,
+    "qty": 2500.0
+   },
+   "DIECUT": {
+    "unit": 1.0,
+    "qty": 300.0
+   },
+   "DIECUT2": {
+    "unit": 1.0,
+    "qty": 150.0
+   },
+   "LALAMOVE": {
+    "unit": 1.0,
+    "qty": 500.0
+   },
+   "GLUING": {
+    "unit": 0.4,
+    "qty": 2000.0
+   },
+   "LAMINATION": {
+    "unit": 2.0,
+    "qty": 560.0
+   }
+  }
+ },
+ {
+  "source": "Corrugated Shelf Box.ods",
+  "sheet": "Perfume_Boxes",
+  "row": 66,
+  "title": null,
+  "size": "18x8x8 cm",
+  "quantity": 2000.0,
+  "price_per_pc": 16.0,
+  "gross": 32000.0,
+  "paper_sheets": 375.0,
+  "paper_price": 20.3,
+  "paper_cost": 7612.5,
+  "components": {
+   "Paper LGE": {
+    "qty": 2250.0,
+    "unit": 0.0,
+    "qf": "=[.D67]*2",
+    "col": "C"
+   },
+   "_D": {
+    "qty": 1125.0,
+    "unit": null,
+    "qf": "=[.B67]*3",
+    "col": "D"
+   },
+   "RUNNING": {
+    "qty": 2250.0,
+    "unit": null,
+    "qf": "=[.C67]",
+    "col": "E"
+   },
+   "CTP": {
+    "qty": 300.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "F"
+   },
+   "1ST 1K": {
+    "qty": 400.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "G"
+   },
+   "SUCC": {
+    "qty": 800.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "H"
+   },
+   "BLADE": {
+    "qty": 2500.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "I"
+   },
+   "DIECUT": {
+    "qty": 300.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "J"
+   },
+   "DIECUT2": {
+    "qty": 150.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "K"
+   },
+   "LALAMOVE": {
+    "qty": 500.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "L"
+   },
+   "GLUING": {
+    "qty": 2000.0,
+    "unit": 0.35,
+    "qf": "=[.A67]",
+    "col": "M"
+   },
+   "LAMINATION": {
+    "qty": 1125.0,
+    "unit": 2.72,
+    "qf": "=[.D67]",
+    "col": "N"
+   }
+  },
+  "runnings": 1125.0,
+  "runnings_per_paper": null,
+  "colC": {
+   "v": 2250.0,
+   "f": "=[.D67]*2"
+  },
+  "outs": 2.0,
+  "pieces_yield": 2250.0,
+  "runnings_needed": 1000.0,
+  "waste_runnings": 125.0,
+  "total_cost": 17622.5,
+  "net": 14377.5,
+  "markup_x": 1.82,
+  "unit_cost": 8.811,
+  "cuts_per_paper": 3.0,
+  "pieces": 2250.0,
+  "waste_pct": 0.125,
+  "rates": {
+   "CTP": {
+    "unit": 4.0,
+    "qty": 300.0
+   },
+   "1ST 1K": {
+    "unit": 4.0,
+    "qty": 400.0
+   },
+   "SUCC": {
+    "unit": 0.0,
+    "qty": 800.0
+   },
+   "BLADE": {
+    "unit": 1.0,
+    "qty": 2500.0
+   },
+   "DIECUT": {
+    "unit": 1.0,
+    "qty": 300.0
+   },
+   "DIECUT2": {
+    "unit": 1.0,
+    "qty": 150.0
+   },
+   "LALAMOVE": {
+    "unit": 1.0,
+    "qty": 500.0
+   },
+   "GLUING": {
+    "unit": 0.35,
+    "qty": 2000.0
+   },
+   "LAMINATION": {
+    "unit": 2.72,
+    "qty": 1125.0
+   }
+  }
+ },
+ {
+  "source": "Corrugated Shelf Box.ods",
+  "sheet": "Perfume_Boxes",
+  "row": 76,
+  "title": null,
+  "size": "PERFUME BOX CKG",
+  "quantity": 5000.0,
+  "price_per_pc": 18.0,
+  "gross": 90000.0,
+  "paper_sheets": 675.0,
+  "paper_price": 15.0,
+  "paper_cost": 10125.0,
+  "components": {
+   "Paper LGE": {
+    "qty": 5400.0,
+    "unit": 0.0,
+    "qf": "=[.D77]*2",
+    "col": "C"
+   },
+   "_D": {
+    "qty": 2700.0,
+    "unit": null,
+    "qf": "=[.B77]*4",
+    "col": "D"
+   },
+   "RUNNING": {
+    "qty": 5400.0,
+    "unit": null,
+    "qf": "=[.C77]",
+    "col": "E"
+   },
+   "CTP": {
+    "qty": 300.0,
+    "unit": 2.0,
+    "qf": "",
+    "col": "F"
+   },
+   "1ST 1K": {
+    "qty": 400.0,
+    "unit": 2.0,
+    "qf": "",
+    "col": "G"
+   },
+   "SUCC": {
+    "qty": 400.0,
+    "unit": 2.0,
+    "qf": "",
+    "col": "H"
+   },
+   "BLADE": {
+    "qty": 3500.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "I"
+   },
+   "DIECUT": {
+    "qty": 300.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "J"
+   },
+   "DIECUT2": {
+    "qty": 150.0,
+    "unit": 2.0,
+    "qf": "",
+    "col": "K"
+   },
+   "LALAMOVE": {
+    "qty": 500.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "L"
+   },
+   "GLUING": {
+    "qty": 5000.0,
+    "unit": 0.35,
+    "qf": "=[.A77]",
+    "col": "M"
+   },
+   "LAMINATION": {
+    "qty": 2700.0,
+    "unit": 2.16,
+    "qf": "=[.D77]",
+    "col": "N"
+   },
+   "Gold Stamp": {
+    "qty": 5000.0,
+    "unit": 0.63,
+    "qf": "=[.M77]",
+    "col": "O"
+   }
+  },
+  "runnings": 2700.0,
+  "runnings_per_paper": null,
+  "colC": {
+   "v": 5400.0,
+   "f": "=[.D77]*2"
+  },
+  "outs": 2.0,
+  "pieces_yield": 5400.0,
+  "runnings_needed": 2500.0,
+  "waste_runnings": 200.0,
+  "total_cost": 27657.0,
+  "net": 62343.0,
+  "markup_x": 3.25,
+  "unit_cost": 5.531,
+  "cuts_per_paper": 4.0,
+  "pieces": 5400.0,
+  "waste_pct": 0.08,
+  "rates": {
+   "CTP": {
+    "unit": 2.0,
+    "qty": 300.0
+   },
+   "1ST 1K": {
+    "unit": 2.0,
+    "qty": 400.0
+   },
+   "SUCC": {
+    "unit": 2.0,
+    "qty": 400.0
+   },
+   "BLADE": {
+    "unit": 1.0,
+    "qty": 3500.0
+   },
+   "DIECUT": {
+    "unit": 1.0,
+    "qty": 300.0
+   },
+   "DIECUT2": {
+    "unit": 2.0,
+    "qty": 150.0
+   },
+   "LALAMOVE": {
+    "unit": 1.0,
+    "qty": 500.0
+   },
+   "GLUING": {
+    "unit": 0.35,
+    "qty": 5000.0
+   },
+   "LAMINATION": {
+    "unit": 2.16,
+    "qty": 2700.0
+   },
+   "GOLD STAMP": {
+    "unit": 0.63,
+    "qty": 5000.0
+   }
+  }
+ },
+ {
+  "source": "Corrugated Shelf Box.ods",
+  "sheet": "rejuv_others",
+  "row": 5,
+  "title": null,
+  "size": "DIAMOND BOX 26 X 17",
+  "quantity": 2000.0,
+  "price_per_pc": 15.0,
+  "gross": 30000.0,
+  "paper_sheets": 550.0,
+  "paper_price": 14.6,
+  "paper_cost": 8030.0,
+  "components": {
+   "Paper LGE": {
+    "qty": 2200.0,
+    "unit": 0.0,
+    "qf": "=[.E5]*2",
+    "col": "C"
+   },
+   "_E": {
+    "qty": 1100.0,
+    "unit": null,
+    "qf": "=[.B5]*2",
+    "col": "E"
+   },
+   "RUNNING": {
+    "qty": 2200.0,
+    "unit": null,
+    "qf": "=[.C5]",
+    "col": "F"
+   },
+   "CTP": {
+    "qty": 300.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "G"
+   },
+   "1ST 1K": {
+    "qty": 400.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "H"
+   },
+   "SUCC": {
+    "qty": 800.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "I"
+   },
+   "BLADE": {
+    "qty": 2500.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "J"
+   },
+   "DIECUT": {
+    "qty": 300.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "K"
+   },
+   "DIECUT2": {
+    "qty": 150.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "L"
+   },
+   "LALAMOVE": {
+    "qty": 1000.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "M"
+   },
+   "GLUING": {
+    "qty": 2000.0,
+    "unit": 0.0,
+    "qf": "=[.A5]",
+    "col": "N"
+   },
+   "LAMINATION": {
+    "qty": 1100.0,
+    "unit": 1.1,
+    "qf": "=[.E5]",
+    "col": "O"
+   },
+   "3D LAM": {
+    "qty": 2200.0,
+    "unit": null,
+    "qf": "=[.C5]",
+    "col": "P"
+   }
+  },
+  "runnings": 1100.0,
+  "runnings_per_paper": null,
+  "colC": {
+   "v": 2200.0,
+   "f": "=[.E5]*2"
+  },
+  "outs": 2.0,
+  "pieces_yield": 2200.0,
+  "runnings_needed": 1000.0,
+  "waste_runnings": 100.0,
+  "total_cost": 16790.0,
+  "net": 13210.0,
+  "markup_x": 1.79,
+  "unit_cost": 8.395,
+  "cuts_per_paper": 2.0,
+  "pieces": 2200.0,
+  "waste_pct": 0.1,
+  "rates": {
+   "CTP": {
+    "unit": 4.0,
+    "qty": 300.0
+   },
+   "1ST 1K": {
+    "unit": 4.0,
+    "qty": 400.0
+   },
+   "SUCC": {
+    "unit": 1.0,
+    "qty": 800.0
+   },
+   "BLADE": {
+    "unit": 1.0,
+    "qty": 2500.0
+   },
+   "DIECUT": {
+    "unit": 1.0,
+    "qty": 300.0
+   },
+   "DIECUT2": {
+    "unit": 1.0,
+    "qty": 150.0
+   },
+   "LALAMOVE": {
+    "unit": 1.0,
+    "qty": 1000.0
+   },
+   "GLUING": {
+    "unit": 0.0,
+    "qty": 2000.0
+   },
+   "LAMINATION": {
+    "unit": 1.1,
+    "qty": 1100.0
+   }
+  }
+ },
+ {
+  "source": "Corrugated Shelf Box.ods",
+  "sheet": "rejuv_others",
+  "row": 15,
+  "title": null,
+  "size": "CONDOM BOX 15.5 X 21.5",
+  "quantity": 10000.0,
+  "price_per_pc": 4.5,
+  "gross": 45000.0,
+  "paper_sheets": 300.0,
+  "paper_price": 16.0,
+  "paper_cost": 4800.0,
+  "components": {
+   "Paper LGE": {
+    "qty": 12000.0,
+    "unit": 0.0,
+    "qf": "=[.E15]*10",
+    "col": "C"
+   },
+   "_E": {
+    "qty": 1200.0,
+    "unit": null,
+    "qf": "=[.B15]*4",
+    "col": "E"
+   },
+   "RUNNING": {
+    "qty": 12000.0,
+    "unit": null,
+    "qf": "=[.C15]",
+    "col": "F"
+   },
+   "CTP": {
+    "qty": 300.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "G"
+   },
+   "1ST 1K": {
+    "qty": 400.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "H"
+   },
+   "SUCC": {
+    "qty": 800.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "I"
+   },
+   "BLADE": {
+    "qty": 2500.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "J"
+   },
+   "DIECUT": {
+    "qty": 300.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "K"
+   },
+   "DIECUT2": {
+    "qty": 150.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "L"
+   },
+   "LALAMOVE": {
+    "qty": 1000.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "M"
+   },
+   "GLUING": {
+    "qty": 10000.0,
+    "unit": 0.4,
+    "qf": "=[.A15]",
+    "col": "N"
+   },
+   "LAMINATION": {
+    "qty": 1200.0,
+    "unit": 5.66,
+    "qf": "=[.E15]",
+    "col": "O"
+   },
+   "3D LAM": {
+    "qty": 12000.0,
+    "unit": null,
+    "qf": "=[.C15]",
+    "col": "P"
+   }
+  },
+  "runnings": 1200.0,
+  "runnings_per_paper": null,
+  "colC": {
+   "v": 12000.0,
+   "f": "=[.E15]*10"
+  },
+  "outs": 10.0,
+  "pieces_yield": 12000.0,
+  "runnings_needed": 1000.0,
+  "waste_runnings": 200.0,
+  "total_cost": 23142.0,
+  "net": 21858.0,
+  "markup_x": 1.94,
+  "unit_cost": 2.314,
+  "cuts_per_paper": 4.0,
+  "pieces": 12000.0,
+  "waste_pct": 0.2,
+  "rates": {
+   "CTP": {
+    "unit": 4.0,
+    "qty": 300.0
+   },
+   "1ST 1K": {
+    "unit": 4.0,
+    "qty": 400.0
+   },
+   "SUCC": {
+    "unit": 1.0,
+    "qty": 800.0
+   },
+   "BLADE": {
+    "unit": 1.0,
+    "qty": 2500.0
+   },
+   "DIECUT": {
+    "unit": 1.0,
+    "qty": 300.0
+   },
+   "DIECUT2": {
+    "unit": 1.0,
+    "qty": 150.0
+   },
+   "LALAMOVE": {
+    "unit": 1.0,
+    "qty": 1000.0
+   },
+   "GLUING": {
+    "unit": 0.4,
+    "qty": 10000.0
+   },
+   "LAMINATION": {
+    "unit": 5.66,
+    "qty": 1200.0
+   }
+  }
+ },
+ {
+  "source": "Corrugated Shelf Box.ods",
+  "sheet": "rejuv_others",
+  "row": 24,
+  "title": null,
+  "size": "PERFUME BOX 15.5x21.5",
+  "quantity": 1000.0,
+  "price_per_pc": 9.0,
+  "gross": 9000.0,
+  "paper_sheets": 100.0,
+  "paper_price": 20.7,
+  "paper_cost": 2070.0,
+  "components": {
+   "Paper LGE": {
+    "qty": 2400.0,
+    "unit": 0.0,
+    "qf": "=[.E24]*6",
+    "col": "C"
+   },
+   "_E": {
+    "qty": 400.0,
+    "unit": null,
+    "qf": "=[.B24]*4",
+    "col": "E"
+   },
+   "RUNNING": {
+    "qty": 2400.0,
+    "unit": null,
+    "qf": "=[.C24]",
+    "col": "F"
+   },
+   "CTP": {
+    "qty": 280.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "G"
+   },
+   "1ST 1K": {
+    "qty": 400.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "H"
+   },
+   "SUCC": {
+    "qty": 800.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "I"
+   },
+   "BLADE": {
+    "qty": 2500.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "J"
+   },
+   "DIECUT": {
+    "qty": 300.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "K"
+   },
+   "DIECUT2": {
+    "qty": 150.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "L"
+   },
+   "LALAMOVE": {
+    "qty": 1000.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "M"
+   },
+   "GLUING": {
+    "qty": 1000.0,
+    "unit": 0.35,
+    "qf": "=[.A24]",
+    "col": "N"
+   },
+   "LAMINATION": {
+    "qty": 400.0,
+    "unit": 0.83,
+    "qf": "=[.E24]",
+    "col": "O"
+   }
+  },
+  "runnings": 400.0,
+  "runnings_per_paper": null,
+  "colC": {
+   "v": 2400.0,
+   "f": "=[.E24]*6"
+  },
+  "outs": 6.0,
+  "pieces_yield": 2400.0,
+  "runnings_needed": 166.66666666666666,
+  "waste_runnings": 233.33333333333334,
+  "total_cost": 9222.0,
+  "net": -222.0,
+  "markup_x": 0.98,
+  "unit_cost": 9.222,
+  "cuts_per_paper": 4.0,
+  "pieces": 2400.0,
+  "waste_pct": 1.4000000000000001,
+  "rates": {
+   "CTP": {
+    "unit": 4.0,
+    "qty": 280.0
+   },
+   "1ST 1K": {
+    "unit": 4.0,
+    "qty": 400.0
+   },
+   "SUCC": {
+    "unit": 1.0,
+    "qty": 800.0
+   },
+   "BLADE": {
+    "unit": 1.0,
+    "qty": 2500.0
+   },
+   "DIECUT": {
+    "unit": 1.0,
+    "qty": 300.0
+   },
+   "DIECUT2": {
+    "unit": 1.0,
+    "qty": 150.0
+   },
+   "LALAMOVE": {
+    "unit": 0.0,
+    "qty": 1000.0
+   },
+   "GLUING": {
+    "unit": 0.35,
+    "qty": 1000.0
+   },
+   "LAMINATION": {
+    "unit": 0.83,
+    "qty": 400.0
+   }
+  }
+ },
+ {
+  "source": "Corrugated Shelf Box.ods",
+  "sheet": "rejuv_others",
+  "row": 36,
+  "title": null,
+  "size": "COOKIE BOX 36 X 36",
+  "quantity": 2000.0,
+  "price_per_pc": 25.0,
+  "gross": 50000.0,
+  "paper_sheets": 1100.0,
+  "paper_price": 11.99,
+  "paper_cost": 13189.0,
+  "components": {
+   "Paper LGE": {
+    "qty": 2200.0,
+    "unit": 0.0,
+    "qf": "=[.E37]*2",
+    "col": "C"
+   },
+   "_E": {
+    "qty": 1100.0,
+    "unit": null,
+    "qf": "=[.B37]*1",
+    "col": "E"
+   },
+   "RUNNING": {
+    "qty": 2200.0,
+    "unit": null,
+    "qf": "=[.C37]",
+    "col": "F"
+   },
+   "CTP": {
+    "qty": 300.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "G"
+   },
+   "1ST 1K": {
+    "qty": 400.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "H"
+   },
+   "SUCC": {
+    "qty": 800.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "I"
+   },
+   "BLADE": {
+    "qty": 2500.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "J"
+   },
+   "DIECUT": {
+    "qty": 300.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "K"
+   },
+   "DIECUT2": {
+    "qty": 150.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "L"
+   },
+   "LALAMOVE": {
+    "qty": 1000.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "M"
+   },
+   "GLUING": {
+    "qty": 2200.0,
+    "unit": 0.4,
+    "qf": "=[.C37]",
+    "col": "N"
+   },
+   "LAMINATION": {
+    "qty": 1100.0,
+    "unit": 2.5,
+    "qf": "=[.E37]",
+    "col": "O"
+   },
+   "ACETATE": {
+    "qty": 2200.0,
+    "unit": 0.0,
+    "qf": "=[.C37]",
+    "col": "P"
+   }
+  },
+  "runnings": 1100.0,
+  "runnings_per_paper": null,
+  "colC": {
+   "v": 2200.0,
+   "f": "=[.E37]*2"
+  },
+  "outs": 2.0,
+  "pieces_yield": 2200.0,
+  "runnings_needed": 1000.0,
+  "waste_runnings": 100.0,
+  "total_cost": 24369.0,
+  "net": 25631.0,
+  "markup_x": 2.05,
+  "unit_cost": 12.184,
+  "cuts_per_paper": 1.0,
+  "pieces": 2200.0,
+  "waste_pct": 0.1,
+  "rates": {
+   "CTP": {
+    "unit": 4.0,
+    "qty": 300.0
+   },
+   "1ST 1K": {
+    "unit": 4.0,
+    "qty": 400.0
+   },
+   "SUCC": {
+    "unit": 1.0,
+    "qty": 800.0
+   },
+   "BLADE": {
+    "unit": 1.0,
+    "qty": 2500.0
+   },
+   "DIECUT": {
+    "unit": 1.0,
+    "qty": 300.0
+   },
+   "DIECUT2": {
+    "unit": 1.0,
+    "qty": 150.0
+   },
+   "LALAMOVE": {
+    "unit": 1.0,
+    "qty": 1000.0
+   },
+   "GLUING": {
+    "unit": 0.4,
+    "qty": 2200.0
+   },
+   "LAMINATION": {
+    "unit": 2.5,
+    "qty": 1100.0
+   },
+   "ACETATE": {
+    "unit": 0.0,
+    "qty": 2200.0
+   }
+  }
+ },
+ {
+  "source": "Corrugated Shelf Box.ods",
+  "sheet": "rejuv_others",
+  "row": 46,
+  "title": null,
+  "size": "PERFUME BOX 38 X 22",
+  "quantity": 3000.0,
+  "price_per_pc": 9.0,
+  "gross": 27000.0,
+  "paper_sheets": 400.0,
+  "paper_price": 12.85,
+  "paper_cost": 5140.0,
+  "components": {
+   "Paper LGE": {
+    "qty": 3200.0,
+    "unit": 0.0,
+    "qf": "=[.E47]*4",
+    "col": "C"
+   },
+   "_E": {
+    "qty": 800.0,
+    "unit": null,
+    "qf": "=[.B47]*2",
+    "col": "E"
+   },
+   "RUNNING": {
+    "qty": 3200.0,
+    "unit": null,
+    "qf": "=[.C47]",
+    "col": "F"
+   },
+   "CTP": {
+    "qty": 300.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "G"
+   },
+   "1ST 1K": {
+    "qty": 400.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "H"
+   },
+   "SUCC": {
+    "qty": 800.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "I"
+   },
+   "BLADE": {
+    "qty": 2000.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "J"
+   },
+   "DIECUT": {
+    "qty": 300.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "K"
+   },
+   "DIECUT2": {
+    "qty": 150.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "L"
+   },
+   "LALAMOVE": {
+    "qty": 1000.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "M"
+   },
+   "GLUING": {
+    "qty": 3200.0,
+    "unit": 0.4,
+    "qf": "=[.C47]",
+    "col": "N"
+   },
+   "LAMINATION": {
+    "qty": 800.0,
+    "unit": 1.05,
+    "qf": "=[.E47]",
+    "col": "O"
+   },
+   "ACETATE": {
+    "qty": 3200.0,
+    "unit": 0.0,
+    "qf": "=[.C47]",
+    "col": "P"
+   }
+  },
+  "runnings": 800.0,
+  "runnings_per_paper": null,
+  "colC": {
+   "v": 3200.0,
+   "f": "=[.E47]*4"
+  },
+  "outs": 4.0,
+  "pieces_yield": 3200.0,
+  "runnings_needed": 750.0,
+  "waste_runnings": 50.0,
+  "total_cost": 14310.0,
+  "net": 12690.0,
+  "markup_x": 1.89,
+  "unit_cost": 4.77,
+  "cuts_per_paper": 2.0,
+  "pieces": 3200.0,
+  "waste_pct": 0.06666666666666667,
+  "rates": {
+   "CTP": {
+    "unit": 4.0,
+    "qty": 300.0
+   },
+   "1ST 1K": {
+    "unit": 4.0,
+    "qty": 400.0
+   },
+   "SUCC": {
+    "unit": 1.0,
+    "qty": 800.0
+   },
+   "BLADE": {
+    "unit": 1.0,
+    "qty": 2000.0
+   },
+   "DIECUT": {
+    "unit": 1.0,
+    "qty": 300.0
+   },
+   "DIECUT2": {
+    "unit": 1.0,
+    "qty": 150.0
+   },
+   "LALAMOVE": {
+    "unit": 1.0,
+    "qty": 1000.0
+   },
+   "GLUING": {
+    "unit": 0.4,
+    "qty": 3200.0
+   },
+   "LAMINATION": {
+    "unit": 1.05,
+    "qty": 800.0
+   },
+   "ACETATE": {
+    "unit": 0.0,
+    "qty": 3200.0
+   }
+  }
+ },
+ {
+  "source": "Corrugated Shelf Box.ods",
+  "sheet": "rejuv_others",
+  "row": 53,
+  "title": null,
+  "size": "PERFUME BOX 38 X 22",
+  "quantity": 3000.0,
+  "price_per_pc": 12.0,
+  "gross": 36000.0,
+  "paper_sheets": 800.0,
+  "paper_price": 10.5,
+  "paper_cost": 8400.0,
+  "components": {
+   "Paper LGE": {
+    "qty": 3200.0,
+    "unit": 0.0,
+    "qf": "=[.E54]*2",
+    "col": "C"
+   },
+   "_E": {
+    "qty": 1600.0,
+    "unit": null,
+    "qf": "=[.B54]*2",
+    "col": "E"
+   },
+   "RUNNING": {
+    "qty": 3200.0,
+    "unit": null,
+    "qf": "=[.C54]",
+    "col": "F"
+   },
+   "CTP": {
+    "qty": 300.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "G"
+   },
+   "1ST 1K": {
+    "qty": 400.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "H"
+   },
+   "SUCC": {
+    "qty": 800.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "I"
+   },
+   "BLADE": {
+    "qty": 2000.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "J"
+   },
+   "DIECUT": {
+    "qty": 300.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "K"
+   },
+   "DIECUT2": {
+    "qty": 150.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "L"
+   },
+   "LALAMOVE": {
+    "qty": 1000.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "M"
+   },
+   "GLUING": {
+    "qty": 3200.0,
+    "unit": 0.4,
+    "qf": "=[.C54]",
+    "col": "N"
+   },
+   "LAMINATION": {
+    "qty": 1600.0,
+    "unit": 0.85,
+    "qf": "=[.E54]",
+    "col": "O"
+   },
+   "ACETATE": {
+    "qty": 3200.0,
+    "unit": 0.0,
+    "qf": "=[.C54]",
+    "col": "P"
+   }
+  },
+  "runnings": 1600.0,
+  "runnings_per_paper": null,
+  "colC": {
+   "v": 3200.0,
+   "f": "=[.E54]*2"
+  },
+  "outs": 2.0,
+  "pieces_yield": 3200.0,
+  "runnings_needed": 1500.0,
+  "waste_runnings": 100.0,
+  "total_cost": 18090.0,
+  "net": 17910.0,
+  "markup_x": 1.99,
+  "unit_cost": 6.03,
+  "cuts_per_paper": 2.0,
+  "pieces": 3200.0,
+  "waste_pct": 0.06666666666666667,
+  "rates": {
+   "CTP": {
+    "unit": 4.0,
+    "qty": 300.0
+   },
+   "1ST 1K": {
+    "unit": 4.0,
+    "qty": 400.0
+   },
+   "SUCC": {
+    "unit": 1.0,
+    "qty": 800.0
+   },
+   "BLADE": {
+    "unit": 1.0,
+    "qty": 2000.0
+   },
+   "DIECUT": {
+    "unit": 1.0,
+    "qty": 300.0
+   },
+   "DIECUT2": {
+    "unit": 1.0,
+    "qty": 150.0
+   },
+   "LALAMOVE": {
+    "unit": 1.0,
+    "qty": 1000.0
+   },
+   "GLUING": {
+    "unit": 0.4,
+    "qty": 3200.0
+   },
+   "LAMINATION": {
+    "unit": 0.85,
+    "qty": 1600.0
+   },
+   "ACETATE": {
+    "unit": 0.0,
+    "qty": 3200.0
+   }
+  }
+ },
+ {
+  "source": "Corrugated Shelf Box.ods",
+  "sheet": "rejuv_others",
+  "row": 63,
+  "title": "Nwhite box",
+  "size": "PERFUME BOX 38 X 22",
+  "quantity": 3000.0,
+  "price_per_pc": 11.0,
+  "gross": 33000.0,
+  "paper_sheets": 135.0,
+  "paper_price": 24.2,
+  "paper_cost": 3267.0,
+  "components": {
+   "Paper LGE": {
+    "qty": 3240.0,
+    "unit": 0.0,
+    "qf": "=[.E65]*6",
+    "col": "C"
+   },
+   "_E": {
+    "qty": 540.0,
+    "unit": null,
+    "qf": "=[.B65]*4",
+    "col": "E"
+   },
+   "RUNNING": {
+    "qty": 3240.0,
+    "unit": null,
+    "qf": "=[.C65]",
+    "col": "F"
+   },
+   "CTP": {
+    "qty": 300.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "G"
+   },
+   "1ST 1K": {
+    "qty": 400.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "H"
+   },
+   "SUCC": {
+    "qty": 800.0,
+    "unit": null,
+    "qf": "",
+    "col": "I"
+   },
+   "BLADE": {
+    "qty": 2500.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "J"
+   },
+   "DIECUT": {
+    "qty": 300.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "K"
+   },
+   "DIECUT2": {
+    "qty": 150.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "L"
+   },
+   "Emboss": {
+    "qty": 450.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "M"
+   },
+   "Stamping": {
+    "qty": 3240.0,
+    "unit": 0.5,
+    "qf": "=[.C65]",
+    "col": "N"
+   },
+   "Cliche": {
+    "qty": 2000.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "O"
+   },
+   "GLUING": {
+    "qty": 3240.0,
+    "unit": 0.4,
+    "qf": "=[.C65]",
+    "col": "P"
+   },
+   "Lamination": {
+    "qty": 540.0,
+    "unit": 2.16,
+    "qf": "=[.E65]",
+    "col": "Q"
+   }
+  },
+  "runnings": 540.0,
+  "runnings_per_paper": null,
+  "colC": {
+   "v": 3240.0,
+   "f": "=[.E65]*6"
+  },
+  "outs": 6.0,
+  "pieces_yield": 3240.0,
+  "runnings_needed": 500.0,
+  "waste_runnings": 40.0,
+  "total_cost": 15549.4,
+  "net": 17450.6,
+  "markup_x": 2.12,
+  "unit_cost": 5.183,
+  "cuts_per_paper": 4.0,
+  "pieces": 3240.0,
+  "waste_pct": 0.08,
+  "rates": {
+   "CTP": {
+    "unit": 4.0,
+    "qty": 300.0
+   },
+   "1ST 1K": {
+    "unit": 4.0,
+    "qty": 400.0
+   },
+   "BLADE": {
+    "unit": 1.0,
+    "qty": 2500.0
+   },
+   "DIECUT": {
+    "unit": 1.0,
+    "qty": 300.0
+   },
+   "DIECUT2": {
+    "unit": 1.0,
+    "qty": 150.0
+   },
+   "EMBOSS": {
+    "unit": 1.0,
+    "qty": 450.0
+   },
+   "STAMPING": {
+    "unit": 0.5,
+    "qty": 3240.0
+   },
+   "CLICHE": {
+    "unit": 1.0,
+    "qty": 2000.0
+   },
+   "GLUING": {
+    "unit": 0.4,
+    "qty": 3240.0
+   },
+   "LAMINATION": {
+    "unit": 2.16,
+    "qty": 540.0
+   }
+  }
+ },
+ {
+  "source": "Corrugated Shelf Box.ods",
+  "sheet": "rejuv_others",
+  "row": 73,
+  "title": "Kagayaku box",
+  "size": "PERFUME BOX 38 X 22",
+  "quantity": 5000.0,
+  "price_per_pc": 12.0,
+  "gross": 60000.0,
+  "paper_sheets": 900.0,
+  "paper_price": 13.7,
+  "paper_cost": 12330.0,
+  "components": {
+   "Paper LGE": {
+    "qty": 5400.0,
+    "unit": 0.0,
+    "qf": "=[.E75]*3",
+    "col": "C"
+   },
+   "_E": {
+    "qty": 1800.0,
+    "unit": null,
+    "qf": "=[.B75]*2",
+    "col": "E"
+   },
+   "RUNNING": {
+    "qty": 5400.0,
+    "unit": null,
+    "qf": "=[.C75]",
+    "col": "F"
+   },
+   "CTP": {
+    "qty": 300.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "G"
+   },
+   "1ST 1K": {
+    "qty": 400.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "H"
+   },
+   "SUCC": {
+    "qty": 800.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "I"
+   },
+   "BLADE": {
+    "qty": 3500.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "J"
+   },
+   "DIECUT": {
+    "qty": 300.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "K"
+   },
+   "DIECUT2": {
+    "qty": 150.0,
+    "unit": 2.0,
+    "qf": "",
+    "col": "L"
+   },
+   "Emboss": {
+    "qty": 450.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "M"
+   },
+   "Stamping": {
+    "qty": 5400.0,
+    "unit": 0.0,
+    "qf": "=[.C75]",
+    "col": "N"
+   },
+   "Cliche": {
+    "qty": 2000.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "O"
+   },
+   "GLUING": {
+    "qty": 5400.0,
+    "unit": 0.4,
+    "qf": "=[.C75]",
+    "col": "P"
+   },
+   "Lamination": {
+    "qty": 5400.0,
+    "unit": 0.81,
+    "qf": "=[.P75]",
+    "col": "Q"
+   }
+  },
+  "runnings": 1800.0,
+  "runnings_per_paper": null,
+  "colC": {
+   "v": 5400.0,
+   "f": "=[.E75]*3"
+  },
+  "outs": 3.0,
+  "pieces_yield": 5400.0,
+  "runnings_needed": 1666.6666666666667,
+  "waste_runnings": 133.33333333333326,
+  "total_cost": 26564.0,
+  "net": 33436.0,
+  "markup_x": 2.26,
+  "unit_cost": 5.313,
+  "cuts_per_paper": 2.0,
+  "pieces": 5400.0,
+  "waste_pct": 0.07999999999999995,
+  "rates": {
+   "CTP": {
+    "unit": 4.0,
+    "qty": 300.0
+   },
+   "1ST 1K": {
+    "unit": 4.0,
+    "qty": 400.0
+   },
+   "SUCC": {
+    "unit": 1.0,
+    "qty": 800.0
+   },
+   "BLADE": {
+    "unit": 1.0,
+    "qty": 3500.0
+   },
+   "DIECUT": {
+    "unit": 1.0,
+    "qty": 300.0
+   },
+   "DIECUT2": {
+    "unit": 2.0,
+    "qty": 150.0
+   },
+   "EMBOSS": {
+    "unit": 0.0,
+    "qty": 450.0
+   },
+   "STAMPING": {
+    "unit": 0.0,
+    "qty": 5400.0
+   },
+   "CLICHE": {
+    "unit": 0.0,
+    "qty": 2000.0
+   },
+   "GLUING": {
+    "unit": 0.4,
+    "qty": 5400.0
+   },
+   "LAMINATION": {
+    "unit": 0.81,
+    "qty": 5400.0
+   }
+  }
+ },
+ {
+  "source": "Corrugated Shelf Box.ods",
+  "sheet": "rejuv_others",
+  "row": 83,
+  "title": "Perfume box",
+  "size": "PERFUME BOX 38 X 22",
+  "quantity": 2000.0,
+  "price_per_pc": 12.0,
+  "gross": 24000.0,
+  "paper_sheets": 100.0,
+  "paper_price": 24.5,
+  "paper_cost": 2450.0,
+  "components": {
+   "Paper LGE": {
+    "qty": 2400.0,
+    "unit": 0.0,
+    "qf": "=[.E88]*6",
+    "col": "C"
+   },
+   "_E": {
+    "qty": 400.0,
+    "unit": null,
+    "qf": "=[.B88]*4",
+    "col": "E"
+   },
+   "RUNNING": {
+    "qty": 2400.0,
+    "unit": null,
+    "qf": "=[.C88]",
+    "col": "F"
+   },
+   "CTP": {
+    "qty": 300.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "G"
+   },
+   "1ST 1K": {
+    "qty": 400.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "H"
+   },
+   "SUCC": {
+    "qty": 800.0,
+    "unit": null,
+    "qf": "",
+    "col": "I"
+   },
+   "BLADE": {
+    "qty": 3500.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "J"
+   },
+   "DIECUT": {
+    "qty": 300.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "K"
+   },
+   "DIECUT2": {
+    "qty": 150.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "L"
+   },
+   "Emboss": {
+    "qty": 450.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "M"
+   },
+   "Stamping": {
+    "qty": 2400.0,
+    "unit": 0.0,
+    "qf": "=[.C88]",
+    "col": "N"
+   },
+   "Cliche": {
+    "qty": 2000.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "O"
+   },
+   "GLUING": {
+    "qty": 2400.0,
+    "unit": 0.4,
+    "qf": "=[.C88]",
+    "col": "P"
+   },
+   "Lamination": {
+    "qty": 2400.0,
+    "unit": 0.73,
+    "qf": "=[.P88]",
+    "col": "Q"
+   }
+  },
+  "runnings": 400.0,
+  "runnings_per_paper": null,
+  "colC": {
+   "v": 2400.0,
+   "f": "=[.E88]*6"
+  },
+  "outs": 6.0,
+  "pieces_yield": 2400.0,
+  "runnings_needed": 333.3333333333333,
+  "waste_runnings": 66.66666666666669,
+  "total_cost": 11912.0,
+  "net": 12088.0,
+  "markup_x": 2.01,
+  "unit_cost": 5.956,
+  "cuts_per_paper": 4.0,
+  "pieces": 2400.0,
+  "waste_pct": 0.20000000000000007,
+  "rates": {
+   "CTP": {
+    "unit": 4.0,
+    "qty": 300.0
+   },
+   "1ST 1K": {
+    "unit": 4.0,
+    "qty": 400.0
+   },
+   "BLADE": {
+    "unit": 1.0,
+    "qty": 3500.0
+   },
+   "DIECUT": {
+    "unit": 1.0,
+    "qty": 300.0
+   },
+   "DIECUT2": {
+    "unit": 1.0,
+    "qty": 150.0
+   },
+   "EMBOSS": {
+    "unit": 0.0,
+    "qty": 450.0
+   },
+   "STAMPING": {
+    "unit": 0.0,
+    "qty": 2400.0
+   },
+   "CLICHE": {
+    "unit": 0.0,
+    "qty": 2000.0
+   },
+   "GLUING": {
+    "unit": 0.4,
+    "qty": 2400.0
+   },
+   "LAMINATION": {
+    "unit": 0.73,
+    "qty": 2400.0
+   }
+  }
+ },
+ {
+  "source": "Corrugated Shelf Box.ods",
+  "sheet": "rejuv_others",
+  "row": 93,
+  "title": "Choco Box",
+  "size": "PERFUME BOX 38 X 22",
+  "quantity": 1000.0,
+  "price_per_pc": 22.0,
+  "gross": 22000.0,
+  "paper_sheets": 150.0,
+  "paper_price": 24.0,
+  "paper_cost": 3600.0,
+  "components": {
+   "Paper LGE": {
+    "qty": 1200.0,
+    "unit": 0.0,
+    "qf": "=[.E99]*2",
+    "col": "C"
+   },
+   "_E": {
+    "qty": 600.0,
+    "unit": null,
+    "qf": "=[.B99]*4",
+    "col": "E"
+   },
+   "RUNNING": {
+    "qty": 1200.0,
+    "unit": null,
+    "qf": "=[.C99]",
+    "col": "F"
+   },
+   "CTP": {
+    "qty": 300.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "G"
+   },
+   "1ST 1K": {
+    "qty": 400.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "H"
+   },
+   "SUCC": {
+    "qty": 800.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "I"
+   },
+   "BLADE": {
+    "qty": 2500.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "J"
+   },
+   "DIECUT": {
+    "qty": 300.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "K"
+   },
+   "DIECUT2": {
+    "qty": 150.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "L"
+   },
+   "Emboss": {
+    "qty": 450.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "M"
+   },
+   "Stamping": {
+    "qty": 1200.0,
+    "unit": 0.0,
+    "qf": "=[.C99]",
+    "col": "N"
+   },
+   "Cliche": {
+    "qty": 2000.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "O"
+   },
+   "GLUING": {
+    "qty": 1200.0,
+    "unit": 0.4,
+    "qf": "=[.C99]",
+    "col": "P"
+   },
+   "Lamination": {
+    "qty": 600.0,
+    "unit": 1.6,
+    "qf": "=[.E99]",
+    "col": "Q"
+   }
+  },
+  "runnings": 600.0,
+  "runnings_per_paper": null,
+  "colC": {
+   "v": 1200.0,
+   "f": "=[.E99]*2"
+  },
+  "outs": 2.0,
+  "pieces_yield": 1200.0,
+  "runnings_needed": 500.0,
+  "waste_runnings": 100.0,
+  "total_cost": 11590.0,
+  "net": 10410.0,
+  "markup_x": 1.9,
+  "unit_cost": 11.59,
+  "cuts_per_paper": 4.0,
+  "pieces": 1200.0,
+  "waste_pct": 0.2,
+  "rates": {
+   "CTP": {
+    "unit": 4.0,
+    "qty": 300.0
+   },
+   "1ST 1K": {
+    "unit": 4.0,
+    "qty": 400.0
+   },
+   "SUCC": {
+    "unit": 1.0,
+    "qty": 800.0
+   },
+   "BLADE": {
+    "unit": 1.0,
+    "qty": 2500.0
+   },
+   "DIECUT": {
+    "unit": 1.0,
+    "qty": 300.0
+   },
+   "DIECUT2": {
+    "unit": 1.0,
+    "qty": 150.0
+   },
+   "EMBOSS": {
+    "unit": 0.0,
+    "qty": 450.0
+   },
+   "STAMPING": {
+    "unit": 0.0,
+    "qty": 1200.0
+   },
+   "CLICHE": {
+    "unit": 0.0,
+    "qty": 2000.0
+   },
+   "GLUING": {
+    "unit": 0.4,
+    "qty": 1200.0
+   },
+   "LAMINATION": {
+    "unit": 1.6,
+    "qty": 600.0
+   }
+  }
+ },
+ {
+  "source": "Corrugated Shelf Box.ods",
+  "sheet": "rejuv_others",
+  "row": 98,
+  "title": "Choco Box",
+  "size": "PERFUME BOX 38 X 22",
+  "quantity": 2000.0,
+  "price_per_pc": 18.0,
+  "gross": 36000.0,
+  "paper_sheets": 275.0,
+  "paper_price": 24.0,
+  "paper_cost": 6600.0,
+  "components": {
+   "Paper LGE": {
+    "qty": 2200.0,
+    "unit": 0.0,
+    "qf": "=[.E104]*2",
+    "col": "C"
+   },
+   "_E": {
+    "qty": 1100.0,
+    "unit": null,
+    "qf": "=[.B104]*4",
+    "col": "E"
+   },
+   "RUNNING": {
+    "qty": 2200.0,
+    "unit": null,
+    "qf": "=[.C104]",
+    "col": "F"
+   },
+   "CTP": {
+    "qty": 300.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "G"
+   },
+   "1ST 1K": {
+    "qty": 400.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "H"
+   },
+   "SUCC": {
+    "qty": 800.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "I"
+   },
+   "BLADE": {
+    "qty": 2500.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "J"
+   },
+   "DIECUT": {
+    "qty": 300.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "K"
+   },
+   "DIECUT2": {
+    "qty": 150.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "L"
+   },
+   "Emboss": {
+    "qty": 450.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "M"
+   },
+   "Stamping": {
+    "qty": 2200.0,
+    "unit": 0.0,
+    "qf": "=[.C104]",
+    "col": "N"
+   },
+   "Cliche": {
+    "qty": 2000.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "O"
+   },
+   "GLUING": {
+    "qty": 2200.0,
+    "unit": 0.4,
+    "qf": "=[.C104]",
+    "col": "P"
+   },
+   "Lamination": {
+    "qty": 2200.0,
+    "unit": 1.6,
+    "qf": "=[.P104]",
+    "col": "Q"
+   }
+  },
+  "runnings": 1100.0,
+  "runnings_per_paper": null,
+  "colC": {
+   "v": 2200.0,
+   "f": "=[.E104]*2"
+  },
+  "outs": 2.0,
+  "pieces_yield": 2200.0,
+  "runnings_needed": 1000.0,
+  "waste_runnings": 100.0,
+  "total_cost": 17550.0,
+  "net": 18450.0,
+  "markup_x": 2.05,
+  "unit_cost": 8.775,
+  "cuts_per_paper": 4.0,
+  "pieces": 2200.0,
+  "waste_pct": 0.1,
+  "rates": {
+   "CTP": {
+    "unit": 4.0,
+    "qty": 300.0
+   },
+   "1ST 1K": {
+    "unit": 4.0,
+    "qty": 400.0
+   },
+   "SUCC": {
+    "unit": 1.0,
+    "qty": 800.0
+   },
+   "BLADE": {
+    "unit": 1.0,
+    "qty": 2500.0
+   },
+   "DIECUT": {
+    "unit": 1.0,
+    "qty": 300.0
+   },
+   "DIECUT2": {
+    "unit": 1.0,
+    "qty": 150.0
+   },
+   "EMBOSS": {
+    "unit": 0.0,
+    "qty": 450.0
+   },
+   "STAMPING": {
+    "unit": 0.0,
+    "qty": 2200.0
+   },
+   "CLICHE": {
+    "unit": 0.0,
+    "qty": 2000.0
+   },
+   "GLUING": {
+    "unit": 0.4,
+    "qty": 2200.0
+   },
+   "LAMINATION": {
+    "unit": 1.6,
+    "qty": 2200.0
+   }
+  }
+ },
+ {
+  "source": "Corrugated Shelf Box.ods",
+  "sheet": "rejuv_others",
+  "row": 103,
+  "title": "Choco Box",
+  "size": "PERFUME BOX 38 X 22",
+  "quantity": 5000.0,
+  "price_per_pc": 14.0,
+  "gross": 70000.0,
+  "paper_sheets": 700.0,
+  "paper_price": 24.0,
+  "paper_cost": 16800.0,
+  "components": {
+   "Paper LGE": {
+    "qty": 5600.0,
+    "unit": 0.0,
+    "qf": "=[.E109]*2",
+    "col": "C"
+   },
+   "_E": {
+    "qty": 2800.0,
+    "unit": null,
+    "qf": "=[.B109]*4",
+    "col": "E"
+   },
+   "RUNNING": {
+    "qty": 5600.0,
+    "unit": null,
+    "qf": "=[.C109]",
+    "col": "F"
+   },
+   "CTP": {
+    "qty": 300.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "G"
+   },
+   "1ST 1K": {
+    "qty": 400.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "H"
+   },
+   "SUCC": {
+    "qty": 800.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "I"
+   },
+   "BLADE": {
+    "qty": 2500.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "J"
+   },
+   "DIECUT": {
+    "qty": 300.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "K"
+   },
+   "DIECUT2": {
+    "qty": 150.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "L"
+   },
+   "Emboss": {
+    "qty": 450.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "M"
+   },
+   "Stamping": {
+    "qty": 5600.0,
+    "unit": 0.0,
+    "qf": "=[.C109]",
+    "col": "N"
+   },
+   "Cliche": {
+    "qty": 2000.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "O"
+   },
+   "GLUING": {
+    "qty": 5600.0,
+    "unit": 0.4,
+    "qf": "=[.C109]",
+    "col": "P"
+   },
+   "Lamination": {
+    "qty": 5600.0,
+    "unit": 1.6,
+    "qf": "=[.P109]",
+    "col": "Q"
+   },
+   "_S": {
+    "qty": 17450.6,
+    "unit": null,
+    "qf": "=[.A67]-[.R67]",
+    "col": "S"
+   }
+  },
+  "runnings": 2800.0,
+  "runnings_per_paper": null,
+  "colC": {
+   "v": 5600.0,
+   "f": "=[.E109]*2"
+  },
+  "outs": 2.0,
+  "pieces_yield": 5600.0,
+  "runnings_needed": 2500.0,
+  "waste_runnings": 300.0,
+  "total_cost": 34550.0,
+  "net": 35450.0,
+  "markup_x": 2.03,
+  "unit_cost": 6.91,
+  "cuts_per_paper": 4.0,
+  "pieces": 5600.0,
+  "waste_pct": 0.12,
+  "rates": {
+   "CTP": {
+    "unit": 4.0,
+    "qty": 300.0
+   },
+   "1ST 1K": {
+    "unit": 4.0,
+    "qty": 400.0
+   },
+   "SUCC": {
+    "unit": 1.0,
+    "qty": 800.0
+   },
+   "BLADE": {
+    "unit": 1.0,
+    "qty": 2500.0
+   },
+   "DIECUT": {
+    "unit": 1.0,
+    "qty": 300.0
+   },
+   "DIECUT2": {
+    "unit": 1.0,
+    "qty": 150.0
+   },
+   "EMBOSS": {
+    "unit": 0.0,
+    "qty": 450.0
+   },
+   "STAMPING": {
+    "unit": 0.0,
+    "qty": 5600.0
+   },
+   "CLICHE": {
+    "unit": 0.0,
+    "qty": 2000.0
+   },
+   "GLUING": {
+    "unit": 0.4,
+    "qty": 5600.0
+   },
+   "LAMINATION": {
+    "unit": 1.6,
+    "qty": 5600.0
+   }
+  }
+ },
+ {
+  "source": "Corrugated Shelf Box.ods",
+  "sheet": "rejuv_others",
+  "row": 112,
+  "title": "Choco Box",
+  "size": "Aegean Soap Box (6.2x6.2x3 cm)",
+  "quantity": 10000.0,
+  "price_per_pc": 8.0,
+  "gross": 80000.0,
+  "paper_sheets": 430.0,
+  "paper_price": 24.2,
+  "paper_cost": 10406.0,
+  "components": {
+   "Paper LGE": {
+    "qty": 10320.0,
+    "unit": 0.0,
+    "qf": "=[.E118]*6",
+    "col": "C"
+   },
+   "_E": {
+    "qty": 1720.0,
+    "unit": null,
+    "qf": "=[.B118]*4",
+    "col": "E"
+   },
+   "RUNNING": {
+    "qty": 10320.0,
+    "unit": null,
+    "qf": "=[.C118]",
+    "col": "F"
+   },
+   "CTP": {
+    "qty": 300.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "G"
+   },
+   "1ST 1K": {
+    "qty": 400.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "H"
+   },
+   "SUCC": {
+    "qty": 800.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "I"
+   },
+   "BLADE": {
+    "qty": 2500.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "J"
+   },
+   "DIECUT": {
+    "qty": 300.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "K"
+   },
+   "DIECUT2": {
+    "qty": 150.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "L"
+   },
+   "Emboss": {
+    "qty": 450.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "M"
+   },
+   "Stamping": {
+    "qty": 10320.0,
+    "unit": 0.4,
+    "qf": "=[.C118]",
+    "col": "N"
+   },
+   "Cliche": {
+    "qty": 2000.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "O"
+   },
+   "GLUING": {
+    "qty": 10320.0,
+    "unit": 0.4,
+    "qf": "=[.C118]",
+    "col": "P"
+   },
+   "Lamination": {
+    "qty": 1720.0,
+    "unit": 2.16,
+    "qf": "=[.E118]",
+    "col": "Q"
+   }
+  },
+  "runnings": 1720.0,
+  "runnings_per_paper": null,
+  "colC": {
+   "v": 10320.0,
+   "f": "=[.E118]*6"
+  },
+  "outs": 6.0,
+  "pieces_yield": 10320.0,
+  "runnings_needed": 1666.6666666666667,
+  "waste_runnings": 53.33333333333326,
+  "total_cost": 31377.2,
+  "net": 48622.8,
+  "markup_x": 2.55,
+  "unit_cost": 3.138,
+  "cuts_per_paper": 4.0,
+  "pieces": 10320.0,
+  "waste_pct": 0.03199999999999995,
+  "rates": {
+   "CTP": {
+    "unit": 4.0,
+    "qty": 300.0
+   },
+   "1ST 1K": {
+    "unit": 4.0,
+    "qty": 400.0
+   },
+   "SUCC": {
+    "unit": 1.0,
+    "qty": 800.0
+   },
+   "BLADE": {
+    "unit": 1.0,
+    "qty": 2500.0
+   },
+   "DIECUT": {
+    "unit": 1.0,
+    "qty": 300.0
+   },
+   "DIECUT2": {
+    "unit": 1.0,
+    "qty": 150.0
+   },
+   "EMBOSS": {
+    "unit": 1.0,
+    "qty": 450.0
+   },
+   "STAMPING": {
+    "unit": 0.4,
+    "qty": 10320.0
+   },
+   "CLICHE": {
+    "unit": 1.0,
+    "qty": 2000.0
+   },
+   "GLUING": {
+    "unit": 0.4,
+    "qty": 10320.0
+   },
+   "LAMINATION": {
+    "unit": 2.16,
+    "qty": 1720.0
+   }
+  }
+ },
+ {
+  "source": "Corrugated Shelf Box.ods",
+  "sheet": "rejuv_others",
+  "row": 123,
+  "title": "Beau Mich",
+  "size": "Aegean Soap Box (6.2x6.2x3 cm)",
+  "quantity": 5000.0,
+  "price_per_pc": 7.0,
+  "gross": 35000.0,
+  "paper_sheets": 700.0,
+  "paper_price": 15.7,
+  "paper_cost": 10990.0,
+  "components": {
+   "Paper LGE": {
+    "qty": 5600.0,
+    "unit": 0.0,
+    "qf": "=[.E129]*4",
+    "col": "C"
+   },
+   "_E": {
+    "qty": 1400.0,
+    "unit": null,
+    "qf": "=[.B129]*2",
+    "col": "E"
+   },
+   "RUNNING": {
+    "qty": 5600.0,
+    "unit": null,
+    "qf": "=[.C129]",
+    "col": "F"
+   },
+   "CTP": {
+    "qty": 300.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "G"
+   },
+   "1ST 1K": {
+    "qty": 400.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "H"
+   },
+   "SUCC": {
+    "qty": 800.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "I"
+   },
+   "BLADE": {
+    "qty": 2500.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "J"
+   },
+   "DIECUT": {
+    "qty": 300.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "K"
+   },
+   "DIECUT2": {
+    "qty": 150.0,
+    "unit": null,
+    "qf": "",
+    "col": "L"
+   },
+   "Emboss": {
+    "qty": 450.0,
+    "unit": null,
+    "qf": "",
+    "col": "M"
+   },
+   "Stamping": {
+    "qty": 5600.0,
+    "unit": 0.0,
+    "qf": "=[.C129]",
+    "col": "N"
+   },
+   "Cliche": {
+    "qty": 2000.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "O"
+   },
+   "GLUING": {
+    "qty": 5600.0,
+    "unit": 0.4,
+    "qf": "=[.C129]",
+    "col": "P"
+   },
+   "Lamination": {
+    "qty": 1400.0,
+    "unit": 0.94,
+    "qf": "=[.E129]",
+    "col": "Q"
+   },
+   "_S": {
+    "qty": 18450.0,
+    "unit": null,
+    "qf": "=[.A106]-[.R106]",
+    "col": "S"
+   }
+  },
+  "runnings": 1400.0,
+  "runnings_per_paper": null,
+  "colC": {
+   "v": 5600.0,
+   "f": "=[.E129]*4"
+  },
+  "outs": 4.0,
+  "pieces_yield": 5600.0,
+  "runnings_needed": 1250.0,
+  "waste_runnings": 150.0,
+  "total_cost": 20946.0,
+  "net": 14054.0,
+  "markup_x": 1.67,
+  "unit_cost": 4.189,
+  "cuts_per_paper": 2.0,
+  "pieces": 5600.0,
+  "waste_pct": 0.12,
+  "rates": {
+   "CTP": {
+    "unit": 4.0,
+    "qty": 300.0
+   },
+   "1ST 1K": {
+    "unit": 4.0,
+    "qty": 400.0
+   },
+   "SUCC": {
+    "unit": 1.0,
+    "qty": 800.0
+   },
+   "BLADE": {
+    "unit": 1.0,
+    "qty": 2500.0
+   },
+   "DIECUT": {
+    "unit": 1.0,
+    "qty": 300.0
+   },
+   "STAMPING": {
+    "unit": 0.0,
+    "qty": 5600.0
+   },
+   "CLICHE": {
+    "unit": 0.0,
+    "qty": 2000.0
+   },
+   "GLUING": {
+    "unit": 0.4,
+    "qty": 5600.0
+   },
+   "LAMINATION": {
+    "unit": 0.94,
+    "qty": 1400.0
+   }
+  }
+ },
+ {
+  "source": "Corrugated Shelf Box.ods",
+  "sheet": "rejuv_others",
+  "row": 128,
+  "title": "Beau Mich",
+  "size": "Aegean Soap Box (6.2x6.2x3 cm)",
+  "quantity": 5000.0,
+  "price_per_pc": 9.0,
+  "gross": 45000.0,
+  "paper_sheets": 925.0,
+  "paper_price": 12.03,
+  "paper_cost": 11127.75,
+  "components": {
+   "Paper LGE": {
+    "qty": 5550.0,
+    "unit": 0.0,
+    "qf": "=[.E134]*3",
+    "col": "C"
+   },
+   "_E": {
+    "qty": 1850.0,
+    "unit": null,
+    "qf": "=[.B134]*2",
+    "col": "E"
+   },
+   "RUNNING": {
+    "qty": 5550.0,
+    "unit": null,
+    "qf": "=[.C134]",
+    "col": "F"
+   },
+   "CTP": {
+    "qty": 300.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "G"
+   },
+   "1ST 1K": {
+    "qty": 400.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "H"
+   },
+   "SUCC": {
+    "qty": 800.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "I"
+   },
+   "BLADE": {
+    "qty": 2500.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "J"
+   },
+   "DIECUT": {
+    "qty": 300.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "K"
+   },
+   "DIECUT2": {
+    "qty": 150.0,
+    "unit": null,
+    "qf": "",
+    "col": "L"
+   },
+   "Emboss": {
+    "qty": 450.0,
+    "unit": null,
+    "qf": "",
+    "col": "M"
+   },
+   "Stamping": {
+    "qty": 5550.0,
+    "unit": 0.4,
+    "qf": "=[.C134]",
+    "col": "N"
+   },
+   "Cliche": {
+    "qty": 2000.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "O"
+   },
+   "GLUING": {
+    "qty": 5550.0,
+    "unit": 0.4,
+    "qf": "=[.C134]",
+    "col": "P"
+   },
+   "Lamination": {
+    "qty": 1850.0,
+    "unit": 0.72,
+    "qf": "=[.E134]",
+    "col": "Q"
+   },
+   "_S": {
+    "qty": 35450.0,
+    "unit": null,
+    "qf": "=[.A111]-[.R111]",
+    "col": "S"
+   }
+  },
+  "runnings": 1850.0,
+  "runnings_per_paper": null,
+  "colC": {
+   "v": 5550.0,
+   "f": "=[.E134]*3"
+  },
+  "outs": 3.0,
+  "pieces_yield": 5550.0,
+  "runnings_needed": 1666.6666666666667,
+  "waste_runnings": 183.33333333333326,
+  "total_cost": 25299.75,
+  "net": 19700.25,
+  "markup_x": 1.78,
+  "unit_cost": 5.06,
+  "cuts_per_paper": 2.0,
+  "pieces": 5550.0,
+  "waste_pct": 0.10999999999999995,
+  "rates": {
+   "CTP": {
+    "unit": 4.0,
+    "qty": 300.0
+   },
+   "1ST 1K": {
+    "unit": 4.0,
+    "qty": 400.0
+   },
+   "SUCC": {
+    "unit": 1.0,
+    "qty": 800.0
+   },
+   "BLADE": {
+    "unit": 1.0,
+    "qty": 2500.0
+   },
+   "DIECUT": {
+    "unit": 1.0,
+    "qty": 300.0
+   },
+   "STAMPING": {
+    "unit": 0.4,
+    "qty": 5550.0
+   },
+   "CLICHE": {
+    "unit": 1.0,
+    "qty": 2000.0
+   },
+   "GLUING": {
+    "unit": 0.4,
+    "qty": 5550.0
+   },
+   "LAMINATION": {
+    "unit": 0.72,
+    "qty": 1850.0
+   }
+  }
+ },
+ {
+  "source": "Corrugated Shelf Box.ods",
+  "sheet": "rejuv_others",
+  "row": 133,
+  "title": "Beau Mich",
+  "size": "Aegean Soap Box (6.2x6.2x3 cm)",
+  "quantity": 10000.0,
+  "price_per_pc": 8.0,
+  "gross": 80000.0,
+  "paper_sheets": 1800.0,
+  "paper_price": 12.03,
+  "paper_cost": 21654.0,
+  "components": {
+   "Paper LGE": {
+    "qty": 10800.0,
+    "unit": 0.0,
+    "qf": "=[.E139]*3",
+    "col": "C"
+   },
+   "_E": {
+    "qty": 3600.0,
+    "unit": null,
+    "qf": "=[.B139]*2",
+    "col": "E"
+   },
+   "RUNNING": {
+    "qty": 10800.0,
+    "unit": null,
+    "qf": "=[.C139]",
+    "col": "F"
+   },
+   "CTP": {
+    "qty": 300.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "G"
+   },
+   "1ST 1K": {
+    "qty": 400.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "H"
+   },
+   "SUCC": {
+    "qty": 800.0,
+    "unit": 3.0,
+    "qf": "",
+    "col": "I"
+   },
+   "BLADE": {
+    "qty": 2500.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "J"
+   },
+   "DIECUT": {
+    "qty": 300.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "K"
+   },
+   "DIECUT2": {
+    "qty": 150.0,
+    "unit": null,
+    "qf": "",
+    "col": "L"
+   },
+   "Emboss": {
+    "qty": 450.0,
+    "unit": null,
+    "qf": "",
+    "col": "M"
+   },
+   "Stamping": {
+    "qty": 10800.0,
+    "unit": 0.4,
+    "qf": "=[.C139]",
+    "col": "N"
+   },
+   "Cliche": {
+    "qty": 2000.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "O"
+   },
+   "GLUING": {
+    "qty": 10800.0,
+    "unit": 0.4,
+    "qf": "=[.C139]",
+    "col": "P"
+   },
+   "Lamination": {
+    "qty": 3600.0,
+    "unit": 0.72,
+    "qf": "=[.E139]",
+    "col": "Q"
+   }
+  },
+  "runnings": 3600.0,
+  "runnings_per_paper": null,
+  "colC": {
+   "v": 10800.0,
+   "f": "=[.E139]*3"
+  },
+  "outs": 3.0,
+  "pieces_yield": 10800.0,
+  "runnings_needed": 3333.3333333333335,
+  "waste_runnings": 266.6666666666665,
+  "total_cost": 42886.0,
+  "net": 37114.0,
+  "markup_x": 1.87,
+  "unit_cost": 4.289,
+  "cuts_per_paper": 2.0,
+  "pieces": 10800.0,
+  "waste_pct": 0.07999999999999995,
+  "rates": {
+   "CTP": {
+    "unit": 4.0,
+    "qty": 300.0
+   },
+   "1ST 1K": {
+    "unit": 4.0,
+    "qty": 400.0
+   },
+   "SUCC": {
+    "unit": 3.0,
+    "qty": 800.0
+   },
+   "BLADE": {
+    "unit": 1.0,
+    "qty": 2500.0
+   },
+   "DIECUT": {
+    "unit": 1.0,
+    "qty": 300.0
+   },
+   "STAMPING": {
+    "unit": 0.4,
+    "qty": 10800.0
+   },
+   "CLICHE": {
+    "unit": 1.0,
+    "qty": 2000.0
+   },
+   "GLUING": {
+    "unit": 0.4,
+    "qty": 10800.0
+   },
+   "LAMINATION": {
+    "unit": 0.72,
+    "qty": 3600.0
+   }
+  }
+ },
+ {
+  "source": "Corrugated Shelf Box.ods",
+  "sheet": "rejuv_others",
+  "row": 143,
+  "title": "PASTRY BOX",
+  "size": "7x7x2",
+  "quantity": 1000.0,
+  "price_per_pc": 33.0,
+  "gross": 33000.0,
+  "paper_sheets": 600.0,
+  "paper_price": 9.67,
+  "paper_cost": 5802.0,
+  "components": {
+   "Paper LGE": {
+    "qty": 1200.0,
+    "unit": 0.0,
+    "qf": "=[.E150]*2",
+    "col": "C"
+   },
+   "_E": {
+    "qty": 600.0,
+    "unit": null,
+    "qf": "=[.B150]*1",
+    "col": "E"
+   },
+   "RUNNING": {
+    "qty": 1200.0,
+    "unit": null,
+    "qf": "=[.C150]",
+    "col": "F"
+   },
+   "CTP": {
+    "qty": 300.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "G"
+   },
+   "1ST 1K": {
+    "qty": 400.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "H"
+   },
+   "SUCC": {
+    "qty": 800.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "I"
+   },
+   "BLADE": {
+    "qty": 2500.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "J"
+   },
+   "DIECUT": {
+    "qty": 450.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "K"
+   },
+   "DIECUT2": {
+    "qty": 150.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "L"
+   },
+   "Emboss": {
+    "qty": 450.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "M"
+   },
+   "Stamping": {
+    "qty": 1200.0,
+    "unit": 0.0,
+    "qf": "=[.C150]",
+    "col": "N"
+   },
+   "Lalamove": {
+    "qty": 1000.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "O"
+   },
+   "GLUING": {
+    "qty": 1200.0,
+    "unit": 0.0,
+    "qf": "=[.C150]",
+    "col": "P"
+   },
+   "Lamination": {
+    "qty": 1200.0,
+    "unit": 3.16,
+    "qf": "=[.P150]",
+    "col": "Q"
+   }
+  },
+  "runnings": 600.0,
+  "runnings_per_paper": null,
+  "colC": {
+   "v": 1200.0,
+   "f": "=[.E150]*2"
+  },
+  "outs": 2.0,
+  "pieces_yield": 1200.0,
+  "runnings_needed": 500.0,
+  "waste_runnings": 100.0,
+  "total_cost": 16794.0,
+  "net": 16206.0,
+  "markup_x": 1.96,
+  "unit_cost": 16.794,
+  "cuts_per_paper": 1.0,
+  "pieces": 1200.0,
+  "waste_pct": 0.2,
+  "rates": {
+   "CTP": {
+    "unit": 4.0,
+    "qty": 300.0
+   },
+   "1ST 1K": {
+    "unit": 4.0,
+    "qty": 400.0
+   },
+   "SUCC": {
+    "unit": 0.0,
+    "qty": 800.0
+   },
+   "BLADE": {
+    "unit": 1.0,
+    "qty": 2500.0
+   },
+   "DIECUT": {
+    "unit": 1.0,
+    "qty": 450.0
+   },
+   "DIECUT2": {
+    "unit": 0.0,
+    "qty": 150.0
+   },
+   "EMBOSS": {
+    "unit": 1.0,
+    "qty": 450.0
+   },
+   "STAMPING": {
+    "unit": 0.0,
+    "qty": 1200.0
+   },
+   "LALAMOVE": {
+    "unit": 1.0,
+    "qty": 1000.0
+   },
+   "GLUING": {
+    "unit": 0.0,
+    "qty": 1200.0
+   },
+   "LAMINATION": {
+    "unit": 3.16,
+    "qty": 1200.0
+   }
+  }
+ },
+ {
+  "source": "Corrugated Shelf Box.ods",
+  "sheet": "rejuv_others",
+  "row": 171,
+  "title": "PASTRY BOX",
+  "size": "6x9x2 #REF!",
+  "quantity": 2000.0,
+  "price_per_pc": 22.0,
+  "gross": 44000.0,
+  "paper_sheets": 1100.0,
+  "paper_price": 12.84,
+  "paper_cost": 14124.0,
+  "components": {
+   "Paper LGE": {
+    "qty": 2200.0,
+    "unit": 0.0,
+    "qf": "=[.E178]*2",
+    "col": "C"
+   },
+   "_E": {
+    "qty": 1100.0,
+    "unit": null,
+    "qf": "=[.B178]*1",
+    "col": "E"
+   },
+   "RUNNING": {
+    "qty": 2200.0,
+    "unit": null,
+    "qf": "=[.C178]",
+    "col": "F"
+   },
+   "CTP": {
+    "qty": 300.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "G"
+   },
+   "1ST 1K": {
+    "qty": 400.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "H"
+   },
+   "SUCC": {
+    "qty": 800.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "I"
+   },
+   "BLADE": {
+    "qty": 3000.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "J"
+   },
+   "DIECUT": {
+    "qty": 300.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "K"
+   },
+   "DIECUT2": {
+    "qty": 150.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "L"
+   },
+   "Emboss": {
+    "qty": 450.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "M"
+   },
+   "Stamping": {
+    "qty": 2200.0,
+    "unit": 0.0,
+    "qf": "=[.C178]",
+    "col": "N"
+   },
+   "Lalamove": {
+    "qty": 1000.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "O"
+   },
+   "GLUING": {
+    "qty": 2200.0,
+    "unit": 0.0,
+    "qf": "=[.C178]",
+    "col": "P"
+   },
+   "Lamination": {
+    "qty": 1100.0,
+    "unit": 1.42,
+    "qf": "=[.E178]",
+    "col": "Q"
+   }
+  },
+  "runnings": 1100.0,
+  "runnings_per_paper": null,
+  "colC": {
+   "v": 2200.0,
+   "f": "=[.E178]*2"
+  },
+  "outs": 2.0,
+  "pieces_yield": 2200.0,
+  "runnings_needed": 1000.0,
+  "waste_runnings": 100.0,
+  "total_cost": 23736.0,
+  "net": 20264.0,
+  "markup_x": 1.85,
+  "unit_cost": 11.868,
+  "cuts_per_paper": 1.0,
+  "pieces": 2200.0,
+  "waste_pct": 0.1,
+  "rates": {
+   "CTP": {
+    "unit": 4.0,
+    "qty": 300.0
+   },
+   "1ST 1K": {
+    "unit": 4.0,
+    "qty": 400.0
+   },
+   "SUCC": {
+    "unit": 1.0,
+    "qty": 800.0
+   },
+   "BLADE": {
+    "unit": 1.0,
+    "qty": 3000.0
+   },
+   "DIECUT": {
+    "unit": 1.0,
+    "qty": 300.0
+   },
+   "DIECUT2": {
+    "unit": 1.0,
+    "qty": 150.0
+   },
+   "EMBOSS": {
+    "unit": 0.0,
+    "qty": 450.0
+   },
+   "STAMPING": {
+    "unit": 0.0,
+    "qty": 2200.0
+   },
+   "LALAMOVE": {
+    "unit": 1.0,
+    "qty": 1000.0
+   },
+   "GLUING": {
+    "unit": 0.0,
+    "qty": 2200.0
+   },
+   "LAMINATION": {
+    "unit": 1.42,
+    "qty": 1100.0
+   }
+  }
+ },
+ {
+  "source": "Corrugated Shelf Box.ods",
+  "sheet": "rejuv_others",
+  "row": 176,
+  "title": "PASTRY BOX",
+  "size": "6x9x2 #REF!",
+  "quantity": 5000.0,
+  "price_per_pc": 8.0,
+  "gross": 40000.0,
+  "paper_sheets": 450.0,
+  "paper_price": 23.5,
+  "paper_cost": 10575.0,
+  "components": {
+   "Paper LGE": {
+    "qty": 5400.0,
+    "unit": 0.0,
+    "qf": "=[.E183]*3",
+    "col": "C"
+   },
+   "_E": {
+    "qty": 1800.0,
+    "unit": null,
+    "qf": "=[.B183]*4",
+    "col": "E"
+   },
+   "RUNNING": {
+    "qty": 5400.0,
+    "unit": null,
+    "qf": "=[.C183]",
+    "col": "F"
+   },
+   "CTP": {
+    "qty": 300.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "G"
+   },
+   "1ST 1K": {
+    "qty": 400.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "H"
+   },
+   "SUCC": {
+    "qty": 800.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "I"
+   },
+   "BLADE": {
+    "qty": 2500.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "J"
+   },
+   "DIECUT": {
+    "qty": 300.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "K"
+   },
+   "DIECUT2": {
+    "qty": 150.0,
+    "unit": 2.0,
+    "qf": "",
+    "col": "L"
+   },
+   "Emboss": {
+    "qty": 450.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "M"
+   },
+   "Stamping": {
+    "qty": 5400.0,
+    "unit": 0.0,
+    "qf": "=[.C183]",
+    "col": "N"
+   },
+   "Lalamove": {
+    "qty": 1000.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "O"
+   },
+   "GLUING": {
+    "qty": 5400.0,
+    "unit": 0.4,
+    "qf": "=[.C183]",
+    "col": "P"
+   },
+   "Lamination": {
+    "qty": 1800.0,
+    "unit": 0.73,
+    "qf": "=[.E183]",
+    "col": "Q"
+   }
+  },
+  "runnings": 1800.0,
+  "runnings_per_paper": null,
+  "colC": {
+   "v": 5400.0,
+   "f": "=[.E183]*3"
+  },
+  "outs": 3.0,
+  "pieces_yield": 5400.0,
+  "runnings_needed": 1666.6666666666667,
+  "waste_runnings": 133.33333333333326,
+  "total_cost": 20749.0,
+  "net": 19251.0,
+  "markup_x": 1.93,
+  "unit_cost": 4.15,
+  "cuts_per_paper": 4.0,
+  "pieces": 5400.0,
+  "waste_pct": 0.07999999999999995,
+  "rates": {
+   "CTP": {
+    "unit": 4.0,
+    "qty": 300.0
+   },
+   "1ST 1K": {
+    "unit": 4.0,
+    "qty": 400.0
+   },
+   "SUCC": {
+    "unit": 1.0,
+    "qty": 800.0
+   },
+   "BLADE": {
+    "unit": 1.0,
+    "qty": 2500.0
+   },
+   "DIECUT": {
+    "unit": 1.0,
+    "qty": 300.0
+   },
+   "DIECUT2": {
+    "unit": 2.0,
+    "qty": 150.0
+   },
+   "EMBOSS": {
+    "unit": 0.0,
+    "qty": 450.0
+   },
+   "STAMPING": {
+    "unit": 0.0,
+    "qty": 5400.0
+   },
+   "LALAMOVE": {
+    "unit": 0.0,
+    "qty": 1000.0
+   },
+   "GLUING": {
+    "unit": 0.4,
+    "qty": 5400.0
+   },
+   "LAMINATION": {
+    "unit": 0.73,
+    "qty": 1800.0
+   }
+  }
+ },
+ {
+  "source": "Corrugated Shelf Box.ods",
+  "sheet": "rejuv_others",
+  "row": 184,
+  "title": "PASTRY BOX",
+  "size": "6x9x2 #REF!",
+  "quantity": 2000.0,
+  "price_per_pc": 35.0,
+  "gross": 70000.0,
+  "paper_sheets": 1100.0,
+  "paper_price": 20.51,
+  "paper_cost": 22561.0,
+  "components": {
+   "Paper LGE": {
+    "qty": 2200.0,
+    "unit": 0.0,
+    "qf": "=[.F191]*2",
+    "col": "C"
+   },
+   "RUNNING": {
+    "qty": 1100.0,
+    "unit": null,
+    "qf": "=[.B191]*1",
+    "col": "F"
+   },
+   "CTP": {
+    "qty": 300.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "G"
+   },
+   "1ST 1K": {
+    "qty": 400.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "H"
+   },
+   "SUCC": {
+    "qty": 800.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "I"
+   },
+   "BLADE": {
+    "qty": 2500.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "J"
+   },
+   "DIECUT": {
+    "qty": 300.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "K"
+   },
+   "DIECUT2": {
+    "qty": 150.0,
+    "unit": 2.0,
+    "qf": "",
+    "col": "L"
+   },
+   "Emboss": {
+    "qty": 450.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "M"
+   },
+   "Stamping": {
+    "qty": 2200.0,
+    "unit": 0.0,
+    "qf": "=[.C191]",
+    "col": "N"
+   },
+   "Lalamove": {
+    "qty": 1000.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "O"
+   },
+   "GLUING": {
+    "qty": 2200.0,
+    "unit": 0.4,
+    "qf": "=[.C191]",
+    "col": "P"
+   },
+   "Lamination": {
+    "qty": 1100.0,
+    "unit": 2.27,
+    "qf": "=[.F191]",
+    "col": "Q"
+   }
+  },
+  "runnings": 1100.0,
+  "runnings_per_paper": 1.0,
+  "colC": {
+   "v": 2200.0,
+   "f": "=[.F191]*2"
+  },
+  "outs": 2.0,
+  "pieces_yield": 2200.0,
+  "runnings_needed": 1000.0,
+  "waste_runnings": 100.0,
+  "total_cost": 32638.0,
+  "net": 37362.0,
+  "markup_x": 2.14,
+  "unit_cost": 16.319,
+  "cuts_per_paper": 1.0,
+  "pieces": 2200.0,
+  "waste_pct": 0.1,
+  "rates": {
+   "CTP": {
+    "unit": 4.0,
+    "qty": 300.0
+   },
+   "1ST 1K": {
+    "unit": 4.0,
+    "qty": 400.0
+   },
+   "SUCC": {
+    "unit": 1.0,
+    "qty": 800.0
+   },
+   "BLADE": {
+    "unit": 1.0,
+    "qty": 2500.0
+   },
+   "DIECUT": {
+    "unit": 1.0,
+    "qty": 300.0
+   },
+   "DIECUT2": {
+    "unit": 2.0,
+    "qty": 150.0
+   },
+   "EMBOSS": {
+    "unit": 0.0,
+    "qty": 450.0
+   },
+   "STAMPING": {
+    "unit": 0.0,
+    "qty": 2200.0
+   },
+   "LALAMOVE": {
+    "unit": 0.0,
+    "qty": 1000.0
+   },
+   "GLUING": {
+    "unit": 0.4,
+    "qty": 2200.0
+   },
+   "LAMINATION": {
+    "unit": 2.27,
+    "qty": 1100.0
+   }
+  }
+ },
+ {
+  "source": "Corrugated Shelf Box.ods",
+  "sheet": "rejuv_others",
+  "row": 194,
+  "title": "Choco Box Shieldon",
+  "size": "6x9x2 #REF!",
+  "quantity": 1000.0,
+  "price_per_pc": 23.0,
+  "gross": 23000.0,
+  "paper_sheets": 145.0,
+  "paper_price": 24.2,
+  "paper_cost": 3509.0,
+  "components": {
+   "Paper LGE": {
+    "qty": 1160.0,
+    "unit": 0.0,
+    "qf": "=[.E201]*2",
+    "col": "C"
+   },
+   "_E": {
+    "qty": 580.0,
+    "unit": null,
+    "qf": "=[.B201]*4",
+    "col": "E"
+   },
+   "RUNNING": {
+    "qty": 1160.0,
+    "unit": null,
+    "qf": "=[.C201]",
+    "col": "F"
+   },
+   "CTP": {
+    "qty": 300.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "G"
+   },
+   "1ST 1K": {
+    "qty": 400.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "H"
+   },
+   "SUCC": {
+    "qty": 800.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "I"
+   },
+   "BLADE": {
+    "qty": 2500.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "J"
+   },
+   "DIECUT": {
+    "qty": 300.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "K"
+   },
+   "DIECUT2": {
+    "qty": 150.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "L"
+   },
+   "Emboss": {
+    "qty": 450.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "M"
+   },
+   "Stamping": {
+    "qty": 1160.0,
+    "unit": 0.0,
+    "qf": "=[.C201]",
+    "col": "N"
+   },
+   "Exposure /UV": {
+    "qty": 1500.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "O"
+   },
+   "GLUING": {
+    "qty": 1160.0,
+    "unit": 0.0,
+    "qf": "=[.C201]",
+    "col": "P"
+   },
+   "Lamination": {
+    "qty": 580.0,
+    "unit": 3.38,
+    "qf": "=[.E201]",
+    "col": "Q"
+   }
+  },
+  "runnings": 580.0,
+  "runnings_per_paper": null,
+  "colC": {
+   "v": 1160.0,
+   "f": "=[.E201]*2"
+  },
+  "outs": 2.0,
+  "pieces_yield": 1160.0,
+  "runnings_needed": 500.0,
+  "waste_runnings": 80.0,
+  "total_cost": 13169.4,
+  "net": 9830.6,
+  "markup_x": 1.75,
+  "unit_cost": 13.169,
+  "cuts_per_paper": 4.0,
+  "pieces": 1160.0,
+  "waste_pct": 0.16,
+  "rates": {
+   "CTP": {
+    "unit": 4.0,
+    "qty": 300.0
+   },
+   "1ST 1K": {
+    "unit": 4.0,
+    "qty": 400.0
+   },
+   "SUCC": {
+    "unit": 0.0,
+    "qty": 800.0
+   },
+   "BLADE": {
+    "unit": 1.0,
+    "qty": 2500.0
+   },
+   "DIECUT": {
+    "unit": 1.0,
+    "qty": 300.0
+   },
+   "DIECUT2": {
+    "unit": 1.0,
+    "qty": 150.0
+   },
+   "EMBOSS": {
+    "unit": 1.0,
+    "qty": 450.0
+   },
+   "STAMPING": {
+    "unit": 0.0,
+    "qty": 1160.0
+   },
+   "GLUING": {
+    "unit": 0.0,
+    "qty": 1160.0
+   },
+   "LAMINATION": {
+    "unit": 3.38,
+    "qty": 580.0
+   }
+  }
+ },
+ {
+  "source": "Corrugated Shelf Box.ods",
+  "sheet": "small_quantities",
+  "row": 4,
+  "title": "Small Quantity Boxes | #REF!",
+  "size": "15x21.5",
+  "quantity": 500.0,
+  "price_per_pc": 20.0,
+  "gross": 10000.0,
+  "paper_sheets": 55.0,
+  "paper_price": 20.3,
+  "paper_cost": 1116.5,
+  "components": {
+   "Paper LGE": {
+    "qty": 660.0,
+    "unit": 0.0,
+    "qf": "=[.F4]*3",
+    "col": "C"
+   },
+   "_E": {
+    "qty": 0.0,
+    "unit": null,
+    "qf": "",
+    "col": "E"
+   },
+   "RUNNING": {
+    "qty": 220.0,
+    "unit": null,
+    "qf": "=[.B4]*4",
+    "col": "F"
+   },
+   "CTP": {
+    "qty": 250.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "G"
+   },
+   "1ST 1K": {
+    "qty": 300.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "H"
+   },
+   "SUCC": {
+    "qty": 800.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "I"
+   },
+   "BLADE": {
+    "qty": 2000.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "J"
+   },
+   "DIECUT": {
+    "qty": 350.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "K"
+   },
+   "DIECUT2": {
+    "qty": 150.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "L"
+   },
+   "Emboss": {
+    "qty": 450.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "M"
+   },
+   "Stamping": {
+    "qty": 660.0,
+    "unit": 0.0,
+    "qf": "=[.C4]",
+    "col": "N"
+   },
+   "Cliche": {
+    "qty": 500.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "O"
+   },
+   "GLUING": {
+    "qty": 660.0,
+    "unit": 0.3,
+    "qf": "=[.C4]",
+    "col": "P"
+   },
+   "Lamination": {
+    "qty": 220.0,
+    "unit": 0.83,
+    "qf": "=[.F4]",
+    "col": "Q"
+   }
+  },
+  "runnings": 220.0,
+  "runnings_per_paper": 4.0,
+  "colC": {
+   "v": 660.0,
+   "f": "=[.F4]*3"
+  },
+  "outs": 3.0,
+  "pieces_yield": 660.0,
+  "runnings_needed": 166.66666666666666,
+  "waste_runnings": 53.33333333333334,
+  "total_cost": 4197.1,
+  "net": 5802.9,
+  "markup_x": 2.38,
+  "unit_cost": 8.394,
+  "cuts_per_paper": 4.0,
+  "pieces": 660.0,
+  "waste_pct": 0.32000000000000006,
+  "rates": {
+   "CTP": {
+    "unit": 4.0,
+    "qty": 250.0
+   },
+   "1ST 1K": {
+    "unit": 4.0,
+    "qty": 300.0
+   },
+   "SUCC": {
+    "unit": 0.0,
+    "qty": 800.0
+   },
+   "BLADE": {
+    "unit": 0.0,
+    "qty": 2000.0
+   },
+   "DIECUT": {
+    "unit": 1.0,
+    "qty": 350.0
+   },
+   "DIECUT2": {
+    "unit": 1.0,
+    "qty": 150.0
+   },
+   "EMBOSS": {
+    "unit": 0.0,
+    "qty": 450.0
+   },
+   "STAMPING": {
+    "unit": 0.0,
+    "qty": 660.0
+   },
+   "CLICHE": {
+    "unit": 0.0,
+    "qty": 500.0
+   },
+   "GLUING": {
+    "unit": 0.3,
+    "qty": 660.0
+   },
+   "LAMINATION": {
+    "unit": 0.83,
+    "qty": 220.0
+   }
+  }
+ },
+ {
+  "source": "Corrugated Shelf Box.ods",
+  "sheet": "small_quantities",
+  "row": 9,
+  "title": "Small Quantity Boxes | #REF!",
+  "size": "15x21.5",
+  "quantity": 200.0,
+  "price_per_pc": 35.0,
+  "gross": 7000.0,
+  "paper_sheets": 25.0,
+  "paper_price": 20.3,
+  "paper_cost": 507.5,
+  "components": {
+   "Paper LGE": {
+    "qty": 300.0,
+    "unit": 0.0,
+    "qf": "=[.F9]*3",
+    "col": "C"
+   },
+   "_E": {
+    "qty": 0.0,
+    "unit": null,
+    "qf": "",
+    "col": "E"
+   },
+   "RUNNING": {
+    "qty": 100.0,
+    "unit": null,
+    "qf": "=[.B9]*4",
+    "col": "F"
+   },
+   "CTP": {
+    "qty": 250.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "G"
+   },
+   "1ST 1K": {
+    "qty": 300.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "H"
+   },
+   "SUCC": {
+    "qty": 800.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "I"
+   },
+   "BLADE": {
+    "qty": 2000.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "J"
+   },
+   "DIECUT": {
+    "qty": 350.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "K"
+   },
+   "DIECUT2": {
+    "qty": 150.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "L"
+   },
+   "Emboss": {
+    "qty": 450.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "M"
+   },
+   "Stamping": {
+    "qty": 300.0,
+    "unit": 0.0,
+    "qf": "=[.C9]",
+    "col": "N"
+   },
+   "Cliche": {
+    "qty": 500.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "O"
+   },
+   "GLUING": {
+    "qty": 300.0,
+    "unit": 0.3,
+    "qf": "=[.C9]",
+    "col": "P"
+   },
+   "Lamination": {
+    "qty": 100.0,
+    "unit": 0.83,
+    "qf": "=[.F9]",
+    "col": "Q"
+   }
+  },
+  "runnings": 100.0,
+  "runnings_per_paper": 4.0,
+  "colC": {
+   "v": 300.0,
+   "f": "=[.F9]*3"
+  },
+  "outs": 3.0,
+  "pieces_yield": 300.0,
+  "runnings_needed": 66.66666666666667,
+  "waste_runnings": 33.33333333333333,
+  "total_cost": 3380.5,
+  "net": 3619.5,
+  "markup_x": 2.07,
+  "unit_cost": 16.902,
+  "cuts_per_paper": 4.0,
+  "pieces": 300.0,
+  "waste_pct": 0.4999999999999999,
+  "rates": {
+   "CTP": {
+    "unit": 4.0,
+    "qty": 250.0
+   },
+   "1ST 1K": {
+    "unit": 4.0,
+    "qty": 300.0
+   },
+   "SUCC": {
+    "unit": 0.0,
+    "qty": 800.0
+   },
+   "BLADE": {
+    "unit": 0.0,
+    "qty": 2000.0
+   },
+   "DIECUT": {
+    "unit": 1.0,
+    "qty": 350.0
+   },
+   "DIECUT2": {
+    "unit": 1.0,
+    "qty": 150.0
+   },
+   "EMBOSS": {
+    "unit": 0.0,
+    "qty": 450.0
+   },
+   "STAMPING": {
+    "unit": 0.0,
+    "qty": 300.0
+   },
+   "CLICHE": {
+    "unit": 0.0,
+    "qty": 500.0
+   },
+   "GLUING": {
+    "unit": 0.3,
+    "qty": 300.0
+   },
+   "LAMINATION": {
+    "unit": 0.83,
+    "qty": 100.0
+   }
+  }
+ },
+ {
+  "source": "Corrugated Shelf Box.ods",
+  "sheet": "small_quantities",
+  "row": 27,
+  "title": "Rejuv Box",
+  "size": "4.4x3.5x2.25",
+  "quantity": 500.0,
+  "price_per_pc": 28.0,
+  "gross": 14000.0,
+  "paper_sheets": 55.0,
+  "paper_price": 21.0,
+  "paper_cost": 1155.0,
+  "components": {
+   "Paper LGE": {
+    "qty": 660.0,
+    "unit": 0.0,
+    "qf": "=[.E36]*3",
+    "col": "C"
+   },
+   "_E": {
+    "qty": 220.0,
+    "unit": null,
+    "qf": "=[.B36]*4",
+    "col": "E"
+   },
+   "RUNNING": {
+    "qty": 660.0,
+    "unit": null,
+    "qf": "=[.C36]",
+    "col": "F"
+   },
+   "CTP": {
+    "qty": 250.0,
+    "unit": 3.0,
+    "qf": "",
+    "col": "G"
+   },
+   "1ST 1K": {
+    "qty": 400.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "H"
+   },
+   "SUCC": {
+    "qty": 800.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "I"
+   },
+   "BLADE": {
+    "qty": 3000.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "J"
+   },
+   "DIECUT": {
+    "qty": 350.0,
+    "unit": 2.0,
+    "qf": "",
+    "col": "K"
+   },
+   "DIECUT2": {
+    "qty": 150.0,
+    "unit": 2.0,
+    "qf": "",
+    "col": "L"
+   },
+   "Emboss": {
+    "qty": 450.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "M"
+   },
+   "Stamping": {
+    "qty": 660.0,
+    "unit": 0.0,
+    "qf": "=[.C36]",
+    "col": "N"
+   },
+   "Cliche": {
+    "qty": 2000.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "O"
+   },
+   "GLUING": {
+    "qty": 660.0,
+    "unit": 0.35,
+    "qf": "=[.C36]",
+    "col": "P"
+   },
+   "Lamination": {
+    "qty": 220.0,
+    "unit": 2.16,
+    "qf": "=[.E36]",
+    "col": "Q"
+   }
+  },
+  "runnings": 220.0,
+  "runnings_per_paper": null,
+  "colC": {
+   "v": 660.0,
+   "f": "=[.E36]*3"
+  },
+  "outs": 3.0,
+  "pieces_yield": 660.0,
+  "runnings_needed": 166.66666666666666,
+  "waste_runnings": 53.33333333333334,
+  "total_cost": 8211.2,
+  "net": 5788.8,
+  "markup_x": 1.7,
+  "unit_cost": 16.422,
+  "cuts_per_paper": 4.0,
+  "pieces": 660.0,
+  "waste_pct": 0.32000000000000006,
+  "rates": {
+   "CTP": {
+    "unit": 3.0,
+    "qty": 250.0
+   },
+   "1ST 1K": {
+    "unit": 4.0,
+    "qty": 400.0
+   },
+   "SUCC": {
+    "unit": 0.0,
+    "qty": 800.0
+   },
+   "BLADE": {
+    "unit": 1.0,
+    "qty": 3000.0
+   },
+   "DIECUT": {
+    "unit": 2.0,
+    "qty": 350.0
+   },
+   "DIECUT2": {
+    "unit": 2.0,
+    "qty": 150.0
+   },
+   "EMBOSS": {
+    "unit": 0.0,
+    "qty": 450.0
+   },
+   "STAMPING": {
+    "unit": 0.0,
+    "qty": 660.0
+   },
+   "CLICHE": {
+    "unit": 0.0,
+    "qty": 2000.0
+   },
+   "GLUING": {
+    "unit": 0.35,
+    "qty": 660.0
+   },
+   "LAMINATION": {
+    "unit": 2.16,
+    "qty": 220.0
+   }
+  }
+ },
+ {
+  "source": "Corrugated Shelf Box.ods",
+  "sheet": "small_quantities",
+  "row": 34,
+  "title": "Rejuv Box",
+  "size": "4.4x3.5x2.25",
+  "quantity": 500.0,
+  "price_per_pc": 28.0,
+  "gross": 14000.0,
+  "paper_sheets": 55.0,
+  "paper_price": 21.0,
+  "paper_cost": 1155.0,
+  "components": {
+   "Paper LGE": {
+    "qty": 660.0,
+    "unit": 0.0,
+    "qf": "=[.E43]*3",
+    "col": "C"
+   },
+   "_E": {
+    "qty": 220.0,
+    "unit": null,
+    "qf": "=[.B43]*4",
+    "col": "E"
+   },
+   "RUNNING": {
+    "qty": 660.0,
+    "unit": null,
+    "qf": "=[.C43]",
+    "col": "F"
+   },
+   "CTP": {
+    "qty": 250.0,
+    "unit": 3.0,
+    "qf": "",
+    "col": "G"
+   },
+   "1ST 1K": {
+    "qty": 400.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "H"
+   },
+   "SUCC": {
+    "qty": 800.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "I"
+   },
+   "BLADE": {
+    "qty": 3000.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "J"
+   },
+   "DIECUT": {
+    "qty": 350.0,
+    "unit": 2.0,
+    "qf": "",
+    "col": "K"
+   },
+   "DIECUT2": {
+    "qty": 150.0,
+    "unit": 2.0,
+    "qf": "",
+    "col": "L"
+   },
+   "Emboss": {
+    "qty": 450.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "M"
+   },
+   "Stamping": {
+    "qty": 660.0,
+    "unit": 0.0,
+    "qf": "=[.C43]",
+    "col": "N"
+   },
+   "Cliche": {
+    "qty": 2000.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "O"
+   },
+   "GLUING": {
+    "qty": 660.0,
+    "unit": 0.35,
+    "qf": "=[.C43]",
+    "col": "P"
+   },
+   "Lamination": {
+    "qty": 220.0,
+    "unit": 2.16,
+    "qf": "=[.E43]",
+    "col": "Q"
+   }
+  },
+  "runnings": 220.0,
+  "runnings_per_paper": null,
+  "colC": {
+   "v": 660.0,
+   "f": "=[.E43]*3"
+  },
+  "outs": 3.0,
+  "pieces_yield": 660.0,
+  "runnings_needed": 166.66666666666666,
+  "waste_runnings": 53.33333333333334,
+  "total_cost": 8211.2,
+  "net": 5788.8,
+  "markup_x": 1.7,
+  "unit_cost": 16.422,
+  "cuts_per_paper": 4.0,
+  "pieces": 660.0,
+  "waste_pct": 0.32000000000000006,
+  "rates": {
+   "CTP": {
+    "unit": 3.0,
+    "qty": 250.0
+   },
+   "1ST 1K": {
+    "unit": 4.0,
+    "qty": 400.0
+   },
+   "SUCC": {
+    "unit": 0.0,
+    "qty": 800.0
+   },
+   "BLADE": {
+    "unit": 1.0,
+    "qty": 3000.0
+   },
+   "DIECUT": {
+    "unit": 2.0,
+    "qty": 350.0
+   },
+   "DIECUT2": {
+    "unit": 2.0,
+    "qty": 150.0
+   },
+   "EMBOSS": {
+    "unit": 0.0,
+    "qty": 450.0
+   },
+   "STAMPING": {
+    "unit": 0.0,
+    "qty": 660.0
+   },
+   "CLICHE": {
+    "unit": 0.0,
+    "qty": 2000.0
+   },
+   "GLUING": {
+    "unit": 0.35,
+    "qty": 660.0
+   },
+   "LAMINATION": {
+    "unit": 2.16,
+    "qty": 220.0
+   }
+  }
+ },
+ {
+  "source": "Corrugated Shelf Box.ods",
+  "sheet": "small_quantities",
+  "row": 41,
+  "title": "Soap box",
+  "size": "4.4x3.5x2.25",
+  "quantity": 5000.0,
+  "price_per_pc": 5.0,
+  "gross": 25000.0,
+  "paper_sheets": 170.0,
+  "paper_price": 17.0,
+  "paper_cost": 2890.0,
+  "components": {
+   "Paper LGE": {
+    "qty": 5440.0,
+    "unit": 0.0,
+    "qf": "=[.E50]*8",
+    "col": "C"
+   },
+   "_E": {
+    "qty": 680.0,
+    "unit": null,
+    "qf": "=[.B50]*4",
+    "col": "E"
+   },
+   "RUNNING": {
+    "qty": 680.0,
+    "unit": null,
+    "qf": "=[.E50]",
+    "col": "F"
+   },
+   "CTP": {
+    "qty": 280.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "G"
+   },
+   "1ST 1K": {
+    "qty": 400.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "H"
+   },
+   "SUCC": {
+    "qty": 800.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "I"
+   },
+   "BLADE": {
+    "qty": 2500.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "J"
+   },
+   "DIECUT": {
+    "qty": 350.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "K"
+   },
+   "DIECUT2": {
+    "qty": 150.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "L"
+   },
+   "Emboss": {
+    "qty": 450.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "M"
+   },
+   "Stamping": {
+    "qty": 5440.0,
+    "unit": 0.0,
+    "qf": "=[.C50]",
+    "col": "N"
+   },
+   "Cliche": {
+    "qty": 500.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "O"
+   },
+   "GLUING": {
+    "qty": 5440.0,
+    "unit": 0.35,
+    "qf": "=[.C50]",
+    "col": "P"
+   },
+   "Lamination": {
+    "qty": 680.0,
+    "unit": 1.89,
+    "qf": "=[.E50]",
+    "col": "Q"
+   }
+  },
+  "runnings": 680.0,
+  "runnings_per_paper": null,
+  "colC": {
+   "v": 5440.0,
+   "f": "=[.E50]*8"
+  },
+  "outs": 8.0,
+  "pieces_yield": 5440.0,
+  "runnings_needed": 625.0,
+  "waste_runnings": 55.0,
+  "total_cost": 11799.2,
+  "net": 13200.8,
+  "markup_x": 2.12,
+  "unit_cost": 2.36,
+  "cuts_per_paper": 4.0,
+  "pieces": 5440.0,
+  "waste_pct": 0.088,
+  "rates": {
+   "CTP": {
+    "unit": 4.0,
+    "qty": 280.0
+   },
+   "1ST 1K": {
+    "unit": 4.0,
+    "qty": 400.0
+   },
+   "SUCC": {
+    "unit": 0.0,
+    "qty": 800.0
+   },
+   "BLADE": {
+    "unit": 1.0,
+    "qty": 2500.0
+   },
+   "DIECUT": {
+    "unit": 1.0,
+    "qty": 350.0
+   },
+   "DIECUT2": {
+    "unit": 1.0,
+    "qty": 150.0
+   },
+   "EMBOSS": {
+    "unit": 0.0,
+    "qty": 450.0
+   },
+   "STAMPING": {
+    "unit": 0.0,
+    "qty": 5440.0
+   },
+   "CLICHE": {
+    "unit": 0.0,
+    "qty": 500.0
+   },
+   "GLUING": {
+    "unit": 0.35,
+    "qty": 5440.0
+   },
+   "LAMINATION": {
+    "unit": 1.89,
+    "qty": 680.0
+   }
+  }
+ },
+ {
+  "source": "Corrugated Shelf Box.ods",
+  "sheet": "small_quantities",
+  "row": 56,
+  "title": "Chipboard Box",
+  "size": "4.4x3.5x2.25",
+  "quantity": 1000.0,
+  "price_per_pc": 35.0,
+  "gross": 35000.0,
+  "paper_sheets": 550.0,
+  "paper_price": 25.0,
+  "paper_cost": 13750.0,
+  "components": {
+   "Paper LGE": {
+    "qty": 1100.0,
+    "unit": 0.0,
+    "qf": "=[.E68]*2",
+    "col": "C"
+   },
+   "_E": {
+    "qty": 550.0,
+    "unit": null,
+    "qf": "=[.B68]*1",
+    "col": "E"
+   },
+   "RUNNING": {
+    "qty": 550.0,
+    "unit": null,
+    "qf": "=[.E68]",
+    "col": "F"
+   },
+   "CTP": {
+    "qty": 280.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "G"
+   },
+   "1ST 1K": {
+    "qty": 400.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "H"
+   },
+   "SUCC": {
+    "qty": 800.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "I"
+   },
+   "BLADE": {
+    "qty": 2500.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "J"
+   },
+   "DIECUT": {
+    "qty": 350.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "K"
+   },
+   "DIECUT2": {
+    "qty": 150.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "L"
+   },
+   "Emboss": {
+    "qty": 450.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "M"
+   },
+   "Stamping": {
+    "qty": 1100.0,
+    "unit": 0.0,
+    "qf": "=[.C68]",
+    "col": "N"
+   },
+   "Cliche": {
+    "qty": 500.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "O"
+   },
+   "GLUING": {
+    "qty": 1100.0,
+    "unit": 0.35,
+    "qf": "=[.C68]",
+    "col": "P"
+   },
+   "Lamination": {
+    "qty": 550.0,
+    "unit": 0.0,
+    "qf": "=[.E68]",
+    "col": "Q"
+   }
+  },
+  "runnings": 550.0,
+  "runnings_per_paper": null,
+  "colC": {
+   "v": 1100.0,
+   "f": "=[.E68]*2"
+  },
+  "outs": 2.0,
+  "pieces_yield": 1100.0,
+  "runnings_needed": 500.0,
+  "waste_runnings": 50.0,
+  "total_cost": 17135.0,
+  "net": 17865.0,
+  "markup_x": 2.04,
+  "unit_cost": 17.135,
+  "cuts_per_paper": 1.0,
+  "pieces": 1100.0,
+  "waste_pct": 0.1,
+  "rates": {
+   "CTP": {
+    "unit": 0.0,
+    "qty": 280.0
+   },
+   "1ST 1K": {
+    "unit": 0.0,
+    "qty": 400.0
+   },
+   "SUCC": {
+    "unit": 0.0,
+    "qty": 800.0
+   },
+   "BLADE": {
+    "unit": 1.0,
+    "qty": 2500.0
+   },
+   "DIECUT": {
+    "unit": 1.0,
+    "qty": 350.0
+   },
+   "DIECUT2": {
+    "unit": 1.0,
+    "qty": 150.0
+   },
+   "EMBOSS": {
+    "unit": 0.0,
+    "qty": 450.0
+   },
+   "STAMPING": {
+    "unit": 0.0,
+    "qty": 1100.0
+   },
+   "CLICHE": {
+    "unit": 0.0,
+    "qty": 500.0
+   },
+   "GLUING": {
+    "unit": 0.35,
+    "qty": 1100.0
+   },
+   "LAMINATION": {
+    "unit": 0.0,
+    "qty": 550.0
+   }
+  }
+ },
+ {
+  "source": "Corrugated Shelf Box.ods",
+  "sheet": "small_quantities",
+  "row": 70,
+  "title": "Chipboard Box",
+  "size": "160",
+  "quantity": 5000.0,
+  "price_per_pc": 20.0,
+  "gross": 100000.0,
+  "paper_sheets": 450.0,
+  "paper_price": 125.0,
+  "paper_cost": 56250.0,
+  "components": {
+   "Paper LGE": {
+    "qty": 5400.0,
+    "unit": 0.0,
+    "qf": "=[.E82]*2",
+    "col": "C"
+   },
+   "_E": {
+    "qty": 2700.0,
+    "unit": null,
+    "qf": "=[.B82]*6",
+    "col": "E"
+   },
+   "RUNNING": {
+    "qty": 2700.0,
+    "unit": null,
+    "qf": "=[.E82]",
+    "col": "F"
+   },
+   "CTP": {
+    "qty": 280.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "G"
+   },
+   "1ST 1K": {
+    "qty": 800.0,
+    "unit": 2.0,
+    "qf": "",
+    "col": "H"
+   },
+   "SUCC": {
+    "qty": 1200.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "I"
+   },
+   "BLADE": {
+    "qty": 3500.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "J"
+   },
+   "DIECUT": {
+    "qty": 350.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "K"
+   },
+   "DIECUT2": {
+    "qty": 150.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "L"
+   },
+   "Emboss": {
+    "qty": 450.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "M"
+   },
+   "Stamping": {
+    "qty": 5400.0,
+    "unit": 0.0,
+    "qf": "=[.C82]",
+    "col": "N"
+   },
+   "Lalamove": {
+    "qty": 500.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "O"
+   },
+   "GLUING": {
+    "qty": 5400.0,
+    "unit": 0.0,
+    "qf": "=[.C82]",
+    "col": "P"
+   },
+   "Lamination": {
+    "qty": 2700.0,
+    "unit": 0.0,
+    "qf": "=[.E82]",
+    "col": "Q"
+   }
+  },
+  "runnings": 2700.0,
+  "runnings_per_paper": null,
+  "colC": {
+   "v": 5400.0,
+   "f": "=[.E82]*2"
+  },
+  "outs": 2.0,
+  "pieces_yield": 5400.0,
+  "runnings_needed": 2500.0,
+  "waste_runnings": 200.0,
+  "total_cost": 63050.0,
+  "net": 36950.0,
+  "markup_x": 1.59,
+  "unit_cost": 12.61,
+  "cuts_per_paper": 6.0,
+  "pieces": 5400.0,
+  "waste_pct": 0.08,
+  "rates": {
+   "CTP": {
+    "unit": 0.0,
+    "qty": 280.0
+   },
+   "1ST 1K": {
+    "unit": 2.0,
+    "qty": 800.0
+   },
+   "SUCC": {
+    "unit": 1.0,
+    "qty": 1200.0
+   },
+   "BLADE": {
+    "unit": 1.0,
+    "qty": 3500.0
+   },
+   "DIECUT": {
+    "unit": 1.0,
+    "qty": 350.0
+   },
+   "DIECUT2": {
+    "unit": 1.0,
+    "qty": 150.0
+   },
+   "EMBOSS": {
+    "unit": 0.0,
+    "qty": 450.0
+   },
+   "STAMPING": {
+    "unit": 0.0,
+    "qty": 5400.0
+   },
+   "LALAMOVE": {
+    "unit": 0.0,
+    "qty": 500.0
+   },
+   "GLUING": {
+    "unit": 0.0,
+    "qty": 5400.0
+   },
+   "LAMINATION": {
+    "unit": 0.0,
+    "qty": 2700.0
+   }
+  }
+ },
+ {
+  "source": "Corrugated Shelf Box.ods",
+  "sheet": "stickers",
+  "row": 3,
+  "title": null,
+  "size": "15x21.5",
+  "quantity": 5000.0,
+  "price_per_pc": 5.5,
+  "gross": 27500.0,
+  "paper_sheets": 325.0,
+  "paper_price": 14.0,
+  "paper_cost": 4550.0,
+  "components": {
+   "Paper LGE": {
+    "qty": 5200.0,
+    "unit": 0.0,
+    "qf": "=[.F3]*4",
+    "col": "C"
+   },
+   "_E": {
+    "qty": 0.0,
+    "unit": null,
+    "qf": "",
+    "col": "E"
+   },
+   "RUNNING": {
+    "qty": 1300.0,
+    "unit": null,
+    "qf": "=[.B3]*4",
+    "col": "F"
+   },
+   "CTP": {
+    "qty": 280.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "G"
+   },
+   "1ST 1K": {
+    "qty": 400.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "H"
+   },
+   "SUCC": {
+    "qty": 800.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "I"
+   },
+   "BLADE": {
+    "qty": 2500.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "J"
+   },
+   "DIECUT": {
+    "qty": 350.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "K"
+   },
+   "DIECUT2": {
+    "qty": 150.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "L"
+   },
+   "Emboss": {
+    "qty": 450.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "M"
+   },
+   "Stamping": {
+    "qty": 5200.0,
+    "unit": 0.0,
+    "qf": "=[.C3]",
+    "col": "N"
+   },
+   "Cliche": {
+    "qty": 500.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "O"
+   },
+   "GLUING": {
+    "qty": 5200.0,
+    "unit": 0.0,
+    "qf": "=[.C3]",
+    "col": "P"
+   },
+   "Lamination": {
+    "qty": 1300.0,
+    "unit": 1.3,
+    "qf": "=[.F3]",
+    "col": "Q"
+   }
+  },
+  "runnings": 1300.0,
+  "runnings_per_paper": 4.0,
+  "colC": {
+   "v": 5200.0,
+   "f": "=[.F3]*4"
+  },
+  "outs": 4.0,
+  "pieces_yield": 5200.0,
+  "runnings_needed": 1250.0,
+  "waste_runnings": 50.0,
+  "total_cost": 12760.0,
+  "net": 14740.0,
+  "markup_x": 2.16,
+  "unit_cost": 2.552,
+  "cuts_per_paper": 4.0,
+  "pieces": 5200.0,
+  "waste_pct": 0.04,
+  "rates": {
+   "CTP": {
+    "unit": 4.0,
+    "qty": 280.0
+   },
+   "1ST 1K": {
+    "unit": 4.0,
+    "qty": 400.0
+   },
+   "SUCC": {
+    "unit": 1.0,
+    "qty": 800.0
+   },
+   "BLADE": {
+    "unit": 1.0,
+    "qty": 2500.0
+   },
+   "DIECUT": {
+    "unit": 1.0,
+    "qty": 350.0
+   },
+   "DIECUT2": {
+    "unit": 1.0,
+    "qty": 150.0
+   },
+   "EMBOSS": {
+    "unit": 0.0,
+    "qty": 450.0
+   },
+   "STAMPING": {
+    "unit": 0.0,
+    "qty": 5200.0
+   },
+   "CLICHE": {
+    "unit": 0.0,
+    "qty": 500.0
+   },
+   "GLUING": {
+    "unit": 0.0,
+    "qty": 5200.0
+   },
+   "LAMINATION": {
+    "unit": 1.3,
+    "qty": 1300.0
+   }
+  }
+ },
+ {
+  "source": "Corrugated Shelf Box.ods",
+  "sheet": "stickers",
+  "row": 10,
+  "title": "sleeve",
+  "size": "15x21.5",
+  "quantity": 2000.0,
+  "price_per_pc": 9.0,
+  "gross": 18000.0,
+  "paper_sheets": 180.0,
+  "paper_price": 15.0,
+  "paper_cost": 2700.0,
+  "components": {
+   "Paper LGE": {
+    "qty": 2160.0,
+    "unit": 0.0,
+    "qf": "=[.F10]*3",
+    "col": "C"
+   },
+   "_E": {
+    "qty": 0.0,
+    "unit": null,
+    "qf": "",
+    "col": "E"
+   },
+   "RUNNING": {
+    "qty": 720.0,
+    "unit": null,
+    "qf": "=[.B10]*4",
+    "col": "F"
+   },
+   "CTP": {
+    "qty": 280.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "G"
+   },
+   "1ST 1K": {
+    "qty": 400.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "H"
+   },
+   "SUCC": {
+    "qty": 800.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "I"
+   },
+   "BLADE": {
+    "qty": 1500.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "J"
+   },
+   "DIECUT": {
+    "qty": 350.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "K"
+   },
+   "DIECUT2": {
+    "qty": 150.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "L"
+   },
+   "Emboss": {
+    "qty": 450.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "M"
+   },
+   "Stamping": {
+    "qty": 2160.0,
+    "unit": 0.0,
+    "qf": "=[.C10]",
+    "col": "N"
+   },
+   "Cliche": {
+    "qty": 500.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "O"
+   },
+   "GLUING": {
+    "qty": 2160.0,
+    "unit": 0.35,
+    "qf": "=[.C10]",
+    "col": "P"
+   },
+   "Lamination": {
+    "qty": 720.0,
+    "unit": 0.83,
+    "qf": "=[.F10]",
+    "col": "Q"
+   }
+  },
+  "runnings": 720.0,
+  "runnings_per_paper": 4.0,
+  "colC": {
+   "v": 2160.0,
+   "f": "=[.F10]*3"
+  },
+  "outs": 3.0,
+  "pieces_yield": 2160.0,
+  "runnings_needed": 666.6666666666666,
+  "waste_runnings": 53.33333333333337,
+  "total_cost": 8773.6,
+  "net": 9226.4,
+  "markup_x": 2.05,
+  "unit_cost": 4.387,
+  "cuts_per_paper": 4.0,
+  "pieces": 2160.0,
+  "waste_pct": 0.08000000000000006,
+  "rates": {
+   "CTP": {
+    "unit": 4.0,
+    "qty": 280.0
+   },
+   "1ST 1K": {
+    "unit": 4.0,
+    "qty": 400.0
+   },
+   "SUCC": {
+    "unit": 0.0,
+    "qty": 800.0
+   },
+   "BLADE": {
+    "unit": 1.0,
+    "qty": 1500.0
+   },
+   "DIECUT": {
+    "unit": 1.0,
+    "qty": 350.0
+   },
+   "DIECUT2": {
+    "unit": 1.0,
+    "qty": 150.0
+   },
+   "EMBOSS": {
+    "unit": 0.0,
+    "qty": 450.0
+   },
+   "STAMPING": {
+    "unit": 0.0,
+    "qty": 2160.0
+   },
+   "CLICHE": {
+    "unit": 0.0,
+    "qty": 500.0
+   },
+   "GLUING": {
+    "unit": 0.35,
+    "qty": 2160.0
+   },
+   "LAMINATION": {
+    "unit": 0.83,
+    "qty": 720.0
+   }
+  }
+ },
+ {
+  "source": "Corrugated Shelf Box.ods",
+  "sheet": "stickers",
+  "row": 17,
+  "title": null,
+  "size": "15x21.5",
+  "quantity": 10000.0,
+  "price_per_pc": 2.0,
+  "gross": 20000.0,
+  "paper_sheets": 100.0,
+  "paper_price": 14.0,
+  "paper_cost": 1400.0,
+  "components": {
+   "Paper LGE": {
+    "qty": 1200.0,
+    "unit": 0.0,
+    "qf": "=[.F17]*3",
+    "col": "C"
+   },
+   "_E": {
+    "qty": 0.0,
+    "unit": null,
+    "qf": "",
+    "col": "E"
+   },
+   "RUNNING": {
+    "qty": 400.0,
+    "unit": null,
+    "qf": "=[.B17]*4",
+    "col": "F"
+   },
+   "CTP": {
+    "qty": 280.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "G"
+   },
+   "1ST 1K": {
+    "qty": 400.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "H"
+   },
+   "SUCC": {
+    "qty": 800.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "I"
+   },
+   "BLADE": {
+    "qty": 2500.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "J"
+   },
+   "DIECUT": {
+    "qty": 350.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "K"
+   },
+   "DIECUT2": {
+    "qty": 150.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "L"
+   },
+   "Emboss": {
+    "qty": 450.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "M"
+   },
+   "Stamping": {
+    "qty": 1200.0,
+    "unit": 0.0,
+    "qf": "=[.C17]",
+    "col": "N"
+   },
+   "Lalamove": {
+    "qty": 500.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "O"
+   },
+   "GLUING": {
+    "qty": 1200.0,
+    "unit": 0.0,
+    "qf": "=[.C17]",
+    "col": "P"
+   },
+   "Lamination": {
+    "qty": 400.0,
+    "unit": 1.4,
+    "qf": "=[.F17]",
+    "col": "Q"
+   }
+  },
+  "runnings": 400.0,
+  "runnings_per_paper": 4.0,
+  "colC": {
+   "v": 1200.0,
+   "f": "=[.F17]*3"
+  },
+  "outs": 3.0,
+  "pieces_yield": 1200.0,
+  "runnings_needed": 3333.3333333333335,
+  "waste_runnings": -2933.3333333333335,
+  "total_cost": 8180.0,
+  "net": 11820.0,
+  "markup_x": 2.44,
+  "unit_cost": 0.818,
+  "cuts_per_paper": 4.0,
+  "pieces": 1200.0,
+  "waste_pct": -0.88,
+  "rates": {
+   "CTP": {
+    "unit": 4.0,
+    "qty": 280.0
+   },
+   "1ST 1K": {
+    "unit": 4.0,
+    "qty": 400.0
+   },
+   "SUCC": {
+    "unit": 0.0,
+    "qty": 800.0
+   },
+   "BLADE": {
+    "unit": 1.0,
+    "qty": 2500.0
+   },
+   "DIECUT": {
+    "unit": 1.0,
+    "qty": 350.0
+   },
+   "DIECUT2": {
+    "unit": 1.0,
+    "qty": 150.0
+   },
+   "EMBOSS": {
+    "unit": 0.0,
+    "qty": 450.0
+   },
+   "STAMPING": {
+    "unit": 0.0,
+    "qty": 1200.0
+   },
+   "LALAMOVE": {
+    "unit": 1.0,
+    "qty": 500.0
+   },
+   "GLUING": {
+    "unit": 0.0,
+    "qty": 1200.0
+   },
+   "LAMINATION": {
+    "unit": 1.4,
+    "qty": 400.0
+   }
+  }
+ },
+ {
+  "source": "Corrugated Shelf Box1.ods",
+  "sheet": "Cake_Pastry_Boxes",
+  "row": 152,
+  "title": "Mae Belle Box",
+  "size": "12x12x3.5",
+  "quantity": 2000.0,
+  "price_per_pc": 14.0,
+  "gross": 28000.0,
+  "paper_sheets": 600.0,
+  "paper_price": 13.7,
+  "paper_cost": 8220.0,
+  "components": {
+   "Paper LGE": {
+    "qty": 2400.0,
+    "unit": 0.0,
+    "qf": "=[.E165]*2",
+    "col": "C"
+   },
+   "_E": {
+    "qty": 1200.0,
+    "unit": null,
+    "qf": "=[.B165]*2",
+    "col": "E"
+   },
+   "RUNNING": {
+    "qty": 1200.0,
+    "unit": null,
+    "qf": "=[.E165]",
+    "col": "F"
+   },
+   "CTP": {
+    "qty": 280.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "G"
+   },
+   "1ST 1K": {
+    "qty": 400.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "H"
+   },
+   "SUCC": {
+    "qty": 800.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "I"
+   },
+   "BLADE": {
+    "qty": 3000.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "J"
+   },
+   "DIECUT": {
+    "qty": 350.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "K"
+   },
+   "DIECUT2": {
+    "qty": 150.0,
+    "unit": 2.0,
+    "qf": "",
+    "col": "L"
+   },
+   "Emboss": {
+    "qty": 450.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "M"
+   },
+   "Stamping": {
+    "qty": 2400.0,
+    "unit": 0.0,
+    "qf": "=[.C165]",
+    "col": "N"
+   },
+   "Lalamove": {
+    "qty": 500.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "O"
+   },
+   "GLUING": {
+    "qty": 2400.0,
+    "unit": 0.4,
+    "qf": "=[.C165]",
+    "col": "P"
+   },
+   "Lamination": {
+    "qty": 1200.0,
+    "unit": 0.94,
+    "qf": "=[.E165]",
+    "col": "Q"
+   }
+  },
+  "runnings": 1200.0,
+  "runnings_per_paper": null,
+  "colC": {
+   "v": 2400.0,
+   "f": "=[.E165]*2"
+  },
+  "outs": 2.0,
+  "pieces_yield": 2400.0,
+  "runnings_needed": 1000.0,
+  "waste_runnings": 200.0,
+  "total_cost": 17978.0,
+  "net": 10022.0,
+  "markup_x": 1.56,
+  "unit_cost": 8.989,
+  "cuts_per_paper": 2.0,
+  "pieces": 2400.0,
+  "waste_pct": 0.2,
+  "rates": {
+   "CTP": {
+    "unit": 4.0,
+    "qty": 280.0
+   },
+   "1ST 1K": {
+    "unit": 4.0,
+    "qty": 400.0
+   },
+   "SUCC": {
+    "unit": 1.0,
+    "qty": 800.0
+   },
+   "BLADE": {
+    "unit": 1.0,
+    "qty": 3000.0
+   },
+   "DIECUT": {
+    "unit": 1.0,
+    "qty": 350.0
+   },
+   "DIECUT2": {
+    "unit": 2.0,
+    "qty": 150.0
+   },
+   "EMBOSS": {
+    "unit": 0.0,
+    "qty": 450.0
+   },
+   "STAMPING": {
+    "unit": 0.0,
+    "qty": 2400.0
+   },
+   "LALAMOVE": {
+    "unit": 1.0,
+    "qty": 500.0
+   },
+   "GLUING": {
+    "unit": 0.4,
+    "qty": 2400.0
+   },
+   "LAMINATION": {
+    "unit": 0.94,
+    "qty": 1200.0
+   }
+  }
+ },
+ {
+  "source": "Corrugated Shelf Box1.ods",
+  "sheet": "Cake_Pastry_Boxes",
+  "row": 160,
+  "title": "Iskin",
+  "size": "6.9x6x1.4",
+  "quantity": 1000.0,
+  "price_per_pc": 25.0,
+  "gross": 25000.0,
+  "paper_sheets": 175.0,
+  "paper_price": 20.0,
+  "paper_cost": 3500.0,
+  "components": {
+   "Paper LGE": {
+    "qty": 1400.0,
+    "unit": 0.0,
+    "qf": "=[.E174]*2",
+    "col": "C"
+   },
+   "_E": {
+    "qty": 700.0,
+    "unit": null,
+    "qf": "=[.B174]*4",
+    "col": "E"
+   },
+   "RUNNING": {
+    "qty": 700.0,
+    "unit": null,
+    "qf": "=[.E174]",
+    "col": "F"
+   },
+   "CTP": {
+    "qty": 280.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "G"
+   },
+   "1ST 1K": {
+    "qty": 400.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "H"
+   },
+   "SUCC": {
+    "qty": 800.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "I"
+   },
+   "BLADE": {
+    "qty": 3500.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "J"
+   },
+   "DIECUT": {
+    "qty": 350.0,
+    "unit": 2.0,
+    "qf": "",
+    "col": "K"
+   },
+   "DIECUT2": {
+    "qty": 150.0,
+    "unit": 2.0,
+    "qf": "",
+    "col": "L"
+   },
+   "Emboss": {
+    "qty": 450.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "M"
+   },
+   "Stamping": {
+    "qty": 1400.0,
+    "unit": 0.0,
+    "qf": "=[.C174]",
+    "col": "N"
+   },
+   "Lalamove": {
+    "qty": 500.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "O"
+   },
+   "GLUING": {
+    "qty": 1400.0,
+    "unit": 0.4,
+    "qf": "=[.C174]",
+    "col": "P"
+   },
+   "Lamination": {
+    "qty": 700.0,
+    "unit": 2.16,
+    "qf": "=[.E174]",
+    "col": "Q"
+   }
+  },
+  "runnings": 700.0,
+  "runnings_per_paper": null,
+  "colC": {
+   "v": 1400.0,
+   "f": "=[.E174]*2"
+  },
+  "outs": 2.0,
+  "pieces_yield": 1400.0,
+  "runnings_needed": 500.0,
+  "waste_runnings": 200.0,
+  "total_cost": 13292.0,
+  "net": 11708.0,
+  "markup_x": 1.88,
+  "unit_cost": 13.292,
+  "cuts_per_paper": 4.0,
+  "pieces": 1400.0,
+  "waste_pct": 0.4,
+  "rates": {
+   "CTP": {
+    "unit": 4.0,
+    "qty": 280.0
+   },
+   "1ST 1K": {
+    "unit": 4.0,
+    "qty": 400.0
+   },
+   "SUCC": {
+    "unit": 0.0,
+    "qty": 800.0
+   },
+   "BLADE": {
+    "unit": 1.0,
+    "qty": 3500.0
+   },
+   "DIECUT": {
+    "unit": 2.0,
+    "qty": 350.0
+   },
+   "DIECUT2": {
+    "unit": 2.0,
+    "qty": 150.0
+   },
+   "EMBOSS": {
+    "unit": 0.0,
+    "qty": 450.0
+   },
+   "STAMPING": {
+    "unit": 0.0,
+    "qty": 1400.0
+   },
+   "LALAMOVE": {
+    "unit": 1.0,
+    "qty": 500.0
+   },
+   "GLUING": {
+    "unit": 0.4,
+    "qty": 1400.0
+   },
+   "LAMINATION": {
+    "unit": 2.16,
+    "qty": 700.0
+   }
+  }
+ },
+ {
+  "source": "Corrugated Shelf Box1.ods",
+  "sheet": "Cake_Pastry_Boxes",
+  "row": 165,
+  "title": "Iskin",
+  "size": "6.9x6x1.4",
+  "quantity": 2000.0,
+  "price_per_pc": 18.0,
+  "gross": 36000.0,
+  "paper_sheets": 300.0,
+  "paper_price": 20.0,
+  "paper_cost": 6000.0,
+  "components": {
+   "Paper LGE": {
+    "qty": 2400.0,
+    "unit": 0.0,
+    "qf": "=[.E179]*2",
+    "col": "C"
+   },
+   "_E": {
+    "qty": 1200.0,
+    "unit": null,
+    "qf": "=[.B179]*4",
+    "col": "E"
+   },
+   "RUNNING": {
+    "qty": 1200.0,
+    "unit": null,
+    "qf": "=[.E179]",
+    "col": "F"
+   },
+   "CTP": {
+    "qty": 280.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "G"
+   },
+   "1ST 1K": {
+    "qty": 400.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "H"
+   },
+   "SUCC": {
+    "qty": 800.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "I"
+   },
+   "BLADE": {
+    "qty": 3500.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "J"
+   },
+   "DIECUT": {
+    "qty": 350.0,
+    "unit": 2.0,
+    "qf": "",
+    "col": "K"
+   },
+   "DIECUT2": {
+    "qty": 150.0,
+    "unit": 2.0,
+    "qf": "",
+    "col": "L"
+   },
+   "Emboss": {
+    "qty": 450.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "M"
+   },
+   "Stamping": {
+    "qty": 2400.0,
+    "unit": 0.0,
+    "qf": "=[.C179]",
+    "col": "N"
+   },
+   "Lalamove": {
+    "qty": 500.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "O"
+   },
+   "GLUING": {
+    "qty": 2400.0,
+    "unit": 0.4,
+    "qf": "=[.C179]",
+    "col": "P"
+   },
+   "Lamination": {
+    "qty": 1200.0,
+    "unit": 2.16,
+    "qf": "=[.E179]",
+    "col": "Q"
+   }
+  },
+  "runnings": 1200.0,
+  "runnings_per_paper": null,
+  "colC": {
+   "v": 2400.0,
+   "f": "=[.E179]*2"
+  },
+  "outs": 2.0,
+  "pieces_yield": 2400.0,
+  "runnings_needed": 1000.0,
+  "waste_runnings": 200.0,
+  "total_cost": 18072.0,
+  "net": 17928.0,
+  "markup_x": 1.99,
+  "unit_cost": 9.036,
+  "cuts_per_paper": 4.0,
+  "pieces": 2400.0,
+  "waste_pct": 0.2,
+  "rates": {
+   "CTP": {
+    "unit": 4.0,
+    "qty": 280.0
+   },
+   "1ST 1K": {
+    "unit": 4.0,
+    "qty": 400.0
+   },
+   "SUCC": {
+    "unit": 1.0,
+    "qty": 800.0
+   },
+   "BLADE": {
+    "unit": 1.0,
+    "qty": 3500.0
+   },
+   "DIECUT": {
+    "unit": 2.0,
+    "qty": 350.0
+   },
+   "DIECUT2": {
+    "unit": 2.0,
+    "qty": 150.0
+   },
+   "EMBOSS": {
+    "unit": 0.0,
+    "qty": 450.0
+   },
+   "STAMPING": {
+    "unit": 0.0,
+    "qty": 2400.0
+   },
+   "LALAMOVE": {
+    "unit": 1.0,
+    "qty": 500.0
+   },
+   "GLUING": {
+    "unit": 0.4,
+    "qty": 2400.0
+   },
+   "LAMINATION": {
+    "unit": 2.16,
+    "qty": 1200.0
+   }
+  }
+ },
+ {
+  "source": "Corrugated Shelf Box1.ods",
+  "sheet": "small_quantities",
+  "row": 91,
+  "title": "Small Cream",
+  "size": "fc18 15x15x5cm",
+  "quantity": 2000.0,
+  "price_per_pc": 8.0,
+  "gross": 16000.0,
+  "paper_sheets": 45.0,
+  "paper_price": 17.0,
+  "paper_cost": 765.0,
+  "components": {
+   "Paper LGE": {
+    "qty": 2520.0,
+    "unit": 0.0,
+    "qf": "=[.E104]*14",
+    "col": "C"
+   },
+   "_E": {
+    "qty": 180.0,
+    "unit": null,
+    "qf": "=[.B104]*4",
+    "col": "E"
+   },
+   "RUNNING": {
+    "qty": 180.0,
+    "unit": null,
+    "qf": "=[.E104]",
+    "col": "F"
+   },
+   "CTP": {
+    "qty": 280.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "G"
+   },
+   "1ST 1K": {
+    "qty": 400.0,
+    "unit": 4.0,
+    "qf": "",
+    "col": "H"
+   },
+   "SUCC": {
+    "qty": 800.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "I"
+   },
+   "BLADE": {
+    "qty": 2500.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "J"
+   },
+   "DIECUT": {
+    "qty": 350.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "K"
+   },
+   "DIECUT2": {
+    "qty": 150.0,
+    "unit": 1.0,
+    "qf": "",
+    "col": "L"
+   },
+   "Emboss": {
+    "qty": 450.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "M"
+   },
+   "Stamping": {
+    "qty": 2520.0,
+    "unit": 0.0,
+    "qf": "=[.C104]",
+    "col": "N"
+   },
+   "Cliche": {
+    "qty": 500.0,
+    "unit": 0.0,
+    "qf": "",
+    "col": "O"
+   },
+   "GLUING": {
+    "qty": 2520.0,
+    "unit": 0.4,
+    "qf": "=[.C104]",
+    "col": "P"
+   },
+   "Lamination": {
+    "qty": 180.0,
+    "unit": 1.67,
+    "qf": "=[.E104]",
+    "col": "Q"
+   }
+  },
+  "runnings": 180.0,
+  "runnings_per_paper": null,
+  "colC": {
+   "v": 2520.0,
+   "f": "=[.E104]*14"
+  },
+  "outs": 14.0,
+  "pieces_yield": 2520.0,
+  "runnings_needed": 142.85714285714286,
+  "waste_runnings": 37.14285714285714,
+  "total_cost": 7793.6,
+  "net": 8206.4,
+  "markup_x": 2.05,
+  "unit_cost": 3.897,
+  "cuts_per_paper": 4.0,
+  "pieces": 2520.0,
+  "waste_pct": 0.25999999999999995,
+  "rates": {
+   "CTP": {
+    "unit": 4.0,
+    "qty": 280.0
+   },
+   "1ST 1K": {
+    "unit": 4.0,
+    "qty": 400.0
+   },
+   "SUCC": {
+    "unit": 0.0,
+    "qty": 800.0
+   },
+   "BLADE": {
+    "unit": 1.0,
+    "qty": 2500.0
+   },
+   "DIECUT": {
+    "unit": 1.0,
+    "qty": 350.0
+   },
+   "DIECUT2": {
+    "unit": 1.0,
+    "qty": 150.0
+   },
+   "EMBOSS": {
+    "unit": 0.0,
+    "qty": 450.0
+   },
+   "STAMPING": {
+    "unit": 0.0,
+    "qty": 2520.0
+   },
+   "CLICHE": {
+    "unit": 0.0,
+    "qty": 500.0
+   },
+   "GLUING": {
+    "unit": 0.4,
+    "qty": 2520.0
+   },
+   "LAMINATION": {
+    "unit": 1.67,
+    "qty": 180.0
+   }
+  }
+ }
+]

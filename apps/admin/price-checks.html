@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GumaPrint · Price checks</title>
+<style>
+:root{--bg:#0f1220;--card:#171b2e;--line:#262c46;--txt:#e8ecf7;--mut:#98a2c0;--ok:#37d39a;--warn:#ffb020;--bad:#ff5c5c;--accent:#6c8cff}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,Segoe UI,sans-serif;background:var(--bg);color:var(--txt)}
+header{padding:14px 22px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+h1{font-size:18px;margin:0}h1 span{color:var(--mut);font-weight:400}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.8px;color:var(--mut);margin:0 0 10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:16px 22px}
+@media (max-width:1000px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}
+.pill{font-size:11px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mut);white-space:nowrap}
+.ok{color:var(--ok);border-color:#1c4a3a}.warn{color:var(--warn);border-color:#4a3a14}.bad{color:var(--bad);border-color:#4a1c22}.acc{color:var(--accent);border-color:#2d3d7a}
+.muted{color:var(--mut);font-size:12px}
+input,select,button,textarea{font:inherit;color:var(--txt)}
+input,select,textarea{background:#0d1122;border:1px solid var(--line);border-radius:8px;padding:7px 9px;width:100%}
+button{background:var(--accent);border:0;border-radius:8px;padding:8px 12px;cursor:pointer;font-weight:600;color:#fff}
+button.ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}
+button.danger{background:transparent;border:1px solid #5b2330;color:var(--bad)}
+button.small{padding:4px 8px;font-size:12px}
+button[disabled]{opacity:.35;cursor:not-allowed}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin-top:8px}.row>div{flex:1;min-width:140px}
+label{font-size:12px;color:var(--mut);display:block;margin-bottom:3px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);font-size:13px;vertical-align:top}
+th{color:var(--mut);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.5px}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.check{border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:10px}
+.check.proposed{border-color:#4a3a14}.check.approved{border-color:#1c4a3a}
+.quote{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:#cbd3ea;background:#0d1122;border:1px solid var(--line);border-radius:8px;padding:8px;white-space:pre-wrap;margin-top:6px}
+.big{font-size:20px;font-weight:700}
+a{color:var(--accent);text-decoration:none}
+.items span{display:inline-block;margin:2px 14px 6px 0}
+input[type=checkbox]{width:auto;padding:0;margin:0 6px 0 0;vertical-align:middle;display:inline}
+.items label{display:inline;color:var(--txt);font-size:13px}
+#invite textarea{min-height:170px;font-size:13px}
+</style></head><body>
+<header>
+  <h1>GumaPrint <span>· Price checks</span></h1>
+  <span class="pill" id="tg">…</span>
+  <span class="muted" id="meta"></span>
+  <span style="flex:1"></span>
+  <button class="ghost" onclick="refresh()">Refresh</button>
+  <a href="/orders.html">Material orders →</a>
+  <a href="/rate-book.html">Rate book →</a>
+</header>
+<div class="grid">
+  <div>
+    <div class="card">
+      <div class="row" style="margin:0 0 6px;align-items:center"><h2 style="margin:0;flex:1">Ask a supplier</h2><button class="ghost small" onclick="askAll()" title="every linked supplier, every item on their list">Ask all suppliers (price round)</button></div>
+      <div class="muted" id="roundMsg"></div>
+      <div class="row">
+        <div><label>Supplier</label><select id="askSupplier"></select></div>
+      </div>
+      <div id="askItems" class="items" style="margin-top:8px"></div>
+      <div class="row"><button onclick="ask()">Send the question on Telegram</button><span class="muted" id="askMsg"></span></div>
+      <div class="muted" style="margin-top:6px">The bot writes in Taglish, says it is GumaPrint's assistant, asks only the items ticked. The reply becomes a <b>proposed</b> price — nothing changes until you approve it here.</div>
+    </div>
+
+    <div class="card">
+      <h2>Suppliers</h2>
+      <div id="suppliers"></div>
+      <div id="invite"></div>
+      <details style="margin-top:10px"><summary>Add a supplier</summary>
+        <div class="row">
+          <div><label>Name</label><input id="sName" placeholder="e.g. Lucky Paper Trading"></div>
+          <div><label>Kind</label><select id="sKind"><option>paper</option><option>press</option><option>laminator</option><option>diecutter</option><option>blade</option><option>courier</option><option>other</option></select></div>
+        </div>
+        <div class="row">
+          <div><label>Contact person</label><input id="sPerson" placeholder="Ate Joy"></div>
+          <div><label>Mobile (SMS)</label><input id="sPhone" placeholder="09xx xxx xxxx"></div>
+          <div><label>Usual payment</label><select id="sPay"><option value="advance">Advance (GCash / bank)</option><option value="cod">Cash on delivery</option><option value="terms">Credit terms</option><option value="other">Other</option></select></div>
+        </div>
+        <div class="row">
+          <div><label>Messenger</label><input id="sMessenger" placeholder="facebook.com/juan.delacruz or m.me/…"></div>
+          <div><label>Viber <span class="muted">(blank = same as mobile)</span></label><input id="sViber" placeholder="09xx xxx xxxx"></div>
+          <div><label>Telegram chat id <span class="muted">(optional)</span></label><input id="sChat" placeholder="leave empty — send an invite"></div>
+        </div>
+        <div><label>Items they can price (rate-book keys)</label><div id="sItems" class="items"></div></div>
+        <div class="row"><button onclick="addSupplier()">Save supplier</button></div>
+      </details>
+    </div>
+
+    <div class="card">
+      <h2>People who messaged the bot (not linked yet)</h2>
+      <div class="muted">Easiest: send the supplier their <b>Invite link</b> (Suppliers above) — they are linked when they press START. Anyone who writes to the bot without an invite shows up here; link them by hand.</div>
+      <div id="unlinked" style="margin-top:8px"></div>
+    </div>
+  </div>
+  <div>
+    <div class="card">
+      <h2>Prices by supplier</h2>
+      <div id="board" class="muted">—</div>
+    </div>
+    <div class="card">
+      <h2>Replies &amp; proposals</h2>
+      <div id="checks" class="muted">loading…</div>
+    </div>
+  </div>
+</div>
+<script>
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const PESO = (n) => n == null ? '—' : '₱' + Number(n).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 3 });
+const ago = (iso) => { const s = (Date.now() - new Date(iso)) / 1000; return s < 3600 ? `${Math.round(s / 60)}m` : s < 86400 ? `${Math.round(s / 3600)}h` : `${Math.round(s / 86400)}d`; };
+// Founder: Foldcoat and board sell PER PIECE; only book papers per ream - so
+// paper defaults to per sheet, with a per-item switch in the picker.
+const unitFor = (key) => key.startsWith('paper:') ? 'sheet' : /Per1k/.test(key) ? 'per_1k' : /PerPc/.test(key) ? 'pc' : /Plate/.test(key) ? 'plate' : /SqIn/.test(key) ? 'sqin' : 'flat';
+const labelFor = (key) => key.startsWith('paper:') ? key.slice(6) + ' 43x31' : key;
+let S = { suppliers: [], checks: [], unlinked: [], rateKeys: [] };
+
+async function refresh() {
+  const r = await fetch('/api/price/state'); const j = await r.json();
+  if (!r.ok) { document.getElementById('meta').textContent = j.error; return; }
+  S = j;
+  document.getElementById('tg').textContent = j.telegram ? 'bot token ok' : 'no TELEGRAM_BOT_TOKEN in .env.local';
+  document.getElementById('tg').className = 'pill ' + (j.telegram ? 'ok' : 'bad');
+  document.getElementById('meta').textContent = `${S.suppliers.length} suppliers · ${S.checks.filter(c => c.status === 'proposed').length} proposed · ${S.checks.filter(c => c.status === 'pending').length} waiting`;
+  renderSuppliers(); renderAsk(); renderUnlinked(); renderChecks(); renderBoard();
+}
+
+function keyPicker(id, selected) {
+  return S.rateKeys.map(k => `<span><label style="display:inline"><input type="checkbox" data-key="${esc(k.key)}" ${selected.includes(k.key) ? 'checked' : ''}> ${esc(labelFor(k.key))} <span class="muted">${PESO(k.value)}${k.stale ? ' · stale' : ''}</span></label>${k.key.startsWith('paper:') ? ` <select data-unit-for="${esc(k.key)}" style="width:auto;padding:2px 6px;font-size:12px"><option value="sheet">per pc</option><option value="ream">per ream (book paper)</option></select>` : ''}</span>`).join('');
+}
+function renderSuppliers() {
+  document.getElementById('sItems').innerHTML = keyPicker('sItems', []);
+  const el = document.getElementById('suppliers');
+  el.innerHTML = S.suppliers.length ? `<table><tr><th>name</th><th>kind</th><th>telegram</th><th>items</th><th>last asked</th></tr>${S.suppliers.map(s => `<tr><td><b>${esc(s.name)}</b><div class="muted">${esc(s.contactPerson || '')}</div><div class="muted">${[s.phone ? 'SMS ' + esc(s.phone) : '', s.viber ? 'Viber ' + esc(s.viber) : '', s.messenger ? 'Messenger' : ''].filter(Boolean).join(' · ')}</div></td><td>${esc(s.kind)}</td><td>${s.telegramChatId ? `<span class="pill ok">linked</span>${s.telegramUsername ? ' <span class="muted">@' + esc(s.telegramUsername) + '</span>' : ''}` : '<span class="pill warn">not linked</span>'}<div style="margin-top:4px"><button class="small ghost" onclick="invite(${s.id})">Invite link</button>${s.telegramChatId ? ` <button class="small danger" onclick="invite(${s.id}, true)" title="new contact person: unlinks the current Telegram">New link</button>` : ''}</div></td><td class="muted">${s.items.map(i => esc(i.label)).join(', ')}</td><td class="muted">${s.lastAskedAt ? ago(s.lastAskedAt) + ' ago' : '—'}</td></tr>`).join('')}</table>` : '<span class="muted">none yet</span>';
+}
+function renderAsk() {
+  const sel = document.getElementById('askSupplier');
+  const cur = sel.value;
+  sel.innerHTML = S.suppliers.filter(s => s.active).map(s => `<option value="${s.id}">${esc(s.name)}${s.telegramChatId ? '' : ' (not linked)'}</option>`).join('');
+  if (cur) sel.value = cur;
+  sel.onchange = renderAskItems; renderAskItems();
+}
+function renderAskItems() {
+  const s = S.suppliers.find(x => String(x.id) === document.getElementById('askSupplier').value);
+  const keys = s && s.items.length ? s.items.map(i => i.key) : [];
+  document.getElementById('askItems').innerHTML = S.rateKeys.length ? keyPicker('ask', keys) : '<span class="muted">rate book is empty</span>';
+}
+function picked(container) {
+  return [...document.querySelectorAll(`#${container} input[type=checkbox]:checked`)].map(cb => {
+    const sel = document.querySelector(`#${container} select[data-unit-for="${CSS.escape(cb.dataset.key)}"]`);
+    return { key: cb.dataset.key, label: labelFor(cb.dataset.key), unit: sel ? sel.value : unitFor(cb.dataset.key) };
+  });
+}
+async function ask() {
+  const supplierId = Number(document.getElementById('askSupplier').value);
+  const items = picked('askItems');
+  const msg = document.getElementById('askMsg');
+  if (!supplierId || !items.length) { msg.textContent = 'pick a supplier and at least one item'; return; }
+  msg.textContent = 'sending…';
+  const r = await fetch('/api/price/ask', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ supplierId, items }) });
+  const j = await r.json();
+  msg.textContent = r.ok ? 'sent — waiting for the reply' : j.error;
+  refresh();
+}
+async function invite(id, reset) {
+  const s = S.suppliers.find(x => x.id === id);
+  if (reset && !window.confirm(`Make a new invite for ${s ? s.name : 'this supplier'}? Their current Telegram is unlinked and the old link stops working.`)) return;
+  const r = await fetch('/api/price/invite', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ supplierId: id, reset: !!reset }) });
+  const j = await r.json();
+  const el = document.getElementById('invite');
+  if (!r.ok) { el.innerHTML = `<div class="muted">${esc(j.error)}</div>`; return; }
+  el.innerHTML = `<div class="card" style="margin:12px 0 0;background:#0d1122">
+    <h2>Invite for ${esc(s ? s.name : '')}</h2>
+    <div class="muted">Send this over Messenger, SMS or Viber. When they tap the link and press START, they are linked automatically — you and they both get a confirmation.</div>
+    <textarea id="inviteText" style="margin-top:8px">${esc(j.message)}</textarea>
+    <div class="row" style="align-items:center">
+      <button onclick="sendVia('messenger', ${id})" ${s && s.messenger ? '' : 'disabled title="add their Messenger below"'}>Messenger</button>
+      <button onclick="sendVia('viber', ${id})" ${s && (s.viber || s.phone) ? '' : 'disabled title="add their Viber number below"'}>Viber</button>
+      <button onclick="sendVia('sms', ${id})" ${s && s.phone ? '' : 'disabled title="add their mobile below"'}>SMS</button>
+      <button class="ghost" onclick="copyInvite()">Copy message</button>
+      <button class="ghost" onclick="copyText('${esc(j.link)}')">Copy link only</button>
+      <span class="muted" id="copyMsg"></span></div>
+    <div class="muted" style="margin-top:6px">Messenger and Viber open the chat with the message already copied — paste it (Ctrl+V) and send. SMS opens with the message filled in.</div>
+    <div class="row">
+      <div><label>Mobile (SMS)</label><input id="ePhone" value="${esc(s && s.phone || '')}"></div>
+      <div><label>Messenger</label><input id="eMessenger" value="${esc(s && s.messenger || '')}" placeholder="facebook.com/…"></div>
+      <div><label>Viber</label><input id="eViber" value="${esc(s && s.viber || '')}"></div>
+      <div style="flex:0 0 auto"><button class="ghost" onclick="saveContacts(${id})">Save contacts</button></div>
+    </div>
+    <div class="muted" style="margin-top:6px">Link: <code>${esc(j.link)}</code></div></div>`;
+  if (reset) refresh();
+}
+async function copyText(t) {
+  try { await navigator.clipboard.writeText(t); document.getElementById('copyMsg').textContent = 'copied'; }
+  catch { document.getElementById('copyMsg').textContent = 'select the text and copy it'; }
+}
+function copyInvite() { copyText(document.getElementById('inviteText').value); }
+// 09171234567 / 9171234567 / 639171234567 / +63 917 123 4567 -> +639171234567
+function e164(n) {
+  const d = String(n || '').replace(/\D/g, '');
+  if (/^09\d{9}$/.test(d)) return '+63' + d.slice(1);
+  if (/^9\d{9}$/.test(d)) return '+63' + d;
+  return d ? '+' + d : '';
+}
+// facebook.com/juan.delacruz, m.me/juan, profile.php?id=1000…, or a bare username
+function messengerUrl(v) {
+  const t = String(v || '').trim();
+  const id = t.match(/profile\.php\?id=(\d+)/);
+  if (id) return 'https://www.messenger.com/t/' + id[1];
+  const m = t.match(/(?:m\.me|messenger\.com\/t|facebook\.com|fb\.com)\/([A-Za-z0-9.\-_]+)/i);
+  const u = m ? m[1] : t.replace(/^@/, '');
+  return /^\d+$/.test(u) ? 'https://www.messenger.com/t/' + u : 'https://m.me/' + encodeURIComponent(u);
+}
+async function sendVia(channel, id) {
+  const s = S.suppliers.find(x => x.id === id); if (!s) return;
+  const msg = document.getElementById('inviteText').value;
+  if (channel === 'sms') { location.href = `sms:${e164(s.phone)}?body=${encodeURIComponent(msg)}`; return; }
+  await copyText(msg);
+  if (channel === 'messenger') window.open(messengerUrl(s.messenger), '_blank');
+  if (channel === 'viber') location.href = 'viber://chat?number=' + encodeURIComponent(e164(s.viber || s.phone));
+}
+async function saveContacts(id) {
+  const body = { id, phone: document.getElementById('ePhone').value.trim() || null, messenger: document.getElementById('eMessenger').value.trim() || null, viber: document.getElementById('eViber').value.trim() || null };
+  await fetch('/api/price/supplier', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+  await refresh(); invite(id);
+}
+async function addSupplier() {
+  const body = { name: document.getElementById('sName').value.trim(), kind: document.getElementById('sKind').value, contactPerson: document.getElementById('sPerson').value.trim(), phone: document.getElementById('sPhone').value.trim(), messenger: document.getElementById('sMessenger').value.trim(), viber: document.getElementById('sViber').value.trim(), payTerms: document.getElementById('sPay').value, telegramChatId: document.getElementById('sChat').value.trim() || null, items: picked('sItems') };
+  if (!body.name) return;
+  const r = await fetch('/api/price/supplier', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+  const j = await r.json().catch(() => ({}));
+  ['sName', 'sPerson', 'sPhone', 'sMessenger', 'sViber', 'sChat'].forEach(id => document.getElementById(id).value = '');
+  await refresh();
+  if (j.id && !body.telegramChatId) invite(j.id);   // not on Telegram yet: show the invite straight away
+}
+function renderUnlinked() {
+  const el = document.getElementById('unlinked');
+  el.innerHTML = S.unlinked.length ? `<table><tr><th>who</th><th>said</th><th>chat id</th><th></th></tr>${S.unlinked.map(u => `<tr><td>${esc(u.firstName || '')} ${u.username ? '@' + esc(u.username) : ''}</td><td class="muted">${esc(u.lastText || '')}<div>${ago(u.lastAt)} ago</div></td><td><code>${esc(u.chatId)}</code></td><td>${S.suppliers.length ? `<select id="link-${esc(u.chatId)}" style="width:auto">${S.suppliers.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select> <button class="small" onclick="link('${esc(u.chatId)}')">Link</button>` : '<span class="muted">add a supplier first</span>'}</td></tr>`).join('')}</table>` : '<span class="muted">nobody waiting</span>';
+}
+async function link(chatId) {
+  const id = Number(document.getElementById('link-' + chatId).value);
+  const u = S.unlinked.find(x => x.chatId === chatId);
+  await fetch('/api/price/supplier', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id, telegramChatId: chatId, telegramUsername: u && u.username || null }) });
+  refresh();
+}
+function renderChecks() {
+  const el = document.getElementById('checks');
+  if (!S.checks.length) { el.textContent = 'no questions asked yet'; return; }
+  el.innerHTML = S.checks.map(c => {
+    const conf = c.confidence == null ? '' : `<span class="pill ${c.confidence >= 0.8 ? 'ok' : c.confidence >= 0.5 ? 'warn' : 'bad'}">${Math.round(c.confidence * 100)}%</span>`;
+    const delta = c.proposedValue != null && c.currentValue != null ? ` <span class="muted">${c.proposedValue > c.currentValue ? '▲' : c.proposedValue < c.currentValue ? '▼' : '='} ${Math.round((c.proposedValue / c.currentValue - 1) * 100)}%</span>` : '';
+    const actions = c.status === 'proposed' || c.status === 'replied' ? `<div class="row">
+        ${c.proposedValue != null ? `<button onclick="decide(${c.id},'approved')">Approve → rate book</button>` : ''}
+        <div style="flex:0 0 140px"><input type="number" step="0.001" id="val-${c.id}" placeholder="or type the value" value="${c.proposedValue ?? ''}"></div>
+        <button class="ghost" onclick="decide(${c.id},'approved',Number(document.getElementById('val-${c.id}').value))">Approve this value</button>
+        <button class="danger" onclick="decide(${c.id},'rejected')">Reject</button></div>` : '';
+    return `<div class="check ${c.status}">
+      <div class="row" style="margin:0 0 4px;align-items:center"><b>${esc(c.supplierName)}</b> · ${esc(c.itemLabel)} <span class="pill ${c.status === 'proposed' ? 'warn' : c.status === 'approved' ? 'ok' : c.status === 'rejected' ? 'bad' : ''}">${c.status}</span> ${conf} <span class="muted">asked ${ago(c.askedAt)} ago${c.replyAt ? ', replied ' + ago(c.replyAt) + ' ago' : ''}</span></div>
+      ${c.replyText != null ? `<div><span class="big">${PESO(c.proposedValue)}</span> <span class="muted">per ${c.itemKey.startsWith('paper:') ? 'large sheet' : c.unit} · rate book ${PESO(c.currentValue)}</span>${delta}</div>
+        <div class="quote">they wrote: ${esc(c.replyText)}\n${esc(c.parseNote || '')}</div>` : `<div class="muted">waiting for ${esc(c.supplierName)} to reply…</div>`}
+      ${actions}</div>`;
+  }).join('');
+}
+async function askAll() {
+  const el = document.getElementById('roundMsg'); el.textContent = 'asking…';
+  const r = await fetch('/api/price/ask-all', { method: 'POST' }); const j = await r.json();
+  el.innerHTML = r.ok ? `${j.sent.length ? 'Asked: ' + j.sent.map(esc).join(' · ') : 'Nobody asked.'}${j.skipped.length ? '<br>Skipped: ' + j.skipped.map(esc).join(' · ') : ''}` : esc(j.error);
+  refresh();
+}
+// Item rows x supplier columns, latest approved/proposed price; cheapest in green.
+function renderBoard() {
+  const el = document.getElementById('board');
+  const B = S.board || [];
+  if (!B.length) { el.innerHTML = '<span class="muted">no supplier prices yet — they appear as suppliers reply</span>'; return; }
+  const sups = [...new Map(B.map(b => [b.supplierId, b.supplierName])).entries()];
+  const items = [...new Map(B.map(b => [b.itemKey, b.itemLabel])).entries()];
+  const rate = Object.fromEntries(S.rateKeys.map(k => [k.key, k.value]));
+  el.innerHTML = `<table><tr><th>item</th><th class="n">rate book</th>${sups.map(([, n]) => `<th class="n">${esc(n)}</th>`).join('')}</tr>${items.map(([key, label]) => {
+    const cells = sups.map(([sid]) => B.find(b => b.itemKey === key && b.supplierId === sid));
+    const min = Math.min(...cells.filter(Boolean).map(c => c.value));
+    return `<tr><td>${esc(label)}</td><td class="n muted">${PESO(rate[key])}</td>${cells.map(c => c ? `<td class="n"><span style="color:${c.value === min && cells.filter(Boolean).length > 1 ? 'var(--ok)' : 'inherit'}">${PESO(c.value)}</span><div class="muted">${c.status === 'approved' ? 'approved' : 'proposed'} ${ago(c.at)} ago</div></td>` : '<td class="n muted">—</td>').join('')}</tr>`;
+  }).join('')}</table>`;
+}
+async function decide(id, status, value) {
+  await fetch('/api/price/decide', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id, status, by: 'founder', value: Number.isFinite(value) ? value : undefined }) });
+  refresh();
+}
+refresh();
+setInterval(refresh, 15000);
+</script>
+</body></html>

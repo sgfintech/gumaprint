@@ -125,8 +125,13 @@ export async function sendText(
   return { ok: true, mids };
 }
 
-/** Meta's code for "the 24-hour window has closed". Worth naming: the
+/** Meta's signal for "the 24-hour window has closed". Worth naming: the
  *  reply is not broken, the conversation simply went cold, and the right
- *  response is to queue it for the founder rather than retry forever. */
+ *  response is to queue it for the founder rather than retry forever.
+ *
+ *  Only the SUBCODE identifies it. Code 10 on its own is Meta's generic
+ *  "application does not have permission" and covers a dozen unrelated
+ *  refusals; matching on it swallowed a permission failure as a cold
+ *  conversation on the first live message (2026-09-25). */
 export const OUTSIDE_WINDOW = (r: SendResult): boolean =>
-  r.error?.code === 10 || r.error?.subcode === 2018278;
+  r.error?.subcode === 2018278;

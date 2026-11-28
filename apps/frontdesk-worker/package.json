@@ -6,7 +6,9 @@
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
     "check": "wrangler deploy --dry-run --outdir=.bundle",
-    "test": "vitest run"
+    "test": "vitest run",
+    "pager:setup": "node scripts/pager-setup.mjs",
+    "telegram:webhook": "node scripts/telegram-webhook.mjs"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20260921.1",

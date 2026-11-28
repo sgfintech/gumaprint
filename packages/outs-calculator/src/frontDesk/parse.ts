@@ -19,6 +19,7 @@ export type Intent =
   | 'leadtime'     // kailan matatapos / how long
   | 'greeting'     // hi / hello, nothing else
   | 'followup'     // status of an existing order
+  | 'human'        // asked for a person - the bot steps aside
   | 'other';
 
 export type Unit = 'in' | 'cm';
@@ -35,6 +36,17 @@ export interface ParsedInquiry {
   material?: string;
   finishes: { lamination?: boolean; goldStamping?: boolean; emboss?: boolean; gluing?: boolean };
   hasArtwork: boolean;       // mentions attached design/label/artwork
+  // ---- the founder's second-tier intake (2026-09-25) ----
+  /** true = "with window", false = "walang window" said outright. */
+  window?: boolean;
+  /** Client said they still need a layout made. Distinct from hasArtwork:
+   *  "need design" mentions design but means the opposite. */
+  needsDesign?: boolean;
+  /** A repeat customer with boxes in hand - the one case where material
+   *  preference is worth asking instead of applying the standard. */
+  existingBoxes?: boolean;
+  /** When they need it, verbatim ("Oct 5", "next week", "ASAP"). */
+  neededBy?: string;
   raw: string;
 }
 
@@ -43,7 +55,10 @@ const INTENT_WORDS: [Intent, string[]][] = [
   ['price',    ['magkano', 'mgkano', 'mganu', 'how much', 'hm ', 'hm?', 'h.m', 'price', 'presyo', 'quote', 'quotation', 'pricelist', 'price list', 'rate', 'cost', 'pabili', 'pa quote', 'paquote']],
   ['moq',      ['moq', 'minimum order', 'minimum qty', 'minimum quantity', 'pinakamaliit na order', 'least order']],
   ['sample',   ['sample', 'swatch', 'makita ko', 'pakita', 'picture ng', 'photo ng', 'may ganito ba', 'meron ba kayo']],
-  ['leadtime', ['lead time', 'leadtime', 'how long', 'gaano katagal', 'kailan matatapos', 'kelan matatapos', 'ilang araw', 'turnaround', 'rush']],
+  ['leadtime', ['lead time', 'leadtime', 'how long', 'gaano katagal', 'kailan matatapos', 'kelan matatapos', 'ilang araw', 'ilang days', 'how many days', 'ilang linggo', 'ilang weeks', 'how many weeks', 'processing time', 'ang process', 'turnaround', 'rush']],
+  // "Can I speak to a human" is the one message a bot must never answer
+  // with its own script. Put first so it beats a price word in the same line.
+  ['human',    ['human', 'real person', 'live person', 'agent', 'representative', 'speak to someone', 'talk to someone', 'may tao', 'tao po ba', 'makausap', 'kausapin', 'manager', 'owner', 'may-ari']],
   ['followup', ['status', 'update po', 'natapos na', 'nagawa na', 'kamusta na', 'follow up', 'follow-up']],
   ['greeting', ['hi', 'hello', 'good morning', 'good afternoon', 'good evening', 'gud pm', 'gud am', 'maam', "ma'am", 'sir', 'boss']],
 ];
@@ -51,6 +66,12 @@ const INTENT_WORDS: [Intent, string[]][] = [
 /** Product vocabulary -> the keyword the 121-job library indexes on. */
 const PRODUCTS: [string, string[]][] = [
   ['cake box',       ['cake box', 'cakebox', 'kahon ng cake', 'pastry box', 'pastry', 'bakery box']],
+  // His own family names from the quoting workbook and quotations (2026-09-25).
+  ['clamshell box',  ['clamshell', 'clam shell']],
+  ['cookie box',     ['cookie box', 'cookies box', 'donut box', 'doughnut box']],
+  ['choco box',      ['choco box', 'chocolate box', 'tsokolate']],
+  ['chipboard box',  ['chipboard', 'rigid box', 'hard box']],
+  ['sleeve',         ['sleeve', 'box sleeve', 'sleeves']],
   ['pizza box',      ['pizza box', 'pizza']],
   ['perfume box',    ['perfume', 'pabango', 'cologne', 'fragrance']],
   ['cosmetics box',  ['cosmetic', 'cosmetics', 'skin care', 'skincare', 'serum', 'lotion', 'soap box', 'sabon']],
@@ -125,8 +146,8 @@ export function parseInquiry(raw: string): ParsedInquiry {
   for (const [intent, words] of INTENT_WORDS) if (has(padded, words)) intents.push(intent);
   // A greeting only counts as THE intent when it is all there is.
   const substantive = intents.filter((i) => i !== 'greeting');
-  const primaryIntent: Intent =
-    substantive[0] ?? (intents.includes('greeting') ? 'greeting' : 'other');
+  const primaryIntent: Intent = substantive.includes('human') ? 'human'
+    : (substantive[0] ?? (intents.includes('greeting') ? 'greeting' : 'other'));
 
   // ---- dimensions (pull them out before hunting for quantity) ----
   const dims = parseDims(text);
@@ -169,6 +190,34 @@ export function parseInquiry(raw: string): ParsedInquiry {
   let material: string | undefined;
   for (const [name, words] of MATERIALS) if (has(padded, words)) { material = name; break; }
 
+  // ---- second-tier intake ----
+  // Window: the PH term is simply "window". "walang window" / "no window"
+  // is an answer too, and must not read as "with window".
+  let window: boolean | undefined;
+  if (/\b(walang|wala|without|no|hindi)\s+(po\s+)?(ng\s+)?window\b/.test(text)) window = false;
+  else if (/\bwindow\b/.test(text)) window = true;
+
+  const needsDesign = /\b(need|needs|kailangan|wala|walang|gawa|gawin|make|create|pagawa|pa-design|padesign|magpagawa)\b[^.?!]{0,25}\b(design|layout|artwork)\b/.test(text)
+    || /\b(design|layout|artwork)\b[^.?!]{0,15}\b(wala|walang|need|needed|pa)\b/.test(text)
+    || undefined;
+  const hasArtwork = !needsDesign
+    && /\b(design|artwork|art work|layout|label|attached|attachment|dieline|die line|logo)\b/.test(text);
+
+  const existingBoxes = /\b(existing|current|dati|dating|previous|same as before|same box|old box|may sample ako|nauna|reorder|re-order|repeat order)\b/.test(text) || undefined;
+
+  // Deadline: only when the CLIENT states one. Kept verbatim; the founder
+  // reads it, the engine never does.
+  let neededBy: string | undefined;
+  const STANDALONE_WHEN = /^\s*(?:sa\s+|by\s+|on\s+|before\s+|bago\s+)?((?:next|this|end of|end of the|early|late|mid)\s+(?:week|month|year|\w+day)|\d+\s*(?:days?|weeks?|months?|araw|linggo|buwan)(?:\s+from now)?|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?\s+\d{1,2}(?:,?\s*\d{4})?|\d{1,2}\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*|(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|lunes|martes|miyerkules|huwebes|biyernes|sabado|linggo)|tomorrow|bukas|christmas|pasko|new year)\s*(?:po)?\s*[.!]?\s*$/i;
+  if (/\b(asap|urgent|rush|agad|ngayon na)\b/.test(text)) neededBy = 'ASAP';
+  else if (STANDALONE_WHEN.test(raw)) neededBy = raw.replace(/\s*po\s*[.!]?\s*$/i, '').trim();
+  else {
+    const dl = raw.match(/\b(?:by|before|on or before|deadline(?: is)?|due|needed? (?:it |them |by |on )?|kailangan(?: ko| namin| po)?(?: ng| sa| by| bago)?|para sa|for)\s+([A-Za-z0-9][^.,!?\n]{2,30})/i);
+    if (dl && /\b(\d{1,2}|jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|monday|tuesday|wednesday|thursday|friday|saturday|sunday|lunes|martes|miyerkules|huwebes|biyernes|sabado|linggo|week|month|tomorrow|bukas|today|ngayon|christmas|pasko|birthday|wedding|event)\b/i.test(dl[1])) {
+      neededBy = dl[1].trim();
+    }
+  }
+
   return {
     intents,
     primaryIntent,
@@ -184,7 +233,11 @@ export function parseInquiry(raw: string): ParsedInquiry {
       emboss:       /\b(emboss|embossed|deboss)\b/.test(text) || undefined,
       gluing:       /\b(glue|glued|gluing|pandikit)\b/.test(text) || undefined,
     },
-    hasArtwork: /\b(design|artwork|art work|layout|label|attached|attachment|dieline|die line|logo)\b/.test(text),
+    hasArtwork,
+    window,
+    needsDesign,
+    existingBoxes,
+    neededBy,
     raw,
   };
 }

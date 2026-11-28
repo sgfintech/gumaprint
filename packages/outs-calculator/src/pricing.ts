@@ -36,6 +36,14 @@ export function offsetRunCost(
  *  waste sheets get laminated too - "1,792 more or less, actual count
  *  depends on the quality of the process; less waste, higher output").
  *  Rejuv: 13 x 24.5 = 318.5 sq in x 0.0070 x 1,792 = 3,995. */
+// Basis re-confirmed by the founder on the clamshell test (2026-09-26, his
+// third pass): area = the RUNNING SHEET (22.5 x 18 = 405 sq in for that job,
+// not the blank's bounding box), rate 0.007/sq in, count = every FULL running
+// sheet bought (4,000 needed + 200 allowance = 4,200 -> 11,886). Terminology,
+// his: "waste" is the trim offcut of the 43x31 after the paper cutter - it
+// never goes through lamination, press or die, and its cost is already in the
+// paper line. The 100-200 extra runnings are the ALLOWANCE, and those are full
+// sheets that go through every process.
 export function laminationPlasticCost(
   stripLength: number,
   stripWidth: number,
@@ -50,7 +58,7 @@ export function laminationPlasticCost(
  *  charge is applied, which is 800"). This resolves the P100 gap that
  *  stood between the engine and his notepad tally: 1,792 runnings ->
  *  tier 500 + 200 = 700 -> below the floor -> billed 800. */
-export const DIECUT_MINIMUM = 800;
+export const DIECUT_MINIMUM = 850; // founder 2026-09-26 (was 800 on 2026-08-27)
 
 export function diecutCost(
   runningSheets: number,

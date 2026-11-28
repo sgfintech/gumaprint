@@ -13,6 +13,7 @@
 
 import { type BoxSpec, STYLE_A_DEFAULTS, type StyleAParams } from './types.js';
 import { styleABlank } from './styleA.js';
+import { clamshellBlank, type ClamshellParams } from './blanks/clamshell.js';
 import { bestStripPlan, type StripLayout, LARGE_43x31 } from './strip.js';
 import { bedsPerLarge } from './bedPack.js';
 import {
@@ -42,8 +43,17 @@ export interface QuoteRequest {
   /** Let the nester consider parent sheets and presses he has not yet
    *  confirmed. Off by default. */
   includeCandidateRoutes?: boolean;
-  wasteExtraRunning?: number;   // R4; default 125 (golden case, in-band)
+  /** Override the spoilage allowance, in RUNNING sheets. Default: the rate
+   *  book's allowance in LARGE sheets x runnings per large (founder 2026-09-26:
+   *  100 large up to 10,000 pcs). */
+  wasteExtraRunning?: number;
   styleParams?: StyleAParams;
+  /** Construction. Default 'style-a' (top tuck end, bottom locked). A
+   *  clamshell is one hinged piece with no glue - its blank is a different
+   *  shape and a different size, so it must never be priced as a carton
+   *  (the 2026-09-26 Telegram test job was). */
+  style?: 'style-a' | 'clamshell';
+  clamshellParams?: ClamshellParams;
   rates?: RateBook;
 }
 
@@ -88,8 +98,12 @@ export function quoteJob(req: QuoteRequest): QuoteResult {
   // quietly changing what the tests prove.
   const rates = req.rates ?? DEFAULT_RATE_BOOK;
   const colors = req.colors ?? 4;
-  const waste = req.wasteExtraRunning ?? 125;
-  const blank = styleABlank(req.spec, req.styleParams ?? STYLE_A_DEFAULTS);
+  const blank = req.style === 'clamshell'
+    ? clamshellBlank(req.spec, req.clamshellParams)
+    : styleABlank(req.spec, req.styleParams ?? STYLE_A_DEFAULTS);
+  // A clamshell has no glue flap; the founder's own costing for one shows
+  // GLUING x 0. Only an explicit request turns it on.
+  const gluing = req.gluing ?? req.style !== 'clamshell';
 
   // ---- layout & bed (R6: bed is an output) ----
   let mode: QuoteResult['mode'];
@@ -112,7 +126,7 @@ export function quoteJob(req: QuoteRequest): QuoteResult {
       material: req.material,
       colors,
       lamination: (req.lamination ?? 'plastic') === 'plastic',
-      wasteExtraRunning: waste,
+      wasteExtraRunning: req.wasteExtraRunning,
       rates,
       includeCandidates: req.includeCandidateRoutes,
     });
@@ -154,9 +168,22 @@ export function quoteJob(req: QuoteRequest): QuoteResult {
   if (runningsPerLarge <= 0) throw new Error('layout does not fit the large sheet');
 
   // ---- sheets (R4 + founder's unrounded-paper habit) ----
+  // Allowance is stated in LARGE sheets (100 up to 10,000 pcs) and becomes
+  // runnings through the layout: 2 per large -> 200 runnings, 1 -> 100.
+  const allowanceWarnings: string[] = [];
+  if (req.quantity > rates.allowanceMaxQty.value && req.wasteExtraRunning == null) {
+    allowanceWarnings.push(`allowance above ${rates.allowanceMaxQty.value} pcs is not on file - using ${rates.allowanceLargeSheets.value} large sheets; founder said it increases`);
+  }
+  const waste = req.wasteExtraRunning ?? rates.allowanceLargeSheets.value * runningsPerLarge;
   const runningsNeeded = req.quantity / ups;
   const runningsToBuyExact = runningsNeeded + waste;
   const runningsToBuy = Math.ceil(runningsToBuyExact);
+  // Press and diecut TIERS count the runnings the job needs, not the
+  // allowance bought on top. Founder, two jobs on 2026-09-26: 1,000-pc
+  // clamshell (1,200 runnings bought) = 1st 1k only; 4,000-pc (4,200 bought)
+  // = 1st 1k + 3 succeeding. His 2022 workbook sometimes charged the
+  // allowance thousand; his 2026 practice does not.
+  const runningsTiered = Math.ceil(runningsNeeded);
   const largeSheetsExact = runningsToBuyExact / runningsPerLarge;
   const largeSheetsToBuy = Math.ceil(largeSheetsExact);
 
@@ -167,32 +194,48 @@ export function quoteJob(req: QuoteRequest): QuoteResult {
   const paper = largeSheetsExact * paperRate.value;
   lines.push({ name: 'Paper', detail: `${largeSheetsExact.toFixed(3)} large x ${paperRate.value} (${req.material})`, amount: pesoLine(paper) });
   lines.push({ name: 'CTP', detail: `${rates.ctpPerPlate.value} x ${colors} plates`, amount: rates.ctpPerPlate.value * colors });
-  const offset = offsetRunCost(runningsToBuy, colors, rates.offsetFirstPer1kPerColor.value, rates.offsetSucceedingPer1kPerColor.value);
-  lines.push({ name: 'Offset running', detail: `${runningsToBuy} runnings, ${colors} colors, tiers ${rates.offsetFirstPer1kPerColor.value}/${rates.offsetSucceedingPer1kPerColor.value}`, amount: offset });
+  const offset = offsetRunCost(runningsTiered, colors, rates.offsetFirstPer1kPerColor.value, rates.offsetSucceedingPer1kPerColor.value);
+  lines.push({ name: 'Offset running', detail: `${runningsTiered} runnings needed (${runningsToBuy} bought), ${colors} colors, tiers ${rates.offsetFirstPer1kPerColor.value}/${rates.offsetSucceedingPer1kPerColor.value}`, amount: offset });
   if ((req.lamination ?? 'plastic') === 'plastic') {
-    const lam = laminationPlasticCost(bedL, bedW, runningsNeeded, rates.lamPlasticPerSqIn.value);
-    lines.push({ name: 'Plastic lamination', detail: `${bedW}x${bedL} bed x ${rates.lamPlasticPerSqIn.value}/sq in x ${runningsNeeded.toFixed(2)} runnings`, amount: pesoLine(lam) });
+    // Founder 2026-09-26: laminate every FULL running sheet bought - the
+    // needed count plus the 100-200 allowance runnings - on the running-sheet
+    // area at the per-sq-in rate. (Trim offcuts of the parent are not running
+    // sheets and are never laminated.) His Aug notepad (Rejuv) counted needed
+    // runnings only; the difference is the allowance, ~1% of that job.
+    const lam = laminationPlasticCost(bedL, bedW, runningsToBuy, rates.lamPlasticPerSqIn.value);
+    // Founder 2026-09-26: every finishing process has a minimum charge (850).
+    const lamMin = rates.lamMinimum?.value ?? 0;
+    const lamLine = pesoLine(lam);
+    lines.push({
+      name: 'Plastic lamination',
+      detail: `${bedW}x${bedL} running x ${rates.lamPlasticPerSqIn.value}/sq in x ${runningsToBuy} runnings` + (lamLine < lamMin ? ` = ${lamLine} -> MINIMUM ${lamMin} applied` : ''),
+      amount: Math.max(lamLine, lamMin),
+    });
   }
-  const dieTier = tieredPer1k(runningsToBuy, rates.diecutFirstPer1k.value, rates.diecutSucceedingPer1k.value);
-  const die = diecutCost(runningsToBuy, rates.diecutFirstPer1k.value, rates.diecutSucceedingPer1k.value, rates.diecutMinimum.value);
+  const dieTier = tieredPer1k(runningsTiered, rates.diecutFirstPer1k.value, rates.diecutSucceedingPer1k.value);
+  const die = diecutCost(runningsTiered, rates.diecutFirstPer1k.value, rates.diecutSucceedingPer1k.value, rates.diecutMinimum.value);
   const dieDetail = die > dieTier
-    ? `${runningsToBuy} runnings, tiers ${rates.diecutFirstPer1k.value}/${rates.diecutSucceedingPer1k.value} = ${dieTier} -> MINIMUM ${rates.diecutMinimum.value} applied`
-    : `${runningsToBuy} runnings, tiers ${rates.diecutFirstPer1k.value}/${rates.diecutSucceedingPer1k.value}`;
+    ? `${runningsTiered} runnings needed, tiers ${rates.diecutFirstPer1k.value}/${rates.diecutSucceedingPer1k.value} = ${dieTier} -> MINIMUM ${rates.diecutMinimum.value} applied`
+    : `${runningsTiered} runnings needed, tiers ${rates.diecutFirstPer1k.value}/${rates.diecutSucceedingPer1k.value}`;
   lines.push({ name: 'Diecut', detail: dieDetail, amount: die });
   if (req.newDie ?? true) {
     lines.push({ name: 'Blade (new die)', detail: `one-off cutting die for the ${bedW}x${bedL} layout`, amount: rates.bladeNewDie.value });
   }
   const finish = estimateFinishCount(runningsToBuy, ups, rates.damageRate.value, rates.finishRoundTo.value);
-  if (req.gluing ?? true) {
+  if (gluing) {
     const glue = gluingCost(finish, rates.gluingPerPc.value);
     lines.push({ name: 'Gluing', detail: `${finish} finish count x ${rates.gluingPerPc.value}`, amount: pesoLine(glue) });
   }
   if (req.goldStamping) {
-    lines.push({ name: 'Gold stamping', detail: `${finish} pcs x ${rates.stampingPerPc.value}`, amount: pesoLine(stampingCost(finish, rates.stampingPerPc.value)) });
+    const st = pesoLine(stampingCost(finish, rates.stampingPerPc.value));
+    const stMin = rates.stampingMinimum?.value ?? 0;
+    lines.push({ name: 'Gold stamping', detail: `${finish} pcs x ${rates.stampingPerPc.value}` + (st < stMin ? ` = ${st} -> MINIMUM ${stMin} applied` : ''), amount: Math.max(st, stMin) });
     lines.push({ name: 'Stamping cliche', detail: 'one-off die (band 900-1200 by stamping area)', amount: rates.stampingCliche.value });
   }
   if (req.emboss) {
-    lines.push({ name: 'Emboss', detail: `${finish} pcs x ${rates.embossPerPc.value}`, amount: pesoLine(embossCost(finish, rates.embossPerPc.value)) });
+    const em = pesoLine(embossCost(finish, rates.embossPerPc.value));
+    const emMin = rates.embossMinimum?.value ?? 0;
+    lines.push({ name: 'Emboss', detail: `${finish} pcs x ${rates.embossPerPc.value}` + (em < emMin ? ` = ${em} -> MINIMUM ${emMin} applied` : ''), amount: Math.max(em, emMin) });
     lines.push({ name: 'Emboss die', detail: 'one-off die', amount: rates.embossDie.value });
   }
   if (req.delivery ?? true) {
@@ -224,11 +267,11 @@ export function quoteJob(req: QuoteRequest): QuoteResult {
     quotePerPc: quote,
     staleRateWarnings: staleRatesUsed(rates, req.material, {
       lamination: (req.lamination ?? 'plastic') === 'plastic',
-      gluing: req.gluing ?? true,
+      gluing,
       stamping: !!req.goldStamping,
       emboss: !!req.emboss,
       delivery: req.delivery ?? true,
-    }),
+    }).concat(allowanceWarnings),
   };
 }
 

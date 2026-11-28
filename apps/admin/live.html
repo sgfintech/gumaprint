@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GumaPrint · Live</title>
+<style>
+:root{--bg:#0f1220;--card:#171b2e;--line:#262c46;--txt:#e8ecf7;--mut:#98a2c0;--ok:#37d39a;--warn:#ffb020;--bad:#ff5c5c;--accent:#6c8cff;--in:#1f2a4d;--out:#20303a}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,Segoe UI,sans-serif;background:var(--bg);color:var(--txt)}
+header{padding:14px 22px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px;align-items:center;position:sticky;top:0;background:var(--bg);z-index:2}
+h1{font-size:18px;margin:0;letter-spacing:.3px}h1 span{color:var(--mut);font-weight:400}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.8px;color:var(--mut);margin:0 0 10px}
+.grid{display:grid;grid-template-columns:300px 1fr 1fr;gap:16px;padding:16px 22px;min-height:calc(100vh - 60px)}
+@media (max-width:1100px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}
+.pill{font-size:11px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mut);white-space:nowrap}
+.ok{color:var(--ok);border-color:#1c4a3a}.warn{color:var(--warn);border-color:#4a3a14}.bad{color:var(--bad);border-color:#4a1c22}.acc{color:var(--accent);border-color:#2d3d7a}
+.muted{color:var(--mut);font-size:12px}
+button{font:inherit;background:var(--accent);border:0;color:#fff;border-radius:8px;padding:8px 12px;cursor:pointer;font-weight:600}
+button.ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}
+button.danger{background:transparent;border:1px solid #5b2330;color:var(--bad)}
+.thread{padding:10px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;cursor:pointer}
+.thread:hover,.thread.sel{border-color:var(--accent)}
+.thread b{display:block;font-size:14px}
+.msgs{display:flex;flex-direction:column;gap:8px;max-height:60vh;overflow:auto;padding-right:4px}
+.msg{padding:9px 12px;border-radius:12px;max-width:92%;white-space:pre-wrap;font-size:14px}
+.msg.in{background:var(--in);align-self:flex-end;border-bottom-right-radius:4px}
+.msg.out{background:var(--out);align-self:flex-start;border-bottom-left-radius:4px}
+.msg .t{font-size:11px;color:var(--mut);margin-top:4px}
+.note{font-family:ui-monospace,Menlo,monospace;font-size:12px;white-space:pre-wrap;color:#cbd3ea;background:#0d1122;border:1px solid var(--line);border-radius:8px;padding:10px;margin-top:8px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);font-size:13px}
+th{color:var(--mut);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.5px}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.draft{border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:12px}
+.draft.pending{border-color:#4a3a14}
+.big{font-size:22px;font-weight:700}
+textarea{width:100%;min-height:90px;font:inherit;font-size:13px;background:#0d1122;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+a{color:var(--accent);text-decoration:none}
+</style></head><body>
+<header>
+  <h1>GumaPrint <span>· Live</span></h1>
+  <span class="pill" id="backend">…</span>
+  <span class="muted" id="meta"></span>
+  <span style="flex:1"></span>
+  <label class="muted"><input type="checkbox" id="auto" checked> auto-refresh 8s</label>
+  <button class="ghost" onclick="refresh()">Refresh</button>
+  <a href="/rate-book.html">Rate book →</a>
+</header>
+<div class="grid">
+  <div>
+    <div class="card">
+      <h2>Threads</h2>
+      <div id="threads" class="muted">loading…</div>
+    </div>
+  </div>
+  <div>
+    <div class="card">
+      <h2>Conversation <span class="muted" id="who"></span></h2>
+      <div id="msgs" class="msgs muted">pick a thread</div>
+    </div>
+    <div class="card">
+      <h2>Latest briefing (what the brain told you)</h2>
+      <div id="note" class="note muted">—</div>
+    </div>
+  </div>
+  <div>
+    <div class="card">
+      <h2>Drafts <span class="muted">newest first · pending highlighted</span></h2>
+      <div id="drafts" class="muted">loading…</div>
+    </div>
+  </div>
+</div>
+<script>
+const PESO = (n) => '₱' + Number(n).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const esc = (s) => String(s ?? '').replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+const ago = (iso) => { const s = (Date.now() - new Date(iso)) / 1000; return s < 60 ? `${Math.round(s)}s` : s < 3600 ? `${Math.round(s / 60)}m` : s < 86400 ? `${Math.round(s / 3600)}h` : `${Math.round(s / 86400)}d`; };
+let state = { threads: [], drafts: [], sel: null, msgs: [] };
+let editing = false;   // an open Edit… box must survive the 8s auto-refresh
+
+function flash(msg) { const el = document.getElementById('meta'); el.textContent = msg; }
+
+async function refresh() {
+  try {
+    const r = await fetch('/api/live/inbox'); const j = await r.json();
+    if (!r.ok) { document.getElementById('backend').textContent = 'no Neon'; document.getElementById('backend').className = 'pill bad'; document.getElementById('threads').textContent = j.error; return; }
+    document.getElementById('backend').textContent = 'neon'; document.getElementById('backend').className = 'pill ok';
+    state.threads = j.threads; state.drafts = j.drafts;
+    if (!state.sel && state.threads[0]) state.sel = state.threads[0].psid;
+    document.getElementById('meta').textContent = `${state.threads.length} threads · ${state.drafts.filter(d => d.status === 'pending').length} pending · ${new Date().toLocaleTimeString()}`;
+    renderThreads();
+    if (!editing) renderDrafts();
+    if (state.sel) await loadThread(state.sel);
+  } catch (e) { document.getElementById('meta').textContent = 'refresh failed: ' + e; }
+}
+
+function renderThreads() {
+  const el = document.getElementById('threads');
+  if (!state.threads.length) { el.textContent = 'no conversations yet'; return; }
+  el.innerHTML = state.threads.map(t => {
+    const s = t.slots || {};
+    const spec = [s.product, s.L && `${s.L}x${s.W}x${s.H}${s.unit === 'cm' ? 'cm' : '"'}`, s.quantity && `${Number(s.quantity).toLocaleString()} pcs`].filter(Boolean).join(' · ');
+    return `<div class="thread ${t.psid === state.sel ? 'sel' : ''}" onclick="pick('${t.psid}')">
+      <b>${esc(t.clientName || t.psid)}</b>
+      <span class="pill ${t.status === 'quoted' ? 'acc' : ''}">${t.status}</span>
+      ${t.pendingDrafts ? `<span class="pill warn">${t.pendingDrafts} pending</span>` : ''}
+      <span class="muted"> ${ago(t.lastMessage)} ago</span>
+      <div class="muted">${esc(spec) || '— no spec yet'}</div></div>`;
+  }).join('');
+}
+
+async function pick(psid) { state.sel = psid; renderThreads(); await loadThread(psid); }
+
+async function loadThread(psid) {
+  const r = await fetch('/api/live/thread?psid=' + encodeURIComponent(psid)); const j = await r.json();
+  state.msgs = j.messages;
+  const t = state.threads.find(x => x.psid === psid);
+  document.getElementById('who').textContent = t ? `· ${t.clientName || psid}` : '';
+  const el = document.getElementById('msgs');
+  el.className = 'msgs';
+  el.innerHTML = state.msgs.map(m => `<div class="msg ${m.direction}">${esc(m.text)}<div class="t">${m.direction === 'in' ? 'client' : 'front desk'} · ${new Date(m.at).toLocaleTimeString()}${m.sendPolicy ? ' · ' + m.sendPolicy : ''}</div></div>`).join('') || '<span class="muted">empty</span>';
+  el.scrollTop = el.scrollHeight;
+  const notes = state.msgs.filter(m => m.ownerNote).map(m => m.ownerNote);
+  document.getElementById('note').textContent = notes.length ? notes[notes.length - 1] : '— nothing yet';
+}
+
+function renderDrafts() {
+  const el = document.getElementById('drafts');
+  const ds = state.drafts.filter(d => !state.sel || d.psid === state.sel);
+  if (!ds.length) { el.textContent = state.sel ? 'no drafts on this thread' : 'no drafts'; return; }
+  el.innerHTML = ds.map(d => {
+    const q = d.brief && d.brief.lines ? d.brief : null;
+    const lines = q ? `<table><tr><th>line</th><th>detail</th><th style="text-align:right">₱</th></tr>${q.lines.map(l => `<tr><td>${esc(l.name)}</td><td class="muted">${esc(l.detail)}</td><td class="n">${Number(l.amount).toLocaleString()}</td></tr>`).join('')}
+      <tr><td><b>total cost</b></td><td class="muted">${q.largeSheetsToBuy} large · ${q.runningsToBuy} runnings · ${q.upsPerRunning} up · bed ${q.bed && q.bed.width}x${q.bed && q.bed.length} · ${q.mode}</td><td class="n"><b>${Number(q.totalCost).toLocaleString()}</b></td></tr></table>
+      <div class="row"><span class="big">${PESO(q.quotePerPc)}<span class="muted" style="font-size:13px"> / pc</span></span>
+      <span class="muted">unit cost ${PESO(q.unitCost)}${q.staleRateWarnings && q.staleRateWarnings.length ? ' · <span class="pill warn">' + q.staleRateWarnings.length + ' warning(s)</span>' : ''}</span></div>
+      ${q.staleRateWarnings && q.staleRateWarnings.length ? `<div class="note">${esc(q.staleRateWarnings.join('\n'))}</div>` : ''}` : '';
+    const isTask = d.kind === 'task';
+    // A task is something he must DO (take over the thread), not text to
+    // send: it has no Approve, only "done". A send draft is the customer
+    // text, and approving it sends it through the Page.
+    const actions = d.status === 'pending' ? (isTask
+      ? `<div class="row"><button class="ghost" onclick="decide(${d.id},'discarded')">Mark done</button>
+         <span class="muted">a task, not a reply — open the thread and answer the client yourself</span></div>`
+      : `<div class="row">
+        <button onclick="decide(${d.id},'approved',editText(${d.id}))">Approve &amp; send</button>
+        <button class="ghost" onclick="toggleEdit(${d.id})">Edit…</button>
+        <button class="danger" onclick="decide(${d.id},'discarded')">Discard</button>
+        <span class="muted">approving sends this text to the client through the Page (needs META_PAGE_TOKEN)</span></div>
+        <div id="edit-${d.id}" style="display:none"><textarea id="txt-${d.id}">${esc(d.customerText)}</textarea><div class="row"><button onclick="decide(${d.id},'edited',document.getElementById('txt-${d.id}').value)">Save edited</button><span class="muted">stays pending — approve after editing</span></div></div>`
+    ) : '';
+    return `<div class="draft ${d.status}">
+      <div class="row" style="margin:0 0 6px"><b>#${d.id}</b> <span class="pill ${d.status === 'pending' ? 'warn' : d.status === 'discarded' || d.status === 'expired' ? 'bad' : d.status === 'sent' ? 'ok' : ''}">${d.status}</span> <span class="pill ${isTask ? 'acc' : ''}">${isTask ? 'task' : 'reply'}</span> <span class="pill">${d.sendPolicy}</span> <span class="muted">${ago(d.createdAt)} ago · ${esc(d.psid)}</span></div>
+      <div class="muted">${esc(d.reason || '')}</div>
+      ${lines}
+      <details style="margin-top:8px"><summary class="muted">held text</summary><div class="note">${esc(d.customerText)}</div></details>
+      ${actions}</div>`;
+  }).join('');
+}
+
+async function decide(id, status, text) {
+  try {
+    const r = await fetch('/api/live/draft', { method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ id, status, by: 'founder', text }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || ('HTTP ' + r.status));
+    editing = false;
+    flash(status === 'approved' && j.result && j.result.status === 'sent'
+      ? `draft #${id} sent to the client` : 'decision saved');
+  } catch (e) {
+    // A refused send stays pending, with the reason on the draft itself.
+    alert(e.message || String(e));
+  }
+  await refresh();
+}
+function toggleEdit(id) {
+  const e = document.getElementById('edit-' + id);
+  const open = e.style.display === 'none';
+  e.style.display = open ? 'block' : 'none';
+  editing = open;
+  if (open) document.getElementById('txt-' + id).focus();
+}
+// Approving while the Edit… box is open sends what he typed, not the old text.
+function editText(id) {
+  const e = document.getElementById('edit-' + id);
+  const t = document.getElementById('txt-' + id);
+  return e && e.style.display !== 'none' && t ? t.value : undefined;
+}
+
+refresh();
+setInterval(() => { if (document.getElementById('auto').checked) refresh(); }, 8000);
+</script>
+</body></html>

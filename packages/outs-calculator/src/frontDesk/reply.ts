@@ -9,7 +9,7 @@
 //   hold   - a firm engine quote. Never auto-sent while the engine is
 //            UNVERIFIED under docs/ENGINE-VALIDATION-PLAN.md.
 
-import { type FrontDeskSession, missingSlots, isQuotable } from './session.js';
+import { type FrontDeskSession, missingSlots, isQuotable, carriesSpec, standardMaterial, openFollowUps, inHandoff } from './session.js';
 import type { ParsedInquiry } from './parse.js';
 import { DEFAULT_POLICY, type ShopPolicy, type SendPolicy } from './policy.js';
 import { quoteJob, type QuoteResult } from '../quote.js';
@@ -28,6 +28,12 @@ export interface FrontDeskReply {
   addendum?: { text: string; sendPolicy: SendPolicy; reason: string };
   quote?: QuoteResult;
   needsFounderInput?: string[]; // policy gaps this message ran into
+  /** Second-tier questions this reply put to the client (so they are
+   *  marked asked and never repeated). */
+  askedFollowUps?: string[];
+  /** The client asked for a person. The Worker flags the thread for the
+   *  founder and the bot goes quiet on it. */
+  needsHuman?: boolean;
 }
 
 const PESO = (n: number) => '₱' + n.toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -46,7 +52,39 @@ const ASK_LABELS: Record<string, { en: string; tl: string }> = {
              tl: 'Ilang piraso po (hal. 1,000 pcs)' },
 };
 
+/** The founder's second-tier intake, in his words. Numbered on after the
+ *  price asks; none of them holds up the number. */
+const FOLLOW_UP: Record<string, { en: string; tl: string }> = {
+  window:   { en: 'With window or without? (If you don\'t say, I\'ll quote the standard, no window.)',
+              tl: 'May window po ba o wala? (Kung wala pong sagot, standard na walang window ang iku-quote ko.)' },
+  design:   { en: 'Do you already have a design, or do you need one made?',
+              tl: 'May design na po ba kayo, o kailangan pa po gawin?' },
+  deadline: { en: 'When do you need them?',
+              tl: 'Kailan po ninyo kailangan?' },
+  material: { en: 'Since you have existing boxes - any preference on the board (e.g. Foldcoate 20)? Otherwise I\'ll use our standard.',
+              tl: 'Dahil may existing boxes na po kayo - may gusto po ba kayong kapal ng board (hal. Foldcoate 20)? Kung wala, standard namin ang gagamitin.' },
+};
+
+function styleLine(s: FrontDeskSession, tl: boolean): string {
+  const product = s.slots.product ?? '';
+  if (!product.includes('box')) return '';
+  // The construction we echo must be the one his shop actually builds for
+  // that family. Cake and pastry boxes are lid-and-base (founder, 2026-09-25);
+  // a clamshell is its own thing - one blank, hinge on the long side, front
+  // lock (founder, 2026-09-26). Everything else is the tuck-end default and
+  // we do not claim a construction the client never mentioned.
+  const win = s.slots.window === true ? (tl ? 'may window' : 'with window')
+    : s.slots.window === false ? (tl ? 'walang window' : 'no window')
+    : (tl ? 'walang window (standard)' : 'no window (standard)');
+  if (/clamshell/.test(product)) return tl ? `clamshell (hinge sa long side, front lock), ${win}` : `clamshell (long-side hinge, front lock), ${win}`;
+  if (/cake|pastry/.test(product)) return `lid-and-base, ${win}`;
+  return win;
+}
+
 function greet(s: FrontDeskSession, tl: boolean): string {
+  // "Hi — thanks for your message" on the third reply reads like a bot
+  // that forgot the first two. Greet once; after that, a short thanks.
+  if (s.greeted) return tl ? 'Salamat po!' : 'Thanks!';
   const name = s.clientName ? ` ${s.clientName.split(' ')[0]}` : '';
   return tl ? `Hi${name}! Salamat sa message.` : `Hi${name} — thanks for your message.`;
 }
@@ -71,12 +109,39 @@ export function compose(
   opts: ComposeOptions = {},
 ): FrontDeskReply {
   const pol = opts.policy ?? DEFAULT_POLICY;
-  const tl = isTaglish(p.raw);
+  // The thread's language wins over the single message's. Only a session
+  // that has never been through handleMessage falls back to sniffing.
+  const tl = s.language ? s.language === 'tl' : isTaglish(p.raw);
   // The library is passed in, not read from disk - this module runs at
   // the edge. Without it the history band is simply unavailable and the
   // reply falls back to engine-only, which is the safe direction.
   const lib = opts.library ?? null;
   const gaps: string[] = [];
+
+  // ---------- "can I talk to a person?" ----------
+  // The one message a script must never answer with more script. Say a
+  // human is coming, flag the founder, and step aside.
+  if (p.primaryIntent === 'human') {
+    return {
+      customerText: tl
+        ? `Sige po. Ipapasa ko po kayo sa aming team — tao po ang sasagot sa inyo dito sa chat sa lalong madaling panahon. Salamat po sa pasensya.`
+        : `Of course. I'm passing you to our team — a real person will reply to you here in this chat as soon as possible. Thanks for your patience.`,
+      sendPolicy: 'auto',
+      reason: 'client asked for a human — bot hands over and goes quiet on this thread',
+      ownerNote: 'CLIENT ASKED FOR A HUMAN. Take over this thread; the Front Desk will stay quiet on it for 24 hours unless a new spec arrives.',
+      needsHuman: true,
+    };
+  }
+
+  // ---------- a human has the thread: stay out of the way ----------
+  if (inHandoff(s) && !carriesSpec(p)) {
+    return {
+      customerText: '',
+      sendPolicy: 'auto',
+      reason: 'thread is with a human (client asked for one) — nothing sent',
+      ownerNote: 'Client wrote again on a thread you took over.',
+    };
+  }
 
   // ---------- questions we must NOT answer from thin air ----------
   if (p.primaryIntent === 'moq') {
@@ -109,8 +174,8 @@ export function compose(
       gaps.push('production lead time (working days)');
       return {
         customerText: tl
-          ? `${greet(s, tl)} Depende po sa dami at sa finishing ang tagal. Ico-confirm ko sa production at sasabihin ko agad sa inyo. Ilan po ang kailangan ninyo at kailan ninyo gustong matanggap?`
-          : `${greet(s, tl)} Turnaround depends on quantity and finishing. Let me confirm with production and get right back to you. How many pieces do you need, and when do you need them?`,
+          ? `${greet(s, tl)} Depende po sa dami at sa finishing ang tagal. Ico-confirm ko sa production at sasabihin ko agad sa inyo.${s.slots.quantity == null ? ' Ilan po ang kailangan ninyo at kailan ninyo gustong matanggap?' : ''}`
+          : `${greet(s, tl)} Turnaround depends on quantity and finishing. Let me confirm with production and get right back to you.${s.slots.quantity == null ? ' How many pieces do you need, and when do you need them?' : ''}`,
         sendPolicy: 'auto',
         reason: 'lead time is not set in the shop policy; the assistant did not invent one',
         ownerNote: 'Client asked lead time and we have no band on file. Set it in the console.',
@@ -137,12 +202,41 @@ export function compose(
     };
   }
 
+  // ---------- already quoted, nothing new: the waiting lane ----------
+  // "ok po im waiting" after the acknowledgement must not re-run the
+  // engine, repeat the acknowledgement and queue a second identical draft
+  // (it did all three on the first live conversation). One short line,
+  // no numbers, and the founder's queue is left exactly as it was.
+  if (s.quoted && !carriesSpec(p)
+      && !['moq', 'leadtime', 'sample'].includes(p.primaryIntent)) {
+    // Second-tier answers that arrive after the quote ("need design po",
+    // "sa Oct 5") are absorbed already; say so, so they know it landed.
+    const noted: string[] = [];
+    if (p.needsDesign) noted.push(tl ? 'kailangan ng design' : 'you need a design made');
+    else if (p.hasArtwork) noted.push(tl ? 'may design na kayo' : 'you have the design');
+    if (p.neededBy) noted.push(tl ? `kailangan sa ${p.neededBy}` : `needed by ${p.neededBy}`);
+    const notedLine = noted.length ? (tl ? `Noted po: ${noted.join(', ')}. ` : `Noted: ${noted.join(', ')}. `) : '';
+    return {
+      customerText: notedLine + (tl
+        ? `Sige po. Hinihintay ko lang po ang final na presyo mula sa production at ipapadala ko agad dito.`
+        : `Will do. I'm just waiting on the final price from production and I'll send it here the moment I have it.`),
+      sendPolicy: 'auto',
+      reason: 'client is waiting on a quote already in your queue - held the line, queued nothing new',
+      ownerNote: 'Client is waiting on the pending quotation. Nothing new to price.',
+    };
+  }
+
   // ---------- the price path ----------
   const missing = missingSlots(s);
 
   if (!isQuotable(s)) {
     const asks = missing.map((m) => ASK_LABELS[m]).filter(Boolean);
-    const lines = asks.map((a, i) => `${i + 1}) ${tl ? a.tl : a.en}`).join('\n');
+    // The founder's second tier rides in the SAME message, numbered on,
+    // so the client answers everything in one go. Nothing here blocks
+    // the price; unanswered ones get the standard.
+    const follow = openFollowUps(s);
+    const all = asks.concat(follow.map((f) => FOLLOW_UP[f]));
+    const lines = all.map((a, i) => `${i + 1}) ${tl ? a.tl : a.en}`).join('\n');
     const known: string[] = [];
     if (s.slots.product) known.push(s.slots.product);
     if (s.slots.L != null && s.slots.W != null && s.slots.H != null) {
@@ -211,11 +305,14 @@ export function compose(
         + (gaps.length ? `\nNEEDS YOU: ${gaps.join('; ')}` : ''),
       addendum,
       needsFounderInput: gaps.length ? gaps : undefined,
+      askedFollowUps: follow,
     };
   }
 
   // ---------- full spec: run the real engine ----------
-  const material = s.slots.material ?? 'Foldcoate 18 sand';
+  // Cake boxes get FC 20 (the founder's standard for a box that carries
+  // weight); a stated material always wins. First-timers are never asked.
+  const material = standardMaterial(s);
   const materialAssumed = !s.slots.material;
   let q: QuoteResult;
   try {
@@ -226,7 +323,16 @@ export function compose(
       goldStamping: s.slots.finishes.goldStamping,
       emboss: s.slots.finishes.emboss,
       gluing: s.slots.finishes.gluing ?? true,
-      newDie: true,
+      // Repeat customer with boxes in hand: the die is on file (review R6).
+      newDie: !s.slots.existingBoxes,
+      // Construction follows the family (founder 2026-09-26): a clamshell
+      // is one hinged blank, ~16x20 for a 6x6x2.5, 2 outs on 43x31 - not
+      // a tuck-end carton.
+      style: /clamshell/.test(s.slots.product ?? '') ? 'clamshell' : 'style-a',
+      // His printed terms: delivery is quoted separately. The engine's
+      // default keeps the Lalamove line for the golden case; the Front
+      // Desk quote must match the words it sends.
+      delivery: false,
       rates: opts.rates,
     });
   } catch (e) {
@@ -242,15 +348,53 @@ export function compose(
 
   const total = q.quotePerPc * s.slots.quantity!;
   const dp = pol.downPaymentPct ?? 0.5;
-  const specLine = `${s.slots.product}, ${s.slots.L} x ${s.slots.W} x ${s.slots.H} ${s.slots.unit ?? 'in'}, ${s.slots.quantity!.toLocaleString()} pcs`;
+  const style = styleLine(s, tl);
+  const specLine = `${s.slots.product}, ${s.slots.L} x ${s.slots.W} x ${s.slots.H} ${s.slots.unit ?? 'in'}, ${s.slots.quantity!.toLocaleString()} pcs${style ? `, ${style}` : ''}`;
   const incl = ['4-color offset', 'plastic lamination', 'die-cut', 'glued']
     .concat(s.slots.finishes.goldStamping ? ['gold stamping'] : [])
     .concat(s.slots.finishes.emboss ? ['embossing'] : [])
     .join(', ');
 
-  const customerText = tl
-    ? `${greet(s, tl)} Narito po ang quotation:\n\n${specLine}\n${material}${materialAssumed ? ' (mungkahi namin)' : ''} — ${incl}\n\n   ${PESO(q.quotePerPc)} kada piraso\n   ${PESO0(total)} kabuuan\n\nKasama na po ang delivery. Valid ${pol.quoteValidDays} araw. ${Math.round(dp * 100)}% DP para magsimula, ${Math.round((1 - dp) * 100)}% pagkatapos.\n\nGusto niyo po bang ituloy?`
-    : `${greet(s, tl)} Here's your quotation:\n\n${specLine}\n${material}${materialAssumed ? ' (our suggestion)' : ''} — ${incl}\n\n   ${PESO(q.quotePerPc)} per piece\n   ${PESO0(total)} total\n\nDelivery included. Valid ${pol.quoteValidDays} days. ${Math.round(dp * 100)}% down payment to start, ${Math.round((1 - dp) * 100)}% on completion.\n\nWould you like to proceed?`;
+  // The instant part: the client hears back within seconds that the spec
+  // is complete and a price is coming. This goes out on 'auto'. The price
+  // itself rides in the addendum on 'hold' - before this split, a complete
+  // opener produced NOTHING the client could see until the founder tapped
+  // approve, which is PP-001 reintroduced on the commonest message there is.
+  // Anything from the second tier still unanswered is asked NOW, while the
+  // price is being worked out - design and deadline above all (the founder
+  // always asks both), and material only for a repeat customer.
+  const follow = openFollowUps(s, { insist: true });
+  const followLines = follow.length
+    ? '\n\n' + (tl ? 'Habang kinukuwenta, pakisagot na rin po:' : 'While I work that out, could you also tell me:') + '\n'
+      + follow.map((f, i) => `${i + 1}) ${tl ? FOLLOW_UP[f].tl : FOLLOW_UP[f].en}`).join('\n')
+    : '';
+  const ack = tl
+    ? `${greet(s, tl)} Kumpleto na po ang details: ${specLine}. Kinukuwenta ko na po ang eksaktong presyo at ipapadala ko dito sa chat.${followLines}`
+    : `${greet(s, tl)} I have everything I need: ${specLine}. Working out your exact price now — I'll send it here in this chat.${followLines}`;
+
+  // Print-and-finish options come AFTER the base price, per the founder:
+  // a client sees the standard number first, then what the upgrades are.
+  const options = tl
+    ? `\n\nStandard po ito: 4-color print, gloss lamination. Kung gusto ninyo ng matte, spot UV, foil o emboss, sabihin lang po at i-aadjust ko ang presyo.`
+    : `\n\nThat's the standard: 4-color print, gloss lamination. If you'd like matte, spot UV, foil or embossing, just say so and I'll adjust the price.`;
+  // A window is premium (extra process + plastic window material). There is
+  // no window rate in the rate book yet, so the number above is the base;
+  // the founder adds the window before approving. Honest on both sides.
+  const windowNote = s.slots.window === true
+    ? (tl ? `\n\nMay window po ang box na ito — premium po ito at isasama ko ang window sa final na presyo.`
+          : `\n\nThis box has a window — that's a premium option and I'll include it in the final price.`)
+    : '';
+
+  // Terms are his printed ones (every D2C quotation): delivery NOT
+  // included, +/-10% over/underrun, 7-day validity, 50/50, lead time from
+  // approval of final artwork and mock-up.
+  const lead = pol.leadTimeDaysMin != null && pol.leadTimeDaysMax != null
+    ? (tl ? ` Gawa: ${pol.leadTimeDaysMin}–${pol.leadTimeDaysMax} working days mula sa approval ng final artwork at mock-up.`
+          : ` Lead time: ${pol.leadTimeDaysMin}–${pol.leadTimeDaysMax} working days from approval of final artwork and mock-up.`)
+    : '';
+  const quotationText = tl
+    ? `Narito po ang quotation:\n\n${specLine}\n${material}${materialAssumed ? ' (mungkahi namin)' : ''} — ${incl}\n\n   ${PESO(q.quotePerPc)} kada piraso\n   ${PESO0(total)} kabuuan\n\nHindi pa po kasama ang delivery. Valid ${pol.quoteValidDays} araw. ${Math.round(dp * 100)}% DP para magsimula, ${Math.round((1 - dp) * 100)}% bago i-release. ±10% over/underrun po ang normal sa production.${lead}${windowNote}${options}\n\nGusto niyo po bang ituloy?`
+    : `Here's your quotation:\n\n${specLine}\n${material}${materialAssumed ? ' (our suggestion)' : ''} — ${incl}\n\n   ${PESO(q.quotePerPc)} per piece\n   ${PESO0(total)} total\n\nDelivery not included. Valid ${pol.quoteValidDays} days. ${Math.round(dp * 100)}% down payment to start, ${Math.round((1 - dp) * 100)}% before release. ±10% over/underrun is normal in production.${lead}${windowNote}${options}\n\nWould you like to proceed?`;
 
   // ---- the founder's briefing ----
   let band = null;
@@ -269,14 +413,25 @@ export function compose(
       noteLines.push('WARN   you have priced THIS EXACT SIZE before and the engine disagrees. Do not send without checking.');
     }
   }
+  if (s.slots.window === true) noteLines.push('WINDOW requested — NO window rate in the rate book. Add the window lamination + process before approving; the number above is the base.');
+  noteLines.push(`DESIGN ${s.slots.hasArtwork ? 'client has artwork' : s.slots.needsDesign ? 'NEEDS A LAYOUT (quote design separately)' : 'not answered yet'}`);
+  noteLines.push(`WHEN   ${s.slots.neededBy ?? 'not answered yet'}`);
+  if (s.slots.existingBoxes) noteLines.push('REPEAT client has existing boxes' + (s.slots.material ? ` — wants ${s.slots.material}` : ' — material preference asked'));
   if (q.staleRateWarnings.length) noteLines.push(`STALE  ${q.staleRateWarnings.join('; ')}`);
   if (q.mode === 'auto-estimate') noteLines.push('WARN   layout was estimated, not ganged by you — check the outs before sending.');
 
+  s.quoted = true;
   return {
-    customerText,
-    sendPolicy: 'hold',
-    reason: 'firm price — always waits for your approval while the engine is unverified',
+    customerText: ack,
+    sendPolicy: 'auto',
+    reason: 'spec complete — acknowledged instantly; the price itself waits in the addendum',
     ownerNote: noteLines.join('\n'),
     quote: q,
+    askedFollowUps: follow,
+    addendum: {
+      text: quotationText,
+      sendPolicy: 'hold',
+      reason: 'firm price — always waits for your approval while the engine is unverified',
+    },
   };
 }

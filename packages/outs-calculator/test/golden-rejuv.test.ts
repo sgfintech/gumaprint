@@ -48,7 +48,7 @@ describe('golden case (corrected): Rejuv set box', () => {
   const ctp = 225 * 4;
   const offset = offsetRunCost(runningsPhysical, 4);     // sheets-driven
   const lam = laminationPlasticCost(RUNNING.L, RUNNING.W, runningsNeeded);
-  const die = diecutCost(runningsPhysical); // 700 tier -> P800 MINIMUM (founder rule)
+  const die = diecutCost(runningsPhysical, 500, 200, 800); // 700 tier -> P800 MINIMUM (the Aug 2026 rule; 850 since 2026-09-26)
   const finish = estimateFinishCount(runningsPhysical, OUTS); // 5,107 -> 5,100
   const glue = gluingCost(5100);                         // his best estimate
   const delivery = 1000;                                 // LALAMOVE, confirmed
@@ -56,7 +56,7 @@ describe('golden case (corrected): Rejuv set box', () => {
   it('notepad components: offset 2,400 / lamination 3,715 / diecut 800', () => {
     expect(offset).toBe(2400);   // (400 + 200) x 4 colors
     expect(lam).toBeCloseTo(3715.8, 0);
-    expect(diecutCost(runningsPhysical)).toBe(800); // tier 700 -> minimum 800 applied
+    expect(diecutCost(runningsPhysical, 500, 200, 800)).toBe(800); // tier 700 -> minimum 800 applied (Aug rule)
   });
 
   it('finish count: 5,376 yield less ~5% damages, rounded to 5,100', () => {

@@ -13,6 +13,9 @@
   // built-ins at all, which is what the split in MESSENGER-CONNECT.md was for.
   "compatibility_flags": ["nodejs_compat"],
   "observability": { "enabled": true },
+  // Supplier follow-ups: hourly from 8am to 8pm Manila (00:00-12:00 UTC).
+  // Nudges unanswered price questions and unconfirmed orders, once each.
+  "triggers": { "crons": ["0 0-12 * * *"] },
   // The address Meta calls. Declared here rather than set in the dashboard
   // so it travels with the code - same pattern as printair.guma.one.
   "routes": [{ "pattern": "frontdesk.guma.one", "custom_domain": true }],

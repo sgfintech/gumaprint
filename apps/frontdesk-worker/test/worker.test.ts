@@ -64,6 +64,19 @@ describe('health', () => {
     for (const secret of ['app_secret', 'verify_me', 'page_token', 'postgres://unused-in-these-tests']) {
       expect(asText).not.toContain(secret);
     }
+    // The pager is optional and reported as a boolean only.
+    expect(body.telegram).toBe(false);
+  });
+
+  it('says the pager is wired without echoing the bot token or chat id', async () => {
+    const { c } = ctx();
+    const env = { ...ENV, TELEGRAM_BOT_TOKEN: '123456:bot_secret_token', TELEGRAM_CHAT_ID: '987654321' };
+    const res = await worker.fetch(new Request('https://frontdesk.guma.one/'), env, c);
+    const body = await res.json() as Record<string, unknown>;
+    expect(body.telegram).toBe(true);
+    const asText = JSON.stringify(body);
+    expect(asText).not.toContain('bot_secret_token');
+    expect(asText).not.toContain('987654321');
   });
 
   it('names what is missing so a half-configured deploy is obvious', async () => {
@@ -147,5 +160,28 @@ describe('inbound messages', () => {
     const { c } = ctx();
     const res = await worker.fetch(new Request('https://frontdesk.guma.one/admin'), ENV, c);
     expect(res.status).toBe(404);
+  });
+
+  it('serves the privacy policy Meta requires before publishing', async () => {
+    const { c } = ctx();
+    const res = await worker.fetch(new Request('https://frontdesk.guma.one/privacy'), ENV, c);
+    expect(res.status).toBe(200);
+    expect(res.headers.get('content-type')).toContain('text/html');
+    const html = await res.text();
+    expect(html).toContain('Privacy Policy');
+    // Handoff 2026-10-02: the processors line named Cloudflare and Neon but
+    // not Telegram, which is where held drafts and their excerpts go.
+    expect(html).toMatch(/Telegram/);
+  });
+
+  it('/telegram is off until the webhook secret exists, then rejects a wrong header before reading the body', async () => {
+    const { c } = ctx();
+    const off = await worker.fetch(new Request('https://frontdesk.guma.one/telegram', { method: 'POST', body: '{}' }), ENV, c);
+    expect(off.status).toBe(404);
+    const env = { ...ENV, TELEGRAM_WEBHOOK_SECRET: 'whsec', TELEGRAM_BOT_TOKEN: 't', TELEGRAM_CHAT_ID: '1' };
+    const bad = await worker.fetch(new Request('https://frontdesk.guma.one/telegram', { method: 'POST', body: '{}', headers: { 'x-telegram-bot-api-secret-token': 'nope' } }), env, c);
+    expect(bad.status).toBe(403);
+    const ok = await worker.fetch(new Request('https://frontdesk.guma.one/telegram', { method: 'POST', body: 'not json', headers: { 'x-telegram-bot-api-secret-token': 'whsec' } }), env, c);
+    expect(ok.status).toBe(200); // Telegram must always get 200 or it retries forever
   });
 });

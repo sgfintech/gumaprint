@@ -17,7 +17,7 @@ the whole design.
 |---|---|---|
 | **auto** | acknowledgement, intake questions, MOQ/lead time **you have set**, sample handling | goes out instantly, no approval |
 | **review** | the indicative band from your 121-job history | held, unless you switch on auto-send for bands |
-| **hold** | a firm engine quote | **always** waits for your tap |
+| **hold** | a firm engine quote | **always** waits for your tap — and the tap sends it |
 
 The important part: **the instant reply is never held behind a price.**
 When a message would carry a number, the number is split off into a
@@ -27,6 +27,28 @@ peso figure waits for you.
 Most of PP-001 is solved by the `auto` tier alone. The lead stops dying in
 silence, the spec gets collected in one message instead of twenty, and by
 the time you open the thread the job is already specified.
+
+## Approving sends the reply (2026-11-28)
+
+Before this, Approve only wrote a database status: the reply you approved
+was never sent, and the client waited. The Live page's **Approve & send**
+now delivers the held text through the Page's Send API and writes it into
+the thread, so the transcript shows exactly what the client received.
+
+- It needs `META_PAGE_TOKEN` in `.env.local` (the same Page token the
+  Worker holds as a Cloudflare secret) and optionally `GRAPH_VERSION`
+  (defaults to `v23.0`). Without the token, Approve refuses and the draft
+  stays pending instead of pretending to send.
+- Approval claims the draft atomically, so a double-click or a second tab
+  cannot send the same reply twice.
+- A refusal — including Meta's closed 24-hour window — puts the draft back
+  in the queue with the reason appended. Nothing is marked sent that did
+  not go out.
+- A revised spec expires the older pending replies, so the queue only ever
+  offers the price that still applies to the job.
+- "Client asked for a human" items are **tasks**, not messages: they carry
+  your own note, cannot be approved/sent, and are marked done once you have
+  taken the thread over.
 
 ## It never invents your business
 
@@ -120,10 +142,22 @@ reason the instant `auto` reply matters — it keeps the window open.
 
 ## Not yet done
 
-- The approval queue is per-session in memory. It moves to Neon with the
-  Messenger adapter, so drafts survive a restart.
+- The Telegram side is still one-way. `/approve N` from the founder's own
+  chat (approve a draft and send it without opening the console) is backlog.
+- Message de-dupe is atomic, but the thread row is still read-modify-write:
+  two messages from the same client landing on two Worker isolates at once
+  can lose one slot update. Worth a per-thread lock if it ever shows up.
 - Every reply above is deterministic. A language model belongs on top of
   these slots — tone, odd phrasing, reading an attached artwork — and
   never underneath the price.
 - Auto call-center (WhatsApp / Viber / Telegram to operators and paper
   suppliers) is the next pain point after this one.
+
+## Meta app — direct links (saved 2026-10-02)
+
+- App: **GumaPrint**, App ID `1087587517530866`, Business ID `785676095198615`. Live mode since 25 Sep 2026.
+- Dashboard: https://developers.facebook.com/apps/1087587517530866/dashboard/?business_id=785676095198615
+- Use cases (permissions, request Advanced Access): https://developers.facebook.com/apps/1087587517530866/use-cases/?business_id=785676095198615
+- App Review requests: https://developers.facebook.com/apps/1087587517530866/app-review/requests/?business_id=785676095198615
+- Live mode alone is not enough: until `pages_messaging` has **Advanced Access**, Meta only delivers Messenger
+  webhooks for people with a role on the app — real customers' messages never reach the Worker.

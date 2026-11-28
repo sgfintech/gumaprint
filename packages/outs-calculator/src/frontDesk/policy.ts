@@ -41,8 +41,10 @@ export const DEFAULT_POLICY: ShopPolicy = {
     sticker: null,  // FOUNDER INPUT NEEDED
     flyer: null,    // FOUNDER INPUT NEEDED
   },
-  leadTimeDaysMin: null,  // FOUNDER INPUT NEEDED (narration suggests ~7-14)
-  leadTimeDaysMax: null,
+  // His printed quotation terms (every D2C quotation, 2022-23): "Lead time:
+  // 2-3 weeks upon the approval of the final artwork and mock up."
+  leadTimeDaysMin: 10,
+  leadTimeDaysMax: 15,
   downPaymentPct: 0.5,    // stated: "50% DP to start, 50% on completion"
   quoteValidDays: 7,
   autoSendIndicative: false,

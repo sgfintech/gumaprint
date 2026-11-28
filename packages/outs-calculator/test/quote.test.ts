@@ -27,18 +27,20 @@ describe('quoteJob end-to-end: golden case through the assembled engine', () => 
     expect(q.piecesYield).toBe(5376);
   });
 
-  it('reproduces his 23,390 tally EXACTLY and quotes P7.05', () => {
-    // diecut minimum (800) + finish rounded to nearest 100 (5,100)
-    // close the last two gaps: engine == founder, to the peso.
-    expect(q.totalCost).toBe(23390);
+  it('reproduces his Aug tally + lamination on the 125 waste sheets (23,670), quotes P7.15', () => {
+    // Aug 2026 notepad: 23,390 with lamination on runnings NEEDED (1,666.66).
+    // Founder 2026-09-26 (clamshell test, third pass): laminate every running
+    // sheet BOUGHT - waste goes through the laminator. That is +125 x 13x24.5
+    // x 0.007 = +280 on this job. Everything else is still to the peso.
+    expect(q.totalCost).toBe(23720); // +50: diecut minimum 800 -> 850 (founder 2026-09-26)
     expect(q.finishCountEstimate).toBe(5100);
-    expect(q.unitCost).toBeCloseTo(4.678, 3);
-    expect(q.quotePerPc).toBeCloseTo(7.05, 10);
+    expect(q.unitCost).toBeCloseTo(4.744, 3);
+    expect(q.quotePerPc).toBeCloseTo(7.15, 10); // 4.734 x 1.5 = 7.101 -> ceil to 0.05
   });
 
   it('applies the diecut minimum and says so on the line', () => {
     const dieLine = q.lines.find((l) => l.name === 'Diecut')!;
-    expect(dieLine.amount).toBe(800);
+    expect(dieLine.amount).toBe(850); // minimum 850 since 2026-09-26
     expect(dieLine.detail).toContain('MINIMUM');
   });
 
